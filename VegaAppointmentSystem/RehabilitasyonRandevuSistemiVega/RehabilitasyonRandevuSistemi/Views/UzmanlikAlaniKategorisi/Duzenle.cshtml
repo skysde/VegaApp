@@ -1,0 +1,106 @@
+@model RehabilitasyonRandevuSistemi.Models.UzmanlikAlaniKategorisi
+
+@{
+    ViewData["Title"] = "Uzmanlık Alanı Kategorisi Düzenle";
+}
+
+<h1 class="mb-4">✏️ Uzmanlık Alanı Kategorisi Düzenle</h1>
+
+<form asp-action="Duzenle" method="post" class="needs-validation" novalidate>
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="OlusturmaTarihi" />
+    
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <!-- 📝 Temel Bilgiler -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="fas fa-info-circle me-2"></i>
+                Temel Bilgiler
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Ad" class="form-label fw-semibold">
+                        Kategori Adı <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Ad" class="form-control" required />
+                    <span asp-validation-for="Ad" class="text-danger"></span>
+                    <div class="form-text">
+                        Terapist uzmanlık alanını tanımlayan kategori adını girin
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label asp-for="Aciklama" class="form-label fw-semibold">
+                        Açıklama
+                    </label>
+                    <textarea asp-for="Aciklama" class="form-control" rows="3"
+                              placeholder="Bu uzmanlık alanı hakkında kısa bir açıklama (opsiyonel)"></textarea>
+                    <span asp-validation-for="Aciklama" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 🔢 Sıralama -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-secondary text-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="fas fa-sort-numeric-down me-2"></i>
+                Sıralama
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <label asp-for="Siralama" class="form-label fw-semibold">
+                        Sıralama Numarası
+                    </label>
+                    <input asp-for="Siralama" type="number" class="form-control" min="0" />
+                    <span asp-validation-for="Siralama" class="text-danger"></span>
+                    <div class="form-text">
+                        Kategorilerin görüntülenme sırasını belirler (küçükten büyüğe)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 İstatistikler -->
+    @if (Model.Terapistler.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Bu kategori @Model.Terapistler.Count(t => t.AktifMi) aktif terapist tarafından kullanılmaktadır.</strong>
+            <br />
+            <small>Kategoriyi silerseniz bu terapistlerin uzmanlık alanı bilgisi kaybolacaktır.</small>
+        </div>
+    }
+
+    <!-- ✅ Aktiflik Durumu -->
+    <div class="form-check form-switch mb-4">
+        <input asp-for="AktifMi" class="form-check-input" type="checkbox" />
+        <label asp-for="AktifMi" class="form-check-label">Kategori aktif</label>
+    </div>
+
+    <!-- 💾 İşlem Butonları -->
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-2"></i>Güncelle
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Geri Dön
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

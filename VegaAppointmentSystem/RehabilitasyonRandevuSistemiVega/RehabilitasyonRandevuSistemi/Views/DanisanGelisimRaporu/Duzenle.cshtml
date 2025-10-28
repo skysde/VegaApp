@@ -1,0 +1,582 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanGelisimRaporuViewModel
+@{
+    ViewData["Title"] = "Gelişim Raporu Düzenle";
+}
+
+@section Styles {
+    <style>
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            margin: -2rem -2rem 2rem -2rem;
+        }
+        
+        .form-header h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.15);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+            transform: translateY(-1px);
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        .form-text {
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 12px 12px 0 0;
+            padding: 1rem 1.5rem;
+        }
+        
+        .card-title {
+            margin: 0;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+            color: #495057;
+            border-left: 4px solid #28a745;
+        }
+        
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .rating-input input[type="range"] {
+            flex: 1;
+        }
+        
+        .rating-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+            color: #28a745;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+        
+        .progress-bar {
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .info-badge {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fas fa-edit text-success me-2"></i>
+                        Gelişim Raporu Düzenle
+                    </h2>
+                    <p class="text-muted mb-0">Gelişim raporu bilgilerini güncelleyin</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <span class="info-badge">
+                        <i class="fas fa-calendar me-1"></i>
+                        @Model.RaporTarihi.ToString("dd MMMM yyyy")
+                    </span>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>
+                        Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="form-container">
+                <div class="form-header">
+                    <h4><i class="fas fa-chart-line me-2"></i>Gelişim Raporu Bilgileri</h4>
+                </div>
+
+                <form asp-action="Duzenle" method="post">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DanisanId" class="form-label">
+                                    Danışan <span class="required">*</span>
+                                </label>
+                                <select asp-for="DanisanId" class="form-control" asp-items="Model.Danisanlar">
+                                    <option value="">-- Danışan Seçin --</option>
+                                </select>
+                                <span asp-validation-for="DanisanId" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="RaporTarihi" class="form-label">
+                                    Rapor Tarihi <span class="required">*</span>
+                                </label>
+                                <input asp-for="RaporTarihi" type="date" class="form-control" />
+                                <span asp-validation-for="RaporTarihi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RaporDonemi" class="form-label">
+                            Rapor Dönemi <span class="required">*</span>
+                        </label>
+                        <input asp-for="RaporDonemi" class="form-control" placeholder="Örn: Ocak 2024, 1. Çeyrek 2024" />
+                        <span asp-validation-for="RaporDonemi" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="GenelGelisimDurumu" class="form-label">
+                            Genel Gelişim Durumu <span class="required">*</span>
+                        </label>
+                        <textarea asp-for="GenelGelisimDurumu" class="form-control" rows="4" placeholder="Danışanın genel gelişim durumunu detaylı olarak açıklayın"></textarea>
+                        <span asp-validation-for="GenelGelisimDurumu" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="fas fa-chart-bar me-2"></i>Gelişim Puanları (1-10 arası)
+                    </div>
+
+
+                    <div class="section-title">
+                        <i class="fas fa-calendar-check me-2"></i>Devamsızlık Bilgileri
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="ToplamSeansSayisi" class="form-label">Toplam Seans</label>
+                                <input asp-for="ToplamSeansSayisi" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="ToplamSeansSayisi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="KatildigiSeansSayisi" class="form-label">Katıldığı Seans</label>
+                                <input asp-for="KatildigiSeansSayisi" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="KatildigiSeansSayisi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="DevamsizlikSayisi" class="form-label">Devamsızlık</label>
+                                <input asp-for="DevamsizlikSayisi" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="DevamsizlikSayisi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="MazeretliDevamsizlik" class="form-label">Mazeretli Devamsızlık</label>
+                                <input asp-for="MazeretliDevamsizlik" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="MazeretliDevamsizlik" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="MazeretsizDevamsizlik" class="form-label">Mazeretsiz Devamsızlık</label>
+                                <input asp-for="MazeretsizDevamsizlik" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="MazeretsizDevamsizlik" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="fas fa-bullseye me-2"></i>Hedefler ve Öneriler
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Hedefler" class="form-label">Hedefler</label>
+                        <textarea asp-for="Hedefler" class="form-control" rows="3" placeholder="Belirlenen hedefleri yazın"></textarea>
+                        <span asp-validation-for="Hedefler" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UlasilanHedefler" class="form-label">Ulaşılan Hedefler</label>
+                        <textarea asp-for="UlasilanHedefler" class="form-control" rows="3" placeholder="Ulaşılan hedefleri yazın"></textarea>
+                        <span asp-validation-for="UlasilanHedefler" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="DevamEdenHedefler" class="form-label">Devam Eden Hedefler</label>
+                        <textarea asp-for="DevamEdenHedefler" class="form-control" rows="3" placeholder="Devam eden hedefleri yazın"></textarea>
+                        <span asp-validation-for="DevamEdenHedefler" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="YeniHedefler" class="form-label">Yeni Hedefler</label>
+                        <textarea asp-for="YeniHedefler" class="form-control" rows="3" placeholder="Yeni belirlenen hedefleri yazın"></textarea>
+                        <span asp-validation-for="YeniHedefler" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Oneriler" class="form-label">Öneriler</label>
+                        <textarea asp-for="Oneriler" class="form-control" rows="3" placeholder="Genel önerileri yazın"></textarea>
+                        <span asp-validation-for="Oneriler" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="VeliOnerileri" class="form-label">Veli Önerileri</label>
+                        <textarea asp-for="VeliOnerileri" class="form-control" rows="3" placeholder="Veliye verilecek önerileri yazın"></textarea>
+                        <span asp-validation-for="VeliOnerileri" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="GelisimNotlari" class="form-label">Gelişim Notları</label>
+                        <textarea asp-for="GelisimNotlari" class="form-control" rows="3" placeholder="Ek gelişim notları"></textarea>
+                        <span asp-validation-for="GelisimNotlari" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                                <i class="fas fa-trash me-1"></i>
+                                Sil
+                            </button>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-times me-1"></i>
+                                İptal
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>
+                                Güncelle
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title">
+                        <i class="fas fa-print me-2"></i>
+                        Hızlı İşlemler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-primary" onclick="printRapor()">
+                            <i class="fas fa-print me-2"></i>
+                            Yazdır
+                        </button>
+                        <a href="@Url.Action("Cikti", new { id = Model.Id })" class="btn btn-outline-info" target="_blank">
+                            <i class="fas fa-file-pdf me-2"></i>
+                            PDF Çıktısı
+                        </a>
+                        <button type="button" class="btn btn-outline-success" onclick="copyToClipboard()">
+                            <i class="fas fa-copy me-2"></i>
+                            Kopyala
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        function updateRating(input, valueId, progressId) {
+            const value = input.value;
+            const valueElement = document.getElementById(valueId);
+            const progressElement = document.getElementById(progressId);
+            
+            valueElement.textContent = value;
+            progressElement.style.width = (value * 10) + '%';
+            
+            // Renk değiştir
+            if (value >= 7) {
+                progressElement.className = 'progress-bar bg-success';
+            } else if (value >= 5) {
+                progressElement.className = 'progress-bar bg-warning';
+            } else {
+                progressElement.className = 'progress-bar bg-danger';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Danışan seçildiğinde bilgileri göster
+            const danisanSelect = document.getElementById('DanisanId');
+            if (danisanSelect) {
+                danisanSelect.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    if (selectedOption.value) {
+                        console.log('Seçilen danışan:', selectedOption.text);
+                    }
+                });
+            }
+            
+            // Tarih validasyonu
+            const tarihInput = document.getElementById('RaporTarihi');
+            if (tarihInput) {
+                // Bugünün tarihini minimum olarak ayarla
+                const today = new Date().toISOString().split('T')[0];
+                tarihInput.setAttribute('min', today);
+            }
+            
+            // Devamsızlık hesaplama
+            const toplamSeans = document.getElementById('ToplamSeansSayisi');
+            const katildigiSeans = document.getElementById('KatildigiSeansSayisi');
+            const devamsizlik = document.getElementById('DevamsizlikSayisi');
+            
+            function calculateDevamsizlik() {
+                if (toplamSeans.value && katildigiSeans.value) {
+                    const toplam = parseInt(toplamSeans.value);
+                    const katilim = parseInt(katildigiSeans.value);
+                    const devam = toplam - katilim;
+                    devamsizlik.value = devam >= 0 ? devam : 0;
+                }
+            }
+            
+            toplamSeans.addEventListener('input', calculateDevamsizlik);
+            katildigiSeans.addEventListener('input', calculateDevamsizlik);
+        });
+        
+        function confirmDelete() {
+            if (confirm('Bu gelişim raporunu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.')) {
+                // Silme işlemi için form oluştur
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("Sil", new { id = Model.Id })';
+                
+                // CSRF token ekle
+                const token = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (token) {
+                    form.appendChild(token.cloneNode());
+                }
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+        
+        function printRapor() {
+            // Yazdırma için yeni pencere aç
+            const printWindow = window.open('', '_blank');
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Gelişim Raporu</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; }
+                        .info { margin-bottom: 15px; }
+                        .label { font-weight: bold; }
+                        .content { margin-top: 20px; }
+                        .section { margin-bottom: 20px; }
+                        .rating { background: #f8f9fa; padding: 10px; border-radius: 5px; margin: 5px 0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>Gelişim Raporu</h1>
+                    </div>
+                    <div class="info">
+                        <p><span class="label">Danışan:</span> @Model.DanisanAdi</p>
+                        <p><span class="label">Rapor Tarihi:</span> @Model.RaporTarihi.ToString("dd MMMM yyyy")</p>
+                        <p><span class="label">Rapor Dönemi:</span> @Model.RaporDonemi</p>
+                    </div>
+                    <div class="content">
+                        <div class="section">
+                            <h3>Genel Gelişim Durumu</h3>
+                            <p>@Html.Raw(Model.GenelGelisimDurumu?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        
+                        <div class="section">
+                            <h3>Devamsızlık Bilgileri</h3>
+                            <p><span class="label">Toplam Seans:</span> @Model.ToplamSeansSayisi</p>
+                            <p><span class="label">Katıldığı Seans:</span> @Model.KatildigiSeansSayisi</p>
+                            <p><span class="label">Devamsızlık:</span> @Model.DevamsizlikSayisi</p>
+                            <p><span class="label">Devam Oranı:</span> %@Model.DevamOrani</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Hedefler</h3>
+                            <p>@Html.Raw(Model.Hedefler?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Ulaşılan Hedefler</h3>
+                            <p>@Html.Raw(Model.UlasilanHedefler?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Öneriler</h3>
+                            <p>@Html.Raw(Model.Oneriler?.Replace("\n", "<br>"))</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function copyToClipboard() {
+            const content = `
+Gelişim Raporu
+==============
+
+Danışan: @Model.DanisanAdi
+Rapor Tarihi: @Model.RaporTarihi.ToString("dd MMMM yyyy")
+Rapor Dönemi: @Model.RaporDonemi
+
+Genel Gelişim Durumu:
+@Model.GenelGelisimDurumu
+
+
+Devamsızlık Bilgileri:
+- Toplam Seans: @Model.ToplamSeansSayisi
+- Katıldığı Seans: @Model.KatildigiSeansSayisi
+- Devamsızlık: @Model.DevamsizlikSayisi
+- Devam Oranı: %@Model.DevamOrani
+
+Hedefler:
+@Model.Hedefler
+
+Ulaşılan Hedefler:
+@Model.UlasilanHedefler
+
+Öneriler:
+@Model.Oneriler
+            `;
+            
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Gelişim raporu bilgileri panoya kopyalandı!');
+            }).catch(() => {
+                alert('Kopyalama işlemi başarısız oldu.');
+            });
+        }
+    </script>
+}

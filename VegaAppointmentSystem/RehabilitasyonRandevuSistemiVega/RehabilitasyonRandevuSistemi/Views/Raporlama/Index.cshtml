@@ -1,0 +1,721 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DashboardRaporViewModel
+
+@{
+    ViewData["Title"] = "Raporlama Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Raporlama sayfası özel stilleri */
+        .raporlama-page {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: var(--space-8);
+        }
+        
+        .raporlama-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .raporlama-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .raporlama-subtitle {
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        /* KPI Kartları */
+        .dashboard-kpi {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-kpi:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-kpi.primary { border-left: 5px solid #667eea; }
+        .dashboard-kpi.success { border-left: 5px solid #28a745; }
+        .dashboard-kpi.info { border-left: 5px solid #17a2b8; }
+        .dashboard-kpi.warning { border-left: 5px solid #ffc107; }
+        .dashboard-kpi.secondary { border-left: 5px solid #6c757d; }
+
+        .kpi-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-label {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-subvalue {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .kpi-change {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .kpi-change.positive {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .kpi-change.negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .kpi-change.neutral {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        /* Grafik Stilleri */
+        .trend-chart {
+            padding: 1rem 0;
+        }
+
+        .status-distribution {
+            padding: 1rem 0;
+        }
+
+        .status-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .status-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status-count {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .status-bar {
+            background: #f8f9fa;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .status-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .terapist-performance {
+            padding: 1rem 0;
+        }
+
+        .terapist-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .terapist-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .terapist-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .terapist-gelir {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .terapist-bar {
+            background: #f8f9fa;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .terapist-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+        }
+
+        .data-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .card-header h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .raporlama-page {
+                padding: var(--space-4);
+            }
+            
+            .raporlama-header {
+                padding: var(--space-4);
+            }
+            
+            .raporlama-title {
+                font-size: var(--font-size-xl);
+            }
+
+            .kpi-value {
+                font-size: 2rem;
+            }
+
+            .kpi-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid raporlama-page">
+    <!-- Modern Başlık Bölümü -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2.5rem;">
+                    <i class="fas fa-chart-bar me-3"></i>
+                    Raporlama Dashboard
+                </h1>
+                <p class="text-muted mb-0" style="font-size: 1.2rem; font-weight: 500;">
+                    Sistem geneli raporlama ve analiz
+                </p>
+            </div>
+            <div class="btn-group-modern">
+                <a href="@Url.Action("ExportDashboardExcel")" class="btn-modern btn-success">
+                    <i class="fas fa-file-excel"></i>
+                    Excel Export
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Ana KPI Kartları -->
+    <div class="dashboard-grid mb-5">
+        <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-1">
+            <div class="kpi-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="kpi-value">@Model.ToplamDanisan</div>
+            <div class="kpi-label">Toplam Danışan</div>
+            <div class="kpi-change @(Model.DanisanArtisOrani >= 0 ? "positive" : "negative")">
+                <i class="fas fa-arrow-@(Model.DanisanArtisOrani >= 0 ? "up" : "down")"></i>
+                @Math.Abs(Model.DanisanArtisOrani).ToString("F1")%
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi success animate-fade-in-up animate-stagger-2">
+            <div class="kpi-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="kpi-value">@Model.ToplamTerapist</div>
+            <div class="kpi-label">Toplam Terapist</div>
+            <div class="kpi-change neutral">
+                    <i class="fas fa-minus"></i>
+                    -
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi info animate-fade-in-up animate-stagger-3">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="kpi-value">@Model.BugunkuRandevu</div>
+            <div class="kpi-label">Bugünkü Randevu</div>
+            <div class="kpi-change @(Model.RandevuArtisOrani >= 0 ? "positive" : "negative")">
+                <i class="fas fa-arrow-@(Model.RandevuArtisOrani >= 0 ? "up" : "down")"></i>
+                @Math.Abs(Model.RandevuArtisOrani).ToString("F1")%
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-4">
+            <div class="kpi-icon">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="kpi-value">@Model.BuAyGelir.ToString("C")</div>
+            <div class="kpi-label">Bu Ay Gelir</div>
+            <div class="kpi-change @(Model.GelirArtisOrani >= 0 ? "positive" : "negative")">
+                <i class="fas fa-arrow-@(Model.GelirArtisOrani >= 0 ? "up" : "down")"></i>
+                @Math.Abs(Model.GelirArtisOrani).ToString("F1")%
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern İkincil KPI Kartları -->
+    <div class="dashboard-grid mb-5">
+        <div class="dashboard-kpi secondary animate-fade-in-up animate-stagger-1">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-week"></i>
+            </div>
+            <div class="kpi-value">@Model.BuHaftaRandevu</div>
+            <div class="kpi-label">Bu Hafta Randevu</div>
+            <div class="kpi-change">
+                <i class="fas fa-calendar"></i>
+                @Model.BuHaftaGelir.ToString("C")
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi secondary animate-fade-in-up animate-stagger-2">
+            <div class="kpi-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="kpi-value">@Model.AktifDanisan</div>
+            <div class="kpi-label">Aktif Danışan</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-plus"></i>
+                @Model.YeniDanisanBuAy yeni bu ay
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi secondary animate-fade-in-up animate-stagger-3">
+            <div class="kpi-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="kpi-value">@Model.TamamlananRandevuBuAy</div>
+            <div class="kpi-label">Tamamlanan Randevu</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-percentage"></i>
+                @(Model.BuAyRandevu > 0 ? Math.Round((double)Model.TamamlananRandevuBuAy / Model.BuAyRandevu * 100, 1) : 0)%
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi secondary animate-fade-in-up animate-stagger-4">
+            <div class="kpi-icon">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <div class="kpi-value">@Model.TahsilatOrani.ToString("F1")%</div>
+            <div class="kpi-label">Tahsilat Oranı</div>
+            <div class="kpi-change">
+                <i class="fas fa-money-bill"></i>
+                @Model.OrtalamaRandevuUcreti.ToString("C") ortalama
+            </div>
+        </div>
+    </div>
+
+    <!-- Grafik ve Analiz Bölümü -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="data-card">
+                <div class="card-header">
+                    <h4><i class="fas fa-chart-line"></i> Haftalık Trend</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.HaftalikTrend.Any())
+                    {
+                        <div class="trend-chart">
+                            <canvas id="trendChart" width="400" height="200"></canvas>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Veri bulunamadı</h4>
+                            <p>Son 7 gün için trend verisi bulunmamaktadır.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="data-card">
+                <div class="card-header">
+                    <h4><i class="fas fa-chart-pie"></i> Randevu Durum Dağılımı</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.RandevuDurumDagilimi.Any())
+                    {
+                        <div class="status-distribution">
+                            @foreach (var durum in Model.RandevuDurumDagilimi)
+                            {
+                                var yuzde = Model.BuAyRandevu > 0 ? (double)durum.Value / Model.BuAyRandevu * 100 : 0;
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-name">@durum.Key</span>
+                                        <span class="status-count">@durum.Value (@yuzde.ToString("F1")%)</span>
+                                    </div>
+                                    <div class="status-bar">
+                                        <div class="status-fill" style="width: @yuzde%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-chart-pie"></i>
+                            <h4>Veri bulunamadı</h4>
+                            <p>Bu ay için randevu verisi bulunmamaktadır.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terapist Performansı -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="data-card">
+                <div class="card-header">
+                    <h4><i class="fas fa-user-md"></i> Terapist Performansı</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.TerapistGelirDagilimi.Any())
+                    {
+                        <div class="terapist-performance">
+                            @foreach (var terapist in Model.TerapistGelirDagilimi.OrderByDescending(x => x.Value))
+                            {
+                                var yuzde = Model.BuAyGelir > 0 ? (double)terapist.Value / (double)Model.BuAyGelir * 100 : 0;
+                                <div class="terapist-item">
+                                    <div class="terapist-info">
+                                        <span class="terapist-name">@terapist.Key</span>
+                                        <span class="terapist-gelir">@terapist.Value.ToString("C") (@yuzde.ToString("F1")%)</span>
+                                    </div>
+                                    <div class="terapist-bar">
+                                        <div class="terapist-fill" style="width: @yuzde%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-user-md"></i>
+                            <h4>Veri bulunamadı</h4>
+                            <p>Bu ay için terapist performans verisi bulunmamaktadır.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rapor Menüleri -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="report-card">
+                <div class="card-header">
+                    <h4><i class="fas fa-chart-line"></i> Randevu Raporları</h4>
+                </div>
+                <div class="card-body">
+                    <div class="report-links">
+                        <a href="@Url.Action("RandevuRaporu")" class="report-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Randevu Raporu</span>
+                        </a>
+                        <a href="@Url.Action("SeansAnalizi")" class="report-link">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Seans Analizi</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="report-card">
+                <div class="card-header">
+                    <h4><i class="fas fa-users"></i> Danışan Raporları</h4>
+                </div>
+                <div class="card-body">
+                    <div class="report-links">
+                        <a href="@Url.Action("DanisanRaporu")" class="report-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Danışan Raporu</span>
+                        </a>
+                        <a href="@Url.Action("FinansalRapor")" class="report-link">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Finansal Rapor</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Güncelleme -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="update-info">
+                <i class="fas fa-clock"></i>
+                Son güncelleme: @Model.GuncellemeZamani.ToString("dd.MM.yyyy HH:mm")
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Haftalık Trend Grafiği
+        @if (Model.HaftalikTrend.Any())
+        {
+            <text>
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            const trendData = @Html.Raw(Json.Serialize(Model.HaftalikTrend.Select(x => new { 
+                Tarih = x.Tarih.ToString("dd.MM"), 
+                RandevuSayisi = x.RandevuSayisi,
+                Gelir = x.Gelir,
+                DanisanSayisi = x.DanisanSayisi
+            })));
+
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: trendData.map(x => x.tarih),
+                    datasets: [{
+                        label: 'Randevu Sayısı',
+                        data: trendData.map(x => x.randevuSayisi),
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Gelir (₺)',
+                        data: trendData.map(x => x.gelir),
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Randevu Sayısı'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Gelir (₺)'
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                        }
+                    }
+                }
+            });
+            </text>
+        }
+    </script>
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .page-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 0.5rem 0 0 0;
+    }
+
+    /* Dashboard card styles are now in unified-design-system.css */
+
+    .card-icon {
+        font-size: 3rem;
+        color: #667eea;
+        margin-right: 1.5rem;
+    }
+
+    .card-content h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
+    }
+
+    .card-content p {
+        color: #666;
+        margin: 0.5rem 0 0 0;
+        font-size: 1.1rem;
+    }
+
+    .report-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1.5rem;
+    }
+
+    .card-header h4 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .report-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .report-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s ease;
+    }
+
+    .report-link:hover {
+        background: #667eea;
+        color: white;
+        transform: translateX(5px);
+    }
+
+    .report-link i {
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        width: 30px;
+    }
+
+    .report-link span {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .update-info {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .update-info i {
+        margin-right: 0.5rem;
+        color: #667eea;
+    }
+</style>

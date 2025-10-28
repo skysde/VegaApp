@@ -1,0 +1,263 @@
+@using RehabilitasyonRandevuSistemi.Models.Enums
+@model DevamsizlikViewModel
+@{
+    ViewData["Title"] = "Devamsızlık Güncelle";
+    var tip = ViewData["Tip"]?.ToString() ?? "danisan";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- 📋 Header -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="card-title gradient-text mb-0">
+                                <i class="fas fa-edit kpi-icon me-2"></i>
+                                Devamsızlık Güncelle
+                            </h2>
+                            <p class="text-muted mb-0">Devamsızlık kaydını düzenleyin</p>
+                        </div>
+                        <div class="btn-group-modern">
+                            <a href="@Url.Action("Index", new { tip })" class="btn-modern btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Geri Dön
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- 📝 Form -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-user kpi-icon me-2"></i>
+                        @(tip == "danisan" ? "Danışan" : tip == "terapist" ? "Terapist" : "Personel") Devamsızlık Güncelleme
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Guncelle" method="post" id="devamsizlikForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="Tip" />
+                        <input type="hidden" asp-for="EntityId" />
+
+                        <!-- Kişi Bilgisi (Readonly) -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Kişi</label>
+                                <div class="form-control-plaintext bg-light p-2 rounded">
+                                    <i class="fas fa-user me-2"></i>@Model.EntityAdi
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Tip</label>
+                                <div class="form-control-plaintext bg-light p-2 rounded">
+                                    <i class="fas fa-tag me-2"></i>@(tip == "danisan" ? "Danışan" : tip == "terapist" ? "Terapist" : "Personel")
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarih -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Tarih" class="form-label fw-semibold"></label>
+                                <input asp-for="Tarih" type="date" class="form-control" 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="Tarih" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DevamsizlikTuru" class="form-label fw-semibold"></label>
+                                <select asp-for="DevamsizlikTuru" class="form-select">
+                                    @foreach (var tur in Model.DevamsizlikTuruSecenekleri)
+                                    {
+                                        <option value="@tur">@tur.ToDisplayString()</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="DevamsizlikTuru" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Açıklama -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label asp-for="Aciklama" class="form-label fw-semibold"></label>
+                                <textarea asp-for="Aciklama" class="form-control" rows="3" placeholder="Devamsızlık açıklaması..." 
+                                          style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                <span asp-validation-for="Aciklama" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Mazeretli mi? -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-check form-switch">
+                                    <input asp-for="MazeretliMi" class="form-check-input" type="checkbox" id="mazeretliMi" />
+                                    <label class="form-check-label fw-semibold" for="mazeretliMi">
+                                        Mazeretli mi?
+                                    </label>
+                                </div>
+                                <small class="form-text text-muted">Mazeretli devamsızlıklar için işaretleyin</small>
+                            </div>
+                        </div>
+
+                        <!-- Not -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label asp-for="Not" class="form-label fw-semibold"></label>
+                                <textarea asp-for="Not" class="form-control" rows="2" placeholder="Ek notlar..." 
+                                          style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                <span asp-validation-for="Not" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Audit Bilgileri -->
+                        @if (Model.OlusturmaTarihi.HasValue)
+                        {
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Oluşturma Tarihi</label>
+                                    <div class="form-control-plaintext bg-light p-2 rounded">
+                                        <i class="fas fa-calendar-plus me-2"></i>@Model.OlusturmaTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                                    </div>
+                                </div>
+                                @if (Model.GuncellenmeTarihi.HasValue)
+                                {
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Son Güncelleme</label>
+                                        <div class="form-control-plaintext bg-light p-2 rounded">
+                                            <i class="fas fa-calendar-edit me-2"></i>@Model.GuncellenmeTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        <!-- Butonlar -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="btn-group-modern">
+                                    <button type="submit" class="btn-modern btn-primary">
+                                        <i class="fas fa-save me-1"></i> Güncelle
+                                    </button>
+                                    <a href="@Url.Action("Index", new { tip })" class="btn-modern btn-outline-secondary">
+                                        <i class="fas fa-times me-1"></i> İptal
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Bilgi Paneli -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Bilgi
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>İpucu:</strong> Devamsızlık kaydını güncelledikten sonra değişiklikler hemen etkili olacaktır.
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Dikkat:</strong> Aynı kişi için aynı tarihte birden fazla devamsızlık kaydı oluşturulamaz.
+                    </div>
+
+                    <div class="mt-3">
+                        <h6 class="fw-semibold">Devamsızlık Türleri:</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-thermometer-half text-warning me-2"></i> Hastalık</li>
+                            <li><i class="fas fa-calendar-check text-info me-2"></i> İzin</li>
+                            <li><i class="fas fa-clock text-secondary me-2"></i> Geç Kalma</li>
+                            <li><i class="fas fa-sign-out-alt text-secondary me-2"></i> Erken Çıkış</li>
+                            <li><i class="fas fa-user text-primary me-2"></i> Kişisel Neden</li>
+                            <li><i class="fas fa-calendar-times text-danger me-2"></i> Randevuya Gelmedi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Form validation
+            $('#devamsizlikForm').on('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                $(this).addClass('was-validated');
+            });
+
+            // Tarih kontrolü
+            $('#Tarih').on('change', function() {
+                var selectedDate = new Date($(this).val());
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDate > today) {
+                    $(this).addClass('is-invalid');
+                    $(this).next('.invalid-feedback').remove();
+                    $(this).after('<div class="invalid-feedback">Gelecek tarih seçilemez.</div>');
+                } else {
+                    $(this).removeClass('is-invalid');
+                    $(this).next('.invalid-feedback').remove();
+                }
+            });
+
+            // Duplicate kontrolü
+            $('#Tarih').on('change', function() {
+                var tarih = $(this).val();
+                if (tarih) {
+                    checkDuplicate();
+                }
+            });
+
+            function checkDuplicate() {
+                var tip = '@Model.Tip';
+                var entityId = @Model.EntityId;
+                var tarih = $('#Tarih').val();
+                var excludeId = @(Model.Id ?? 0);
+
+                if (tarih && entityId) {
+                    $.get('@Url.Action("CheckDuplicate")', {
+                        tip: tip,
+                        entityId: entityId,
+                        tarih: tarih,
+                        excludeId: excludeId
+                    }, function(data) {
+                        if (data.isDuplicate) {
+                            showDuplicateWarning();
+                        } else {
+                            hideDuplicateWarning();
+                        }
+                    });
+                }
+            }
+
+            function showDuplicateWarning() {
+                if ($('#duplicate-warning').length === 0) {
+                    $('#Tarih').after('<div id="duplicate-warning" class="alert alert-warning mt-2"><i class="fas fa-exclamation-triangle me-2"></i>Bu kişi için aynı tarihte zaten devamsızlık kaydı bulunmaktadır.</div>');
+                }
+            }
+
+            function hideDuplicateWarning() {
+                $('#duplicate-warning').remove();
+            }
+        });
+    </script>
+}

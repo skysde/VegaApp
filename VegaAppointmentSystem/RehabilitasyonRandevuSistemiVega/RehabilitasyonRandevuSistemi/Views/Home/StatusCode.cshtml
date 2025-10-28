@@ -1,0 +1,55 @@
+@model int
+@{
+    ViewData["Title"] = $"Hata {Model}";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card-modern">
+                <div class="card-body p-5">
+                    <h1 class="display-1 text-muted">@Model</h1>
+                    
+                    @switch (Model)
+                    {
+                        case 400:
+                            <h2 class="text-danger">Bad Request</h2>
+                            <p class="lead">Geçersiz istek yapıldı.</p>
+                            break;
+                        case 401:
+                            <h2 class="text-danger">Unauthorized</h2>
+                            <p class="lead">Bu sayfaya erişim için yetkiniz bulunmuyor.</p>
+                            break;
+                        case 403:
+                            <h2 class="text-danger">Forbidden</h2>
+                            <p class="lead">Bu işlemi gerçekleştirmek için yetkiniz bulunmuyor.</p>
+                            break;
+                        case 404:
+                            <h2 class="text-danger">Not Found</h2>
+                            <p class="lead">Aradığınız sayfa bulunamadı.</p>
+                            break;
+                        case 500:
+                            <h2 class="text-danger">Internal Server Error</h2>
+                            <p class="lead">Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.</p>
+                            break;
+                        default:
+                            <h2 class="text-danger">Hata</h2>
+                            <p class="lead">Beklenmeyen bir hata oluştu.</p>
+                            break;
+                    }
+                    
+                    <hr class="my-4">
+                    
+                    <div class="btn-group-modern">
+                        <a asp-controller="Home" asp-action="Index" class="btn-modern btn-primary">
+                            <i class="fas fa-home me-2"></i>Anasayfaya Dön
+                        </a>
+                        <button onclick="history.back()" class="btn-modern btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Geri Dön
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

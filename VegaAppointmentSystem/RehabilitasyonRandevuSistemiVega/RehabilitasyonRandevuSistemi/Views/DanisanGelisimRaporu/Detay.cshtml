@@ -1,0 +1,545 @@
+@model RehabilitasyonRandevuSistemi.Models.DanisanGelisimRaporu
+@{
+    ViewData["Title"] = "Gelişim Raporu Detayı";
+}
+
+@section Styles {
+    <style>
+        .detail-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .detail-header {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .detail-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .detail-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .detail-body {
+            padding: 2rem;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #2C3E50;
+            min-width: 150px;
+            margin-right: 1rem;
+        }
+        
+        .info-value {
+            color: #495057;
+            flex: 1;
+        }
+        
+        .content-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-section h4 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .content-section p {
+            color: #495057;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .badge {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+        
+        .badge-primary {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            color: white;
+        }
+        
+        .badge-success {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: linear-gradient(135deg, #FFB74D 0%, #FFCC02 100%);
+            color: #212529;
+        }
+        
+        .badge-info {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+            color: white;
+        }
+        
+        .rating-section {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .rating-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rating-label {
+            font-weight: 600;
+            color: #2C3E50;
+        }
+        
+        .rating-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4A90E2;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4A90E2 0%, #7B68EE 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #357ABD 0%, #6A5ACD 100%);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            border: none;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            transform: translateY(-2px);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+            border: none;
+        }
+        
+        .btn-info:hover {
+            background: linear-gradient(135deg, #42A5F5 0%, #2196F3 100%);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-secondary {
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+        
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        
+        .back-button {
+            margin-bottom: 1.5rem;
+        }
+        
+        .back-button .btn {
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 🔙 Geri Dön Butonu -->
+    <div class="back-button">
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>
+            Geri Dön
+        </a>
+    </div>
+
+    <!-- 📋 Rapor Detayı -->
+    <div class="detail-card">
+        <div class="detail-header">
+            <h1>
+                <i class="fas fa-chart-line me-2"></i>
+                Gelişim Raporu Detayı
+            </h1>
+            <p>@Model.RaporTarihi.ToString("dd MMMM yyyy") - @Model.RaporDonemi</p>
+        </div>
+        
+        <div class="detail-body" id="rapor-icerik">
+            <!-- 📊 Temel Bilgiler -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-calendar-alt me-1"></i>
+                            Rapor Tarihi:
+                        </div>
+                        <div class="info-value">
+                            <strong>@Model.RaporTarihi.ToString("dd MMMM yyyy")</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-user me-1"></i>
+                            Danışan:
+                        </div>
+                        <div class="info-value">
+                            <span class="badge badge-primary">@Model.DanisanAdi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-calendar-week me-1"></i>
+                            Rapor Dönemi:
+                        </div>
+                        <div class="info-value">
+                            <span class="badge badge-info">@Model.RaporDonemi</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Toplam Seans:
+                        </div>
+                        <div class="info-value">
+                            <strong>@Model.ToplamSeansSayisi</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-check-circle me-1"></i>
+                            Katıldığı Seans:
+                        </div>
+                        <div class="info-value">
+                            <strong>@Model.KatildigiSeansSayisi</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-percentage me-1"></i>
+                            Devam Oranı:
+                        </div>
+                        <div class="info-value">
+                            <span class="badge badge-success">%@Model.DevamOrani</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- 📝 İçerik Bölümleri -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="content-section">
+                        <h4>
+                            <i class="fas fa-chart-line me-2"></i>
+                            Genel Gelişim Durumu
+                        </h4>
+                        <p>@Model.GenelGelisimDurumu</p>
+                    </div>
+                </div>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(Model.Hedefler))
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-bullseye me-2"></i>
+                                Hedefler
+                            </h4>
+                            <p>@Model.Hedefler</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (!string.IsNullOrEmpty(Model.UlasilanHedefler))
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-check-circle me-2"></i>
+                                Ulaşılan Hedefler
+                            </h4>
+                            <p>@Model.UlasilanHedefler</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (!string.IsNullOrEmpty(Model.DevamEdenHedefler))
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-play-circle me-2"></i>
+                                Devam Eden Hedefler
+                            </h4>
+                            <p>@Model.DevamEdenHedefler</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (!string.IsNullOrEmpty(Model.YeniHedefler))
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-plus-circle me-2"></i>
+                                Yeni Hedefler
+                            </h4>
+                            <p>@Model.YeniHedefler</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (!string.IsNullOrEmpty(Model.Oneriler))
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-lightbulb me-2"></i>
+                                Öneriler
+                            </h4>
+                            <p>@Model.Oneriler</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (Model.EkDosyaVar)
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="content-section">
+                            <h4>
+                                <i class="fas fa-paperclip me-2"></i>
+                                Ek Dosyalar
+                            </h4>
+                            <div class="row">
+                                @foreach (var dosya in Model.EkDosyaListesi)
+                                {
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <i class="fas fa-file fa-3x text-primary mb-2"></i>
+                                                <h6 class="card-title">@System.IO.Path.GetFileName(dosya)</h6>
+                                                <a href="/@dosya" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-download me-1"></i>İndir
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            <!-- 🔧 İşlem Butonları -->
+            <div class="action-buttons">
+                <a href="@Url.Action("Duzenle", new { id = Model.Id })" class="btn btn-primary">
+                    <i class="fas fa-edit me-1"></i>
+                    Düzenle
+                </a>
+                
+                
+                <button type="button" class="btn btn-outline-secondary" onclick="copyToClipboard()">
+                    <i class="fas fa-copy me-1"></i>
+                    Kopyala
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function printRapor() {
+            const printWindow = window.open('', '_blank');
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Gelişim Raporu</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; }
+                        .info { margin-bottom: 15px; }
+                        .label { font-weight: bold; }
+                        .content { margin-top: 20px; }
+                        .section { margin-bottom: 20px; }
+                        .rating { background: #f8f9fa; padding: 10px; border-radius: 5px; margin: 5px 0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>Gelişim Raporu</h1>
+                    </div>
+                    <div class="info">
+                        <p><span class="label">Danışan:</span> @Model.DanisanAdi</p>
+                        <p><span class="label">Rapor Tarihi:</span> @Model.RaporTarihi.ToString("dd MMMM yyyy")</p>
+                        <p><span class="label">Rapor Dönemi:</span> @Model.RaporDonemi</p>
+                    </div>
+                    <div class="content">
+                        <div class="section">
+                            <h3>Genel Gelişim Durumu</h3>
+                            <p>@Html.Raw(Model.GenelGelisimDurumu?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        
+                        <div class="section">
+                            <h3>Devamsızlık Bilgileri</h3>
+                            <p><span class="label">Toplam Seans:</span> @Model.ToplamSeansSayisi</p>
+                            <p><span class="label">Katıldığı Seans:</span> @Model.KatildigiSeansSayisi</p>
+                            <p><span class="label">Devamsızlık:</span> @Model.DevamsizlikSayisi</p>
+                            <p><span class="label">Devam Oranı:</span> %@Model.DevamOrani</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Hedefler</h3>
+                            <p>@Html.Raw(Model.Hedefler?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Ulaşılan Hedefler</h3>
+                            <p>@Html.Raw(Model.UlasilanHedefler?.Replace("\n", "<br>"))</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Öneriler</h3>
+                            <p>@Html.Raw(Model.Oneriler?.Replace("\n", "<br>"))</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function copyToClipboard() {
+            const content = `
+Gelişim Raporu
+==============
+
+Danışan: @Model.DanisanAdi
+Rapor Tarihi: @Model.RaporTarihi.ToString("dd MMMM yyyy")
+Rapor Dönemi: @Model.RaporDonemi
+
+Genel Gelişim Durumu:
+@Model.GenelGelisimDurumu
+
+
+Devamsızlık Bilgileri:
+- Toplam Seans: @Model.ToplamSeansSayisi
+- Katıldığı Seans: @Model.KatildigiSeansSayisi
+- Devamsızlık: @Model.DevamsizlikSayisi
+- Devam Oranı: %@Model.DevamOrani
+
+Hedefler:
+@Model.Hedefler
+
+Ulaşılan Hedefler:
+@Model.UlasilanHedefler
+
+Öneriler:
+@Model.Oneriler
+            `.trim();
+            
+            navigator.clipboard.writeText(content).then(function() {
+                alert('Rapor bilgileri panoya kopyalandı!');
+            }, function(err) {
+                console.error('Kopyalama hatası: ', err);
+                alert('Kopyalama sırasında bir hata oluştu.');
+            });
+        }
+    </script>
+}

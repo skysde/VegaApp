@@ -1,0 +1,221 @@
+@model RehabilitasyonRandevuSistemi.Models.Gider
+
+@{
+    ViewData["Title"] = "Gider Detayı";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-modern">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title gradient-text mb-0">
+                            <i class="fas fa-eye kpi-icon me-2"></i>
+                            Gider Detayı
+                        </h4>
+                        <div class="btn-group-modern">
+                            <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn-modern btn-warning">
+                                <i class="fas fa-edit me-1"></i>
+                                Düzenle
+                            </a>
+                            <a asp-action="Index" class="btn-modern btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>
+                                Geri
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Sol Kolon -->
+                        <div class="col-md-8">
+                            <div class="row">
+                                <!-- Açıklama -->
+                                <div class="col-12 mb-4">
+                                    <h5 class="text-primary">
+                                        <i class="fas fa-comment me-2"></i>
+                                        Açıklama
+                                    </h5>
+                                    <p class="fs-5">@Model.Aciklama</p>
+                                </div>
+
+                                <!-- Tutar -->
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-success">
+                                        <i class="fas fa-lira-sign me-2"></i>
+                                        Tutar
+                                    </h5>
+                                    <p class="fs-3 fw-bold text-danger">@Model.Tutar.ToString("C0")</p>
+                                </div>
+
+                                <!-- Tarih -->
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-info">
+                                        <i class="fas fa-calendar me-2"></i>
+                                        Tarih
+                                    </h5>
+                                    <p class="fs-5">@Model.Tarih.ToString("dd MMMM yyyy, dddd")</p>
+                                </div>
+
+                                <!-- Kategori -->
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-warning">
+                                        <i class="fas fa-tags me-2"></i>
+                                        Kategori
+                                    </h5>
+                                    <span class="badge bg-info fs-6">@Model.GiderKategorisi?.Ad</span>
+                                </div>
+
+                                <!-- Ödeme Durumu -->
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-secondary">
+                                        <i class="fas fa-credit-card me-2"></i>
+                                        Ödeme Durumu
+                                    </h5>
+                                    @if (Model.OdendiMi)
+                                    {
+                                        <span class="badge bg-success fs-6">
+                                            <i class="fas fa-check me-1"></i>
+                                            Ödendi
+                                        </span>
+                                        @if (Model.OdemeTarihi.HasValue)
+                                        {
+                                            <br><small class="text-muted">Ödeme Tarihi: @Model.OdemeTarihi.Value.ToString("dd.MM.yyyy")</small>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning fs-6">
+                                            <i class="fas fa-clock me-1"></i>
+                                            Ödenmedi
+                                        </span>
+                                    }
+                                </div>
+
+                                <!-- Not -->
+                                @if (!string.IsNullOrEmpty(Model.Not))
+                                {
+                                    <div class="col-12 mb-4">
+                                        <h5 class="text-dark">
+                                            <i class="fas fa-sticky-note me-2"></i>
+                                            Not
+                                        </h5>
+                                        <div class="bg-light p-3 rounded">
+                                            <p class="mb-0">@Model.Not</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Sağ Kolon -->
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-header">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Sistem Bilgileri
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <!-- Durum -->
+                                    <div class="mb-3">
+                                        <strong>Durum:</strong>
+                                        @if (Model.AktifMi)
+                                        {
+                                            <span class="badge bg-success">Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Pasif</span>
+                                        }
+                                    </div>
+
+                                    <!-- Kayıt Tarihi -->
+                                    <div class="mb-3">
+                                        <strong>Kayıt Tarihi:</strong><br>
+                                        <small class="text-muted">@Model.KayitTarihi.ToString("dd.MM.yyyy HH:mm")</small>
+                                    </div>
+
+                                    <!-- Güncelleme Tarihi -->
+                                    @if (Model.GuncellenmeTarihi.HasValue)
+                                    {
+                                        <div class="mb-3">
+                                            <strong>Güncelleme Tarihi:</strong><br>
+                                            <small class="text-muted">@Model.GuncellenmeTarihi.Value.ToString("dd.MM.yyyy HH:mm")</small>
+                                        </div>
+                                    }
+
+                                    <!-- Oluşturan -->
+                                    @if (Model.OlusturanKullanici != null)
+                                    {
+                                        <div class="mb-3">
+                                            <strong>Oluşturan:</strong><br>
+                                            <small class="text-muted">@Model.OlusturanKullanici.AdSoyad</small>
+                                        </div>
+                                    }
+
+                                    <!-- Güncelleyen -->
+                                    @if (Model.GuncelleyenKullanici != null)
+                                    {
+                                        <div class="mb-3">
+                                            <strong>Güncelleyen:</strong><br>
+                                            <small class="text-muted">@Model.GuncelleyenKullanici.AdSoyad</small>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- İşlem Butonları -->
+                            <div class="mt-3">
+                                <div class="d-grid gap-2">
+                                    <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">
+                                        <i class="fas fa-edit me-1"></i>
+                                        Düzenle
+                                    </a>
+                                    <button type="button" class="btn btn-danger" onclick="silGider(@Model.Id, '@Model.Aciklama')">
+                                        <i class="fas fa-trash me-1"></i>
+                                        Sil
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Silme Onay Modal -->
+<div class="modal fade" id="silModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gider Sil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="silMesaji"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <form id="silForm" method="post" style="display: inline;">
+                    <input type="hidden" name="id" id="silId">
+                    <button type="submit" class="btn btn-danger">Sil</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function silGider(id, aciklama) {
+    document.getElementById('silId').value = id;
+    document.getElementById('silMesaji').textContent = `"${aciklama}" gider kaydını silmek istediğinizden emin misiniz?`;
+    document.getElementById('silForm').action = '@Url.Action("Sil")';
+    new bootstrap.Modal(document.getElementById('silModal')).show();
+}
+</script>

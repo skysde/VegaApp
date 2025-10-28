@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Erişim Reddedildi";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h4 class="card-title gradient-text mb-0">
+                        <i class="fas fa-ban kpi-icon me-2"></i>
+                        Erişim Reddedildi
+                    </h4>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-ban fa-4x text-danger"></i>
+                    </div>
+                    <h5 class="card-title">Yetkisiz Erişim</h5>
+                    <p class="card-text">@ViewBag.Mesaj</p>
+                    <p class="text-muted">
+                        Eğer bu sayfaya erişmeniz gerektiğini düşünüyorsanız, 
+                        lütfen sistem yöneticiniz ile iletişime geçiniz.
+                    </p>
+                    <div class="btn-group-modern mt-4">
+                        <a asp-controller="Home" asp-action="Index" class="btn-modern btn-primary">
+                            <i class="fas fa-home me-1"></i>
+                            Ana Sayfaya Dön
+                        </a>
+                        <a asp-controller="Account" asp-action="Cikis" class="btn-modern btn-outline-secondary">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            Çıkış Yap
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,129 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\services\\giderpaneliservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\services\\giderpaneliservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\services\\raporlamaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\services\\raporlamaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\controllers\\raporlamacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\controllers\\raporlamacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\views\\evodevi\\istatistikler.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\views\\evodevi\\istatistikler.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\views\\evodevi\\duzenle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\views\\evodevi\\duzenle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|c:\\users\\sude\\desktop\\2808vegadb\\rehabilitasyonrandevusistemivega\\rehabilitasyonrandevusistemi\\views\\evodevi\\ekle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ED87D240-2A33-4AED-9066-E9B9B03F0186}|RehabilitasyonRandevuSistemi\\RehabilitasyonRandevuSistemi.csproj|solutionrelative:rehabilitasyonrandevusistemi\\views\\evodevi\\ekle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RaporlamaService.cs",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Services\\RaporlamaService.cs",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Services\\RaporlamaService.cs",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Services\\RaporlamaService.cs",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Services\\RaporlamaService.cs",
+              "ViewState": "AgIAAKYCAAAAAAAAAAAqwKYCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T09:45:02.597Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RaporlamaController.cs",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Controllers\\RaporlamaController.cs",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Controllers\\RaporlamaController.cs",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Controllers\\RaporlamaController.cs",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Controllers\\RaporlamaController.cs",
+              "ViewState": "AgIAAOAFAAAAAAAAAAAqwOMFAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T09:42:58.958Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Istatistikler.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Istatistikler.cshtml",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Istatistikler.cshtml",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Istatistikler.cshtml",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Istatistikler.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJECAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T20:16:03.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GiderPaneliService.cs",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Services\\GiderPaneliService.cs",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Services\\GiderPaneliService.cs",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Services\\GiderPaneliService.cs",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Services\\GiderPaneliService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMoAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T20:15:57.959Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Ekle.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Ekle.cshtml",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Ekle.cshtml",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Ekle.cshtml",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Ekle.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAEwM8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T20:15:50.228Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Duzenle.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Duzenle.cshtml",
+              "RelativeDocumentMoniker": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Duzenle.cshtml",
+              "ToolTip": "C:\\Users\\Sude\\Desktop\\2808VegaDB\\RehabilitasyonRandevuSistemiVega\\RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Duzenle.cshtml",
+              "RelativeToolTip": "RehabilitasyonRandevuSistemi\\Views\\EvOdevi\\Duzenle.cshtml",
+              "ViewState": "AgIAAAEBAAAAAAAAAAAmwAQBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T20:15:40.192Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

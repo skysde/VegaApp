@@ -1,0 +1,173 @@
+@model RehabilitasyonRandevuSistemi.Models.Gider
+
+@{
+    ViewData["Title"] = "Gider Düzenle";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h4 class="card-title gradient-text mb-0">
+                        <i class="fas fa-edit kpi-icon me-2"></i>
+                        Gider Düzenle
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Duzenle" method="post" class="needs-validation" novalidate>
+                        <input asp-for="Id" type="hidden" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row">
+                            <!-- Açıklama -->
+                            <div class="col-md-8 mb-3">
+                                <label asp-for="Aciklama" class="form-label">
+                                    <i class="fas fa-comment me-1"></i>
+                                    Açıklama *
+                                </label>
+                                <input asp-for="Aciklama" class="form-control" placeholder="Gider açıklaması..." required 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="Aciklama" class="text-danger"></span>
+                            </div>
+
+                            <!-- Tutar -->
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Tutar" class="form-label">
+                                    <i class="fas fa-lira-sign me-1"></i>
+                                    Tutar *
+                                </label>
+                                <input asp-for="Tutar" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" required 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="Tutar" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Tarih -->
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Tarih" class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Tarih *
+                                </label>
+                                <input asp-for="Tarih" class="form-control" type="date" required 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="Tarih" class="text-danger"></span>
+                            </div>
+
+                            <!-- Kategori -->
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="GiderKategorisiId" class="form-label">
+                                    <i class="fas fa-tags me-1"></i>
+                                    Kategori *
+                                </label>
+                                <select asp-for="GiderKategorisiId" asp-items="Model.GiderKategorileri" class="form-select" required 
+                                        style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                    <option value="">Kategori seçiniz...</option>
+                                </select>
+                                <span asp-validation-for="GiderKategorisiId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Ödeme Durumu -->
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-credit-card me-1"></i>
+                                    Ödeme Durumu
+                                </label>
+                                <div class="form-check form-switch">
+                                    <input asp-for="OdendiMi" class="form-check-input" type="checkbox" />
+                                    <label asp-for="OdendiMi" class="form-check-label">
+                                        Ödendi
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ödeme Tarihi -->
+                        <div class="row" id="odemeTarihiRow">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="OdemeTarihi" class="form-label">
+                                    <i class="fas fa-calendar-check me-1"></i>
+                                    Ödeme Tarihi
+                                </label>
+                                <input asp-for="OdemeTarihi" class="form-control" type="date" 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="OdemeTarihi" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Not -->
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label asp-for="Not" class="form-label">
+                                    <i class="fas fa-sticky-note me-1"></i>
+                                    Not
+                                </label>
+                                <textarea asp-for="Not" class="form-control" rows="3" placeholder="Ek notlar..." 
+                                          style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                <span asp-validation-for="Not" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Aktif Mi -->
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="AktifMi" class="form-check-input" type="checkbox" />
+                                    <label asp-for="AktifMi" class="form-check-label">
+                                        <i class="fas fa-toggle-on me-1"></i>
+                                        Aktif
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Butonlar -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="btn-group-modern">
+                                    <button type="submit" class="btn-modern btn-warning">
+                                        <i class="fas fa-save me-1"></i>
+                                        Güncelle
+                                    </button>
+                                    <a asp-action="Index" class="btn-modern btn-secondary">
+                                        <i class="fas fa-times me-1"></i>
+                                        İptal
+                                    </a>
+                                    <a asp-action="Detay" asp-route-id="@Model.Id" class="btn-modern btn-info">
+                                        <i class="fas fa-eye me-1"></i>
+                                        Detay
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const odendiCheckbox = document.querySelector('input[name="OdendiMi"]');
+    const odemeTarihiRow = document.getElementById('odemeTarihiRow');
+    const odemeTarihiInput = document.querySelector('input[name="OdemeTarihi"]');
+
+    function toggleOdemeTarihi() {
+        if (odendiCheckbox.checked) {
+            odemeTarihiRow.style.display = 'block';
+            if (!odemeTarihiInput.value) {
+                odemeTarihiInput.value = new Date().toISOString().split('T')[0];
+            }
+        } else {
+            odemeTarihiRow.style.display = 'none';
+            odemeTarihiInput.value = '';
+        }
+    }
+
+    odendiCheckbox.addEventListener('change', toggleOdemeTarihi);
+    toggleOdemeTarihi(); // Sayfa yüklendiğinde kontrol et
+});
+</script>

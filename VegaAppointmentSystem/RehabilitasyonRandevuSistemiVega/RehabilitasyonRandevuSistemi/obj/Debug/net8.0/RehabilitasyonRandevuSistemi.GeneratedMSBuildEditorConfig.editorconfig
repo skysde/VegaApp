@@ -1,0 +1,529 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = RehabilitasyonRandevuSistemi
+build_property.RootNamespace = RehabilitasyonRandevuSistemi
+build_property.ProjectDir = C:\Users\Sude\Desktop\2808VegaDB\RehabilitasyonRandevuSistemiVega\RehabilitasyonRandevuSistemi\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = C:\Users\Sude\Desktop\2808VegaDB\RehabilitasyonRandevuSistemiVega\RehabilitasyonRandevuSistemi
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Account/Giris.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxHaXJpcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Account/SifreDegistir.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxTaWZyZURlZ2lzdGlyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AGTESimple/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQUdURVNpbXBsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AGTESimple/TestDuzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQUdURVNpbXBsZVxUZXN0RHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AGTESimple/TestEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQUdURVNpbXBsZVxUZXN0RWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AileToplantisi/Cikti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWlsZVRvcGxhbnRpc2lcQ2lrdGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AileToplantisi/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWlsZVRvcGxhbnRpc2lcRGV0YXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AileToplantisi/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWlsZVRvcGxhbnRpc2lcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AileToplantisi/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWlsZVRvcGxhbnRpc2lcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/AileToplantisi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWlsZVRvcGxhbnRpc2lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Ayarlar/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXlhcmxhclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Bildirim/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsZGlyaW1cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Cari/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FyaVxEZXRheS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Cari/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FyaVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DanisanGelisimRaporu/Cikti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhbkdlbGlzaW1SYXBvcnVcQ2lrdGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DanisanGelisimRaporu/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhbkdlbGlzaW1SYXBvcnVcRGV0YXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DanisanGelisimRaporu/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhbkdlbGlzaW1SYXBvcnVcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DanisanGelisimRaporu/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhbkdlbGlzaW1SYXBvcnVcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DanisanGelisimRaporu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhbkdlbGlzaW1SYXBvcnVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/AyrilmaGecmisi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxBeXJpbG1hR2VjbWlzaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxEZXRheS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxEdXplbmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxFa2xlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Danisan/KurumdanAyrilanlar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaXNhblxLdXJ1bWRhbkF5cmlsYW5sYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/DanisanDevamsizliklar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcRGFuaXNhbkRldmFtc2l6bGlrbGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/Grafikler.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcR3JhZmlrbGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/Guncelle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcR3VuY2VsbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/PersonelDevamsizliklar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcUGVyc29uZWxEZXZhbXNpemxpa2xhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Devamsizlik/TerapistDevamsizliklar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2YW1zaXpsaWtcVGVyYXBpc3REZXZhbXNpemxpa2xhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DoktorRaporu/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yUmFwb3J1XERldGF5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DoktorRaporu/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yUmFwb3J1XER1emVubGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DoktorRaporu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yUmFwb3J1XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DoktorRaporu/Olustur.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yUmFwb3J1XE9sdXN0dXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Doktor/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXERldGF5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Doktor/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXER1emVubGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Doktor/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXEVrbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Doktor/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9rdG9yXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyuMotorTest/AnalizSonucu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dU1vdG9yVGVzdFxBbmFsaXpTb251Y3UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyuMotorTest/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dU1vdG9yVGVzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyuMotorTest/TestEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dU1vdG9yVGVzdFxUZXN0RWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyusalIslemTest/AnalizSonucu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dXNhbElzbGVtVGVzdFxBbmFsaXpTb251Y3UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyusalIslemTest/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dXNhbElzbGVtVGVzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyusalIslemTest/TestDuzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dXNhbElzbGVtVGVzdFxUZXN0RHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/DuyusalIslemTest/TestEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHV5dXNhbElzbGVtVGVzdFxUZXN0RWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/ErrorMonitoring/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXJyb3JNb25pdG9yaW5nXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Error/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXJyb3JcQWNjZXNzRGVuaWVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Error/Unauthorized.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXJyb3JcVW5hdXRob3JpemVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/EvOdevi/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXZPZGV2aVxEZXRheS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/EvOdevi/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXZPZGV2aVxEdXplbmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/EvOdevi/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXZPZGV2aVxFa2xlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/EvOdevi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXZPZGV2aVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/FinansalPanel/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmluYW5zYWxQYW5lbFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/FinansalPanel/_HizliOdemeForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmluYW5zYWxQYW5lbFxfSGl6bGlPZGVtZUZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/FinansalPanel/_HizliOdemeModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmluYW5zYWxQYW5lbFxfSGl6bGlPZGVtZU1vZGFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/GiderKategorisi/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJLYXRlZ29yaXNpXER1emVubGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/GiderKategorisi/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJLYXRlZ29yaXNpXEVrbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/GiderKategorisi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJLYXRlZ29yaXNpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/GiderPaneli/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJQYW5lbGlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Gider/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJcRGV0YXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Gider/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Gider/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Gider/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lkZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Home/StatusCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTdGF0dXNDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/AktarimGecmisi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxBa3RhcmltR2VjbWlzaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxFa2xlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/Grafikler.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxHcmFmaWtsZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/PersonelIzinler.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxQZXJzb25lbEl6aW5sZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/RandevuAktar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxSYW5kZXZ1QWt0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Izin/TerapistIzinler.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSXppblxUZXJhcGlzdEl6aW5sZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Kullanici/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3VsbGFuaWNpXER1emVubGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Kullanici/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3VsbGFuaWNpXEVrbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Kullanici/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3VsbGFuaWNpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/KurumdanAyrilanlar/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3VydW1kYW5BeXJpbGFubGFyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Odeme/BorcluDanisanlar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RlbWVcQm9yY2x1RGFuaXNhbmxhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Odeme/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RlbWVcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Odeme/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RlbWVcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Odeme/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RlbWVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Odeme/OdemeGecmisi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RlbWVcT2RlbWVHZWNtaXNpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/AyrilmaGecmisi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcQXlyaWxtYUdlY21pc2kuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcRGV0YXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Personel/KurumdanAyrilanlar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVyc29uZWxcS3VydW1kYW5BeXJpbGFubGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Randevu/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFuZGV2dVxEZXRheS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Randevu/Detay/_PaymentModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFuZGV2dVxEZXRheVxfUGF5bWVudE1vZGFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Randevu/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFuZGV2dVxEdXplbmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Randevu/Duzenle/_PaymentModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFuZGV2dVxEdXplbmxlXF9QYXltZW50TW9kYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Randevu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFuZGV2dVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Raporlama/DanisanRaporu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFwb3JsYW1hXERhbmlzYW5SYXBvcnUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Raporlama/FinansalRapor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFwb3JsYW1hXEZpbmFuc2FsUmFwb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Raporlama/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFwb3JsYW1hXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Raporlama/RandevuRaporu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFwb3JsYW1hXFJhbmRldnVSYXBvcnUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Raporlama/SeansAnalizi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmFwb3JsYW1hXFNlYW5zQW5hbGl6aS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/SeansNotu/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VhbnNOb3R1XERldGF5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/SeansNotu/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VhbnNOb3R1XER1emVubGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/SeansNotu/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VhbnNOb3R1XEVrbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/SeansNotu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VhbnNOb3R1XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_BildirimDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CaWxkaXJpbURyb3Bkb3duLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_ContextMenu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Db250ZXh0TWVudS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_DashboardStatsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EYXNoYm9hcmRTdGF0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_DevamsizlikFilterPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EZXZhbXNpemxpa0ZpbHRlclBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_DevamsizlikPaginationPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EZXZhbXNpemxpa1BhZ2luYXRpb25QYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_DevamsizlikTablePartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EZXZhbXNpemxpa1RhYmxlUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_QuickActionsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9RdWlja0FjdGlvbnNQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_TekrarlayanRandevuSerisiModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9UZWtyYXJsYXlhblJhbmRldnVTZXJpc2lNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/TakvimGorunum/Haftalik.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFrdmltR29ydW51bVxIYWZ0YWxpay5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/AyrilmaGecmisi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcQXlyaWxtYUdlY21pc2kuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/Detay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcRGV0YXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/Terapist/KurumdanAyrilanlar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVyYXBpc3RcS3VydW1kYW5BeXJpbGFubGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/UzmanlikAlaniKategorisi/Duzenle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXptYW5saWtBbGFuaUthdGVnb3Jpc2lcRHV6ZW5sZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/UzmanlikAlaniKategorisi/Ekle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXptYW5saWtBbGFuaUthdGVnb3Jpc2lcRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/UzmanlikAlaniKategorisi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXptYW5saWtBbGFuaUthdGVnb3Jpc2lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Sude/Desktop/2808VegaDB/RehabilitasyonRandevuSistemiVega/RehabilitasyonRandevuSistemi/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

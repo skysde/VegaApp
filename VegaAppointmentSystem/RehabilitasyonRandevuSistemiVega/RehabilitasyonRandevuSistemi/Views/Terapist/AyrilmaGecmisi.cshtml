@@ -1,0 +1,365 @@
+@model List<RehabilitasyonRandevuSistemi.Models.AyrilmaGecmisi>
+
+@{
+    ViewData["Title"] = "🚪 Ayrılma Geçmişi - " + ViewBag.Terapist.AdSoyad;
+    var terapist = ViewBag.Terapist as RehabilitasyonRandevuSistemi.Models.ViewModels.TerapistViewModel;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- 🎯 Sayfa Başlığı -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-0 text-danger">
+                        <i class="fas fa-door-open me-2"></i>
+                        Ayrılma Geçmişi
+                    </h2>
+                    <p class="text-muted mb-0 fs-6">@(terapist?.AdSoyad ?? "Bilinmiyor") - Ayrılma Kayıtları</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Terapist" asp-action="Detay" asp-route-id="@(terapist?.Id ?? 0)" class="btn btn-outline-info">
+                        <i class="fas fa-user-md me-1"></i> Terapist Detayı
+                    </a>
+                    <a asp-controller="Terapist" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Terapistler
+                    </a>
+                </div>
+            </div>
+
+            <!-- 📊 Özet Kartları -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="dashboard-kpi danger">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <h3>@Model.Count</h3>
+                            <div class="card-label">Toplam Ayrılma</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-kpi info">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <h3>@(Model.FirstOrDefault()?.AyrilmaTarihi.ToString("dd.MM.yyyy") ?? "N/A")</h3>
+                            <div class="card-label">Son Ayrılma</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-kpi warning">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h3>@(Model.Count(x => x.AyrilmaDetayi?.Contains("Tekrar aktif edildi") == true))</h3>
+                            <div class="card-label">Tekrar Aktif</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📋 Ayrılma Geçmişi Listesi -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h6 class="section-title">
+                        <i class="fas fa-history text-primary me-2"></i>
+                        Ayrılma Geçmişi (@Model.Count)
+                    </h6>
+                </div>
+                
+                @if (Model.Any())
+                {
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table" id="ayrilmaGecmisiTable">
+                                <thead>
+                                    <tr>
+                                        <th>📅 Tarih</th>
+                                        <th>🕐 Saat</th>
+                                        <th>💬 Ayrılma Nedeni</th>
+                                        <th>📝 Detay</th>
+                                        <th>👤 İşlemi Yapan</th>
+                                        <th>🔄 İşlem Tipi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="status-badge badge-danger">
+                                                    <i class="fas fa-calendar me-1"></i>
+                                                    @item.AyrilmaTarihi.ToString("dd.MM.yyyy")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>
+                                                    @item.AyrilmaTarihi.ToString("HH:mm")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.AyrilmaNedeniAdi))
+                                                {
+                                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" 
+                                                          title="@item.AyrilmaNedeniAdi">
+                                                        @item.AyrilmaNedeniAdi
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Belirtilmemiş</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.AyrilmaDetayi))
+                                                {
+                                                    <span class="text-truncate d-inline-block" style="max-width: 300px;" 
+                                                          title="@item.AyrilmaDetayi">
+                                                        @item.AyrilmaDetayi
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Detay yok</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.AyrilmaIsleminiYapanKullanici != null)
+                                                {
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="user-avatar bg-info">
+                                                            <i class="fas fa-user-md"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0 fw-semibold">@item.AyrilmaIsleminiYapanKullanici.AdSoyad</h6>
+                                                            <small class="text-muted">@item.AyrilmaIslemTarihi?.ToString("dd.MM.yyyy HH:mm")</small>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Bilinmiyor</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.AyrilmaDetayi?.Contains("Tekrar aktif edildi") == true)
+                                                {
+                                                    <span class="status-badge badge-success">
+                                                        <i class="fas fa-undo me-1"></i> Tekrar Aktif
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="status-badge badge-danger">
+                                                        <i class="fas fa-door-open me-1"></i> Ayrılma
+                                                    </span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <!-- 📭 Boş Durum -->
+                    <div class="empty-state">
+                        <i class="fas fa-door-open"></i>
+                        <h4>Henüz Ayrılma Kaydı Yok</h4>
+                        <p>Bu terapist için henüz ayrılma kaydı bulunmamaktadır.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* 🎨 Professional Corporate Color Palette */
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--card-gradient, #4A90E2) 0%, var(--card-gradient-end, #7B68EE) 100%);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-card .card-body {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .dashboard-card .card-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            background: linear-gradient(135deg, var(--card-gradient, #4A90E2) 0%, var(--card-gradient-end, #7B68EE) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+            color: #2C3E50;
+        }
+        
+        .dashboard-card .card-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6C7B7F;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 🎨 Corporate Pastel Color Variations */
+        .card-danger { --card-gradient: #E74C3C; --card-gradient-end: #C0392B; }
+        .card-info { --card-gradient: #64B5F6; --card-gradient-end: #42A5F5; }
+        .card-warning { --card-gradient: #FFB74D; --card-gradient-end: #FFCC02; }
+        
+        /* 📊 Section Styling */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #F8F9FA;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin: 0;
+        }
+        
+        /* 📋 Table Styling */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .table {
+            margin: 0;
+        }
+        
+        .table thead th {
+            background: #F8F9FA;
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            color: #2C3E50;
+            font-size: 0.875rem;
+        }
+        
+        .table tbody td {
+            padding: 1rem;
+            border-top: 1px solid #F8F9FA;
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #F8F9FA;
+        }
+        
+        /* 👤 User Avatar */
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            margin-right: 0.75rem;
+        }
+        
+        /* 🏷️ Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-danger {
+            background: #E74C3C;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #66BB6A;
+            color: white;
+        }
+        
+        /* 📭 Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #6C7B7F;
+            margin-bottom: 1.5rem;
+        }
+        
+        .empty-state h4 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .empty-state p {
+            color: #6C7B7F;
+            margin-bottom: 2rem;
+        }
+    </style>
+}

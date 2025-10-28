@@ -1,0 +1,542 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.KurumdanAyrilanViewModel>
+@using RehabilitasyonRandevuSistemi.Helpers
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- 🎯 Modern Sayfa Başlığı -->
+            <div class="card-modern mb-4 animate-fade-in-up">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2 class="mb-2" style="background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2.25rem;">
+                            <i class="fas fa-door-open me-3"></i>
+                            Kurumdan Ayrılanlar
+                        </h2>
+                        <p class="text-muted mb-0" style="font-size: 1.1rem; font-weight: 500;">
+                            Kurumdan ayrılan danışan ve terapistlerin listesi
+                        </p>
+                    </div>
+                    <div class="btn-group-modern">
+                        <a asp-controller="Danisan" asp-action="Index" class="btn-modern btn-outline-primary">
+                            <i class="fas fa-users"></i>
+                            Danışanlar
+                        </a>
+                        <a asp-controller="Terapist" asp-action="Index" class="btn-modern btn-outline-info">
+                            <i class="fas fa-user-md"></i>
+                            Aktif Terapistler
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn-modern btn-outline-secondary">
+                            <i class="fas fa-home"></i>
+                            Ana Sayfa
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📊 Modern Özet Kartları -->
+            <div class="dashboard-grid mb-5">
+                <div class="dashboard-kpi danger animate-fade-in-up animate-stagger-1">
+                    <div class="kpi-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="kpi-value">@ViewData["TotalCount"]</div>
+                    <div class="kpi-label">Toplam Ayrılan</div>
+                    <div class="kpi-change negative">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Bu ay
+                    </div>
+                </div>
+                
+                <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-2">
+                    <div class="kpi-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="kpi-value">@ViewData["DanisanCount"]</div>
+                    <div class="kpi-label">Danışan</div>
+                    <div class="kpi-change negative">
+                        <i class="fas fa-user"></i>
+                        Ayrılan
+                    </div>
+                </div>
+                
+                <div class="dashboard-kpi info animate-fade-in-up animate-stagger-3">
+                    <div class="kpi-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="kpi-value">@ViewData["TerapistCount"]</div>
+                    <div class="kpi-label">Terapist</div>
+                    <div class="kpi-change negative">
+                        <i class="fas fa-user-md"></i>
+                        Ayrılan
+                    </div>
+                </div>
+                
+                <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-4">
+                    <div class="kpi-icon">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="kpi-value">@ViewData["PersonelCount"]</div>
+                    <div class="kpi-label">Personel</div>
+                    <div class="kpi-change negative">
+                        <i class="fas fa-user-times"></i>
+                        Ayrılan
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔍 Modern Arama ve Filtreler -->
+            <div class="card-modern mb-4 animate-fade-in-up">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0" style="font-weight: 700; color: var(--gray-900);">
+                        <i class="fas fa-search me-2" style="color: var(--primary);"></i>
+                        Arama ve Filtreler
+                    </h5>
+                </div>
+                <div class="search-body">
+                    <form method="get" class="row g-4">
+                        <div class="col-lg-8 col-md-6">
+                            <label for="searchTerm" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                                🔍 Arama
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: var(--gray-50); border: 2px solid var(--gray-200); border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md);">
+                                    <i class="fas fa-search" style="color: var(--primary);"></i>
+                                </span>
+                                <input type="text" name="searchTerm" class="form-control" id="searchTerm"
+                                       placeholder="Ad soyad, telefon veya e-posta ile arama yapın..." 
+                                       value="@ViewData["SearchTerm"]" />
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn-professional btn-secondary w-100">
+                                <i class="fas fa-search me-2"></i>Ara
+                            </button>
+                        </div>
+                        <div class="col-lg-2 col-md-3">
+                            <label class="form-label">&nbsp;</label>
+                            <a href="@Url.Action("Index")" class="btn-professional btn-secondary w-100">
+                                <i class="fas fa-times me-2"></i>Temizle
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 📑 Sekme Navigasyonu -->
+            <div class="professional-card mb-4">
+                <div class="professional-card-header">
+                    <h6 class="professional-card-title">
+                        <i class="fas fa-filter text-primary me-2"></i>Filtreleme
+                    </h6>
+                </div>
+                <div class="d-flex gap-2">
+                    <a class="filter-tab @(string.IsNullOrEmpty(ViewData["Tip"]?.ToString()) ? "active" : "")" 
+                       href="@Url.Action("Index", new { searchTerm = ViewData["SearchTerm"] })">
+                        <i class="fas fa-list me-1"></i>
+                        Tüm Ayrılanlar
+                        <span class="filter-badge">@ViewData["TotalCount"]</span>
+                    </a>
+                    <a class="filter-tab @(ViewData["Tip"]?.ToString() == "danisan" ? "active" : "")" 
+                       href="@Url.Action("Index", new { searchTerm = ViewData["SearchTerm"], tip = "danisan" })">
+                        <i class="fas fa-users me-1"></i>
+                        Danışanlar
+                        <span class="filter-badge">@ViewData["DanisanCount"]</span>
+                    </a>
+                    <a class="filter-tab @(ViewData["Tip"]?.ToString() == "terapist" ? "active" : "")" 
+                       href="@Url.Action("Index", new { searchTerm = ViewData["SearchTerm"], tip = "terapist" })">
+                        <i class="fas fa-user-md me-1"></i>
+                        Terapistler
+                        <span class="filter-badge">@ViewData["TerapistCount"]</span>
+                    </a>
+                    <a class="filter-tab @(ViewData["Tip"]?.ToString() == "personel" ? "active" : "")" 
+                       href="@Url.Action("Index", new { searchTerm = ViewData["SearchTerm"], tip = "personel" })">
+                        <i class="fas fa-user-times me-1"></i>
+                        Personeller
+                        <span class="filter-badge">@ViewData["PersonelCount"]</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 📋 Ayrılanlar Listesi -->
+            <div class="professional-card">
+                <div class="professional-card-header">
+                    <h6 class="professional-card-title">
+                        <i class="fas fa-list text-primary me-2"></i>
+                        @if (string.IsNullOrEmpty(ViewData["Tip"]?.ToString()))
+                        {
+                            <span>Kurumdan Ayrılanlar (@ViewData["TotalCount"])</span>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "danisan")
+                        {
+                            <span>Kurumdan Ayrılan Danışanlar (@ViewData["DanisanCount"])</span>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "terapist")
+                        {
+                            <span>Kurumdan Ayrılan Terapistler (@ViewData["TerapistCount"])</span>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "personel")
+                        {
+                            <span>Kurumdan Ayrılan Personeller (@ViewData["PersonelCount"])</span>
+                        }
+                    </h6>
+                </div>
+                
+                @if (Model.Any())
+                {
+                    <div class="professional-card">
+                        <div class="table-responsive">
+                            <table class="professional-table" id="ayrilanlarTable">
+                                <thead>
+                                    <tr>
+                                        <th>👤 Ad Soyad</th>
+                                        <th>🏷️ Tip</th>
+                                        <th>ℹ️ Ek Bilgi</th>
+                                        <th>📞 Telefon</th>
+                                        <th>📧 E-posta</th>
+                                        <th>📅 Ayrılma Tarihi</th>
+                                        <th>💬 Ayrılma Nedeni</th>
+                                        <th>📝 Detay</th>
+                                        <th>🔄 Tekrar Aktif Et</th>
+                                        <th>⚙️ İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="user-avatar @(item.Tip == "Danışan" ? "bg-primary" : item.Tip == "Terapist" ? "bg-info" : "bg-warning")">
+                                                        <i class="@(item.Tip == "Danışan" ? "fas fa-user" : item.Tip == "Terapist" ? "fas fa-user-md" : "fas fa-user-tie")"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-0 fw-semibold">@item.AdSoyad</h6>
+                                                        <small class="text-muted">ID: @item.Id</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (item.Tip == "Danışan")
+                                                {
+                                                    <span class="status-indicator status-primary">
+                                                        <span class="status-dot"></span><i class="fas fa-user me-1"></i> Danışan
+                                                    </span>
+                                                }
+                                                else if (item.Tip == "Terapist")
+                                                {
+                                                    <span class="status-indicator status-info">
+                                                        <span class="status-dot"></span><i class="fas fa-user-md me-1"></i> Terapist
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="status-indicator status-warning">
+                                                        <span class="status-dot"></span><i class="fas fa-user-times me-1"></i> Personel
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <small class="text-muted d-block">@item.EkBilgiLabel</small>
+                                                    <span class="fw-semibold">@item.EkBilgi</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Telefon))
+                                                {
+                                                    <span class="text-success">
+                                                        <i class="fas fa-phone me-1"></i>@item.Telefon
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Belirtilmemiş</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Email))
+                                                {
+                                                    <span class="text-primary">
+                                                        <i class="fas fa-envelope me-1"></i>@item.Email
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Belirtilmemiş</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.AyrilmaTarihi.HasValue)
+                                                {
+                                                    <span class="status-indicator status-danger">
+                                                        <span class="status-dot"></span><i class="fas fa-calendar-minus me-1"></i>
+                                                        @(((DateTime)item.AyrilmaTarihi).ToString("dd.MM.yyyy"))
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Belirtilmemiş</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.AyrilmaNedeni.HasValue)
+                                                {
+                                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" 
+                                                          title="@item.AyrilmaNedeni.Value.GetDisplayName()">
+                                                        @item.AyrilmaNedeni.Value.GetDisplayName()
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Belirtilmemiş</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.AyrilmaDetayi))
+                                                {
+                                                    <span class="text-truncate d-inline-block" style="max-width: 300px;" 
+                                                          title="@item.AyrilmaDetayi">
+                                                        @item.AyrilmaDetayi
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Detay yok</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (item.Tip == "Danışan")
+                                                    {
+                                                        <button type="button" class="btn-professional btn-success" 
+                                                                data-bs-toggle="modal" 
+                                                                data-bs-target="#tekrarAktifEtModal" 
+                                                                data-entity-id="@item.Id" 
+                                                                data-entity-type="Danisan"
+                                                                title="Tekrar Aktif Et">
+                                                            <i class="fas fa-undo"></i>
+                                                        </button>
+                                                    }
+                                                    else if (item.Tip == "Terapist")
+                                                    {
+                                                        <button type="button" class="btn-professional btn-success" 
+                                                                data-bs-toggle="modal" 
+                                                                data-bs-target="#tekrarAktifEtModal" 
+                                                                data-entity-id="@item.Id" 
+                                                                data-entity-type="Terapist"
+                                                                title="Tekrar Aktif Et">
+                                                            <i class="fas fa-undo"></i>
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="button" class="btn-professional btn-success" 
+                                                                data-bs-toggle="modal" 
+                                                                data-bs-target="#tekrarAktifEtModal" 
+                                                                data-entity-id="@item.Id" 
+                                                                data-entity-type="Personel"
+                                                                title="Tekrar Aktif Et">
+                                                            <i class="fas fa-undo"></i>
+                                                        </button>
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (item.Tip == "Danışan")
+                                                    {
+                                                        <a href="@Url.Action("Detay", "Danisan", new { id = item.Id })" class="btn-professional btn-outline-primary" title="Detay Görüntüle">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                    }
+                                                    else if (item.Tip == "Terapist")
+                                                    {
+                                                        <a href="@Url.Action("Detay", "Terapist", new { id = item.Id })" class="btn-professional btn-outline-info" title="Detay Görüntüle">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@Url.Action("Detay", "Personel", new { id = item.Id })" class="btn-professional btn-outline-warning" title="Detay Görüntüle">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 📄 Sayfalama -->
+                        @if (ViewData["TotalPages"] != null && (ViewData["TotalPages"] as int?) > 1)
+                        {
+                            <div class="pagination-container">
+                                <nav aria-label="Sayfalama">
+                                    <ul class="pagination justify-content-center mb-0">
+                                        @if (ViewData["HasPreviousPage"] != null && (ViewData["HasPreviousPage"] as bool?) == true)
+                                        {
+                                            <li class="page-item">
+                                                <a class="page-link" href="@Url.Action("Index", new { page = (ViewData["CurrentPage"] as int?) - 1 ?? 1, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"], tip = ViewData["Tip"] })">
+                                                    <i class="fas fa-chevron-left"></i> Önceki
+                                                </a>
+                                            </li>
+                                        }
+
+                                        @for (int i = 1; i <= ((ViewData["TotalPages"] as int?) ?? 1); i++)
+                                        {
+                                            <li class="page-item @(i == ((ViewData["CurrentPage"] as int?) ?? 1) ? "active" : "")">
+                                                <a class="page-link" href="@Url.Action("Index", new { page = i, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"], tip = ViewData["Tip"] })">@i</a>
+                                            </li>
+                                        }
+
+                                        @if (ViewData["HasNextPage"] != null && (ViewData["HasNextPage"] as bool?) == true)
+                                        {
+                                            <li class="page-item">
+                                                <a class="page-link" href="@Url.Action("Index", new { page = (ViewData["CurrentPage"] as int?) + 1 ?? 2, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"], tip = ViewData["Tip"] })">
+                                                    Sonraki <i class="fas fa-chevron-right"></i>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </nav>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <!-- 📭 Boş Durum -->
+                    <div class="professional-card text-center">
+                        <i class="fas fa-door-open" style="font-size: 4rem; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+                        @if (string.IsNullOrEmpty(ViewData["Tip"]?.ToString()))
+                        {
+                            <h4>Henüz Kurumdan Ayrılan Yok</h4>
+                            <p>Şu anda kurumdan ayrılan danışan veya terapist bulunmamaktadır.</p>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "danisan")
+                        {
+                            <h4>Henüz Kurumdan Ayrılan Danışan Yok</h4>
+                            <p>Şu anda kurumdan ayrılan danışan bulunmamaktadır.</p>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "terapist")
+                        {
+                            <h4>Henüz Kurumdan Ayrılan Terapist Yok</h4>
+                            <p>Şu anda kurumdan ayrılan terapist bulunmamaktadır.</p>
+                        }
+                        else if (ViewData["Tip"]?.ToString() == "personel")
+                        {
+                            <h4>Henüz Kurumdan Ayrılan Personel Yok</h4>
+                            <p>Şu anda kurumdan ayrılan personel bulunmamaktadır.</p>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<!-- Tekrar Aktif Et Modal -->
+<div class="modal fade" id="tekrarAktifEtModal" tabindex="-1" aria-labelledby="tekrarAktifEtModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="tekrarAktifEtModalLabel">
+                    <i class="fas fa-undo me-2"></i>Tekrar Aktif Et
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="tekrarAktifEtForm" method="post">
+                <div class="modal-body">
+                    <input type="hidden" id="entityId" name="entityId" />
+                    <input type="hidden" id="entityType" name="entityType" />
+                    
+
+                    <div class="mb-3">
+                        <label for="tekrarAktifEtmeNedeni" class="form-label">
+                            <i class="fas fa-comment me-1"></i>Tekrar Aktif Etme Nedeni
+                        </label>
+                        <textarea class="form-control" id="tekrarAktifEtmeNedeni" name="tekrarAktifEtmeNedeni" 
+                                  rows="3" placeholder="Kişinin neden tekrar aktif edildiğini açıklayın..." required></textarea>
+                        <div class="form-text">Bu bilgi ayrılma geçmişinde saklanacaktır.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="onayKutusu" required>
+                            <label class="form-check-label" for="onayKutusu">
+                                Bu işlemi yapmak istediğimi onaylıyorum
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-professional btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>İptal
+                    </button>
+                    <button type="submit" class="btn-professional btn-success" id="tekrarAktifEtBtn" disabled>
+                        <i class="fas fa-undo me-1"></i>Tekrar Aktif Et
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Modal açıldığında event handler'ları bağla
+        $('#tekrarAktifEtModal').on('shown.bs.modal', function() {
+            // Modal açıldığında event handler'ları bağla
+            $('#onayKutusu').off('change').on('change', function() {
+                if ($(this).is(':checked') && $('#tekrarAktifEtmeNedeni').val().trim() !== '') {
+                    $('#tekrarAktifEtBtn').prop('disabled', false);
+                } else {
+                    $('#tekrarAktifEtBtn').prop('disabled', true);
+                }
+            });
+            
+            $('#tekrarAktifEtmeNedeni').off('input').on('input', function() {
+                if ($('#onayKutusu').is(':checked') && $(this).val().trim() !== '') {
+                    $('#tekrarAktifEtBtn').prop('disabled', false);
+                } else {
+                    $('#tekrarAktifEtBtn').prop('disabled', true);
+                }
+            });
+        });
+
+        // Modal kapandığında form'u temizle
+        $('#tekrarAktifEtModal').on('hidden.bs.modal', function() {
+            $('#tekrarAktifEtmeNedeni').val('');
+            $('#onayKutusu').prop('checked', false);
+            $('#tekrarAktifEtBtn').prop('disabled', true);
+        });
+
+        // Tekrar aktif et butonuna tıklandığında
+        $('[data-bs-target="#tekrarAktifEtModal"]').on('click', function() {
+            var entityId = $(this).data('entity-id');
+            var entityType = $(this).data('entity-type');
+            
+            $('#entityId').val(entityId);
+            $('#entityType').val(entityType);
+            
+            // Form action'ını ayarla
+            if (entityType === 'Danisan') {
+                $('#tekrarAktifEtForm').attr('action', '@Url.Action("TekrarAktifEt", "Danisan")');
+            } else if (entityType === 'Terapist') {
+                $('#tekrarAktifEtForm').attr('action', '@Url.Action("TekrarAktifEt", "Terapist")');
+            } else if (entityType === 'Personel') {
+                $('#tekrarAktifEtForm').attr('action', '@Url.Action("TekrarAktifEt", "Personel")');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,161 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = null; // Özel layout kullanacağız
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Rehabilitasyon Randevu Sistemi</title>
+    
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/unified-design-system.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card-modern">
+                    <div class="card-header text-center">
+                        <div class="login-logo mb-3">
+                            <i class="fas fa-hospital kpi-icon" style="font-size: 3rem; color: var(--primary);"></i>
+                        </div>
+                        <h2 class="card-title gradient-text mb-2">Hoş Geldiniz</h2>
+                        <p class="text-muted mb-0">Rehabilitasyon Randevu Sistemi</p>
+                    </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="validation-summary-errors">
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (TempData["HataMesaji"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    @TempData["HataMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["BilgiMesaji"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    @TempData["BilgiMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+                    <div class="card-body">
+                        <form asp-action="Giris" method="post" id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="KullaniciAdi">
+                                    <i class="fas fa-user me-2"></i>Kullanıcı Adı
+                                </label>
+                                <div class="position-relative">
+                                    <i class="fas fa-user" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--primary); z-index: 2;"></i>
+                                    <input asp-for="KullaniciAdi" class="form-control" placeholder="Kullanıcı adınızı girin" 
+                                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem 0.75rem 2.5rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                </div>
+                                <span asp-validation-for="KullaniciAdi" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Sifre">
+                                    <i class="fas fa-lock me-2"></i>Şifre
+                                </label>
+                                <div class="position-relative">
+                                    <i class="fas fa-lock" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--primary); z-index: 2;"></i>
+                                    <input asp-for="Sifre" type="password" class="form-control" placeholder="Şifrenizi girin" id="passwordInput" 
+                                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem 0.75rem 2.5rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                    <button type="button" class="btn btn-sm" onclick="togglePassword()" 
+                                            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--primary);">
+                                        <i class="fas fa-eye" id="passwordIcon"></i>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Sifre" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn-modern btn-primary w-100" id="loginBtn">
+                                <span class="loading-spinner" style="display: none;">
+                                    <i class="fas fa-spinner"></i>
+                                </span>
+                                <span class="btn-text">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Giriş Yap
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <p class="text-muted mb-0">&copy; @DateTime.Now.Year Rehabilitasyon Randevu Sistemi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordIcon = document.getElementById('passwordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+
+        $(document).ready(function() {
+            $('#loginForm').on('submit', function(e) {
+                const btn = $('#loginBtn');
+                const btnText = btn.find('.btn-text');
+                const spinner = btn.find('.loading-spinner');
+                
+                // Butonu loading durumuna geçir
+                btn.addClass('loading').prop('disabled', true);
+                btnText.hide();
+                spinner.show();
+                
+                // Form submit işlemi devam etsin
+                return true;
+            });
+
+            // Enter tuşu ile giriş
+            $(document).on('keypress', function(e) {
+                if (e.which === 13 && !$('#loginBtn').hasClass('loading')) {
+                    $('#loginForm').submit();
+                }
+            });
+
+            // Input focus animasyonları
+            $('.form-control').on('focus', function() {
+                $(this).parent().addClass('focused');
+            }).on('blur', function() {
+                $(this).parent().removeClass('focused');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.OdemeViewModel
+
+<form id="hizliOdemeForm">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="danisanId" class="form-label">Danışan <span class="text-danger">*</span></label>
+            <select class="form-select" id="danisanId" name="DanisanId" required>
+                <option value="">Danışan Seçiniz</option>
+                @if (ViewBag.Danisanlar != null)
+                {
+                    @foreach (var danisan in ViewBag.Danisanlar)
+                    {
+                        <option value="@danisan.Id">@danisan.AdSoyad</option>
+                    }
+                }
+            </select>
+            <div class="invalid-feedback">Lütfen bir danışan seçiniz.</div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <label for="tutar" class="form-label">Tutar <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <span class="input-group-text">₺</span>
+                <input type="number" class="form-control" id="tutar" name="Tutar" step="0.01" min="0.01" required>
+            </div>
+            <div class="invalid-feedback">Lütfen geçerli bir tutar giriniz.</div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="tarih" class="form-label">Ödeme Tarihi <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="tarih" name="Tarih" value="@Model.Tarih.ToString("yyyy-MM-dd")" required>
+            <div class="invalid-feedback">Lütfen bir tarih seçiniz.</div>
+        </div>
+        
+    </div>
+    
+    <div class="mb-3">
+        <label for="aciklama" class="form-label">Açıklama</label>
+        <textarea class="form-control" id="aciklama" name="Aciklama" rows="3" maxlength="500" placeholder="Ödeme ile ilgili açıklama (isteğe bağlı)"></textarea>
+    </div>
+    
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="odemeAlindi" name="OdemeAlindi" checked>
+        <label class="form-check-label" for="odemeAlindi">
+            Ödeme alındı olarak işaretle
+        </label>
+    </div>
+    
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i>İptal
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-1"></i>Ödemeyi Kaydet
+        </button>
+    </div>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('hizliOdemeForm');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+            return;
+        }
+        
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // AJAX ile ödeme ekleme
+        fetch('/FinansalPanel/HizliOdemeEkle', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                showNotification('success', result.message);
+                // Modal'ı kapat
+                const modal = bootstrap.Modal.getInstance(document.getElementById('hizliOdemeModal'));
+                modal.hide();
+                // Form'u temizle
+                form.reset();
+                form.classList.remove('was-validated');
+                // Dashboard'ı yenile
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            } else {
+                showNotification('error', result.message);
+            }
+        })
+        .catch(error => {
+            console.error('Hızlı ödeme hatası:', error);
+            showNotification('error', 'Ödeme eklenirken bir hata oluştu.');
+        });
+    });
+});
+</script>

@@ -1,0 +1,1109 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanDetayViewModel
+
+@{
+    ViewData["Title"] = "👤 Danışan Detayı - " + Model.Danisan.AdSoyad;
+    var danisan = Model.Danisan;
+}
+
+<div class="container-fluid py-4">
+
+<div class="card-modern mb-4">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="card-title mb-0" style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-user me-2"></i>💎 Danışan Detay Bilgileri
+            </h2>
+            <div class="btn-group-modern">
+                <a href="@Url.Action("Index", "Danisan")" class="btn-modern btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Geri Dön
+                </a>
+                @if (danisan.AktifMi && !danisan.KurumdanAyrildiMi)
+                {
+                    <a href="@Url.Action("Duzenle", "Danisan", new { id = danisan.Id })" class="btn-modern btn-warning">
+                        <i class="fas fa-edit me-1"></i>Düzenle
+                    </a>
+                    <a href="@Url.Action("Ekle", "Randevu", new { danisanId = danisan.Id })" class="btn-modern btn-primary">
+                        <i class="fas fa-plus me-1"></i>Yeni Randevu
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("KurumdanAyrilanlar", "Danisan")" class="btn-modern btn-outline-danger">
+                        <i class="fas fa-user-times me-1"></i>Kurumdan Ayrılanlar
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ana Bilgiler -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card-modern">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-user kpi-icon me-2"></i>👤 Temel Bilgiler
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-5">Ad Soyad</dt>
+                            <dd class="col-sm-7 fw-bold">@danisan.AdSoyad</dd>
+
+                            <dt class="col-sm-5">Doğum Tarihi</dt>
+                            <dd class="col-sm-7">@danisan.DogumTarihi.ToString("dd.MM.yyyy") (@(DateTime.Now.Year - danisan.DogumTarihi.Year) yaşında)</dd>
+
+                            <dt class="col-sm-5">Cinsiyet</dt>
+                            <dd class="col-sm-7">
+                                @if (danisan.Cinsiyet == RehabilitasyonRandevuSistemi.Models.Enums.Cinsiyet.Erkek)
+                                {
+                                    <span class="badge bg-info"><i class="fas fa-mars me-1"></i>Erkek</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="fas fa-venus me-1"></i>Kadın</span>
+                                }
+                            </dd>
+
+                            <dt class="col-sm-5">TC Kimlik No</dt>
+                            <dd class="col-sm-7">@(danisan.TcKimlikNo ?? "Belirtilmemiş")</dd>
+
+                            <dt class="col-sm-5">Doğum Yeri</dt>
+                            <dd class="col-sm-7">@(danisan.DogumYeri ?? "Belirtilmemiş")</dd>
+
+
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row mb-0">
+
+
+                            <dt class="col-sm-5">Eğitim Durumu</dt>
+                            <dd class="col-sm-7">@(danisan.EgitimDurumu ?? "Belirtilmemiş")</dd>
+
+                            <dt class="col-sm-5">Okul</dt>
+                            <dd class="col-sm-7">@(danisan.Okul ?? "Belirtilmemiş")</dd>
+
+
+                            <dt class="col-sm-5">Durum</dt>
+                            <dd class="col-sm-7">
+                                @if (danisan.AktifMi)
+                                {
+                                    <span class="badge bg-success"><i class="fas fa-check me-1"></i>AKTİF</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary"><i class="fas fa-times me-1"></i>PASİF</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <!-- 📸 Profil Fotoğrafı -->
+        <div class="card-modern mt-3">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-camera kpi-icon me-2"></i>📸 Profil Fotoğrafı
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(danisan.Fotograf))
+                {
+                    <img src="@danisan.Fotograf" alt="@danisan.AdSoyad Profil Fotoğrafı" 
+                         class="img-fluid rounded-circle mb-3" 
+                         style="width: 150px; height: 150px; object-fit: cover; border: 4px solid #FFB74D;" />
+                    <p class="text-muted small">Profil fotoğrafı mevcut</p>
+                }
+                else
+                {
+                    <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 150px; height: 150px; border: 4px solid #FFB74D;">
+                        <i class="fas fa-user text-muted" style="font-size: 3rem;"></i>
+                    </div>
+                    <p class="text-muted small">Profil fotoğrafı eklenmemiş</p>
+                }
+                
+                @if (danisan.AktifMi && !danisan.KurumdanAyrildiMi)
+                {
+                    <button type="button" class="btn btn-outline-warning btn-sm" 
+                            onclick="document.getElementById('danisanFotoInput').click();">
+                        <i class="fas fa-upload me-1"></i> Fotoğraf Yükle
+                    </button>
+                    <input type="file" id="danisanFotoInput" style="display: none;" 
+                           accept=".jpg,.jpeg,.png,.gif" onchange="uploadDanisanPhoto(this)" />
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Aile Bilgileri -->
+<div class="card-modern mb-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-users kpi-icon me-2"></i>👪 Aile / Veli Bilgileri
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Anne Adı</dt>
+                    <dd class="col-sm-7">@(danisan.AnneAdi ?? "Belirtilmemiş")</dd>
+
+                    <dt class="col-sm-5">Baba Adı</dt>
+                    <dd class="col-sm-7">@(danisan.BabaAdi ?? "Belirtilmemiş")</dd>
+
+                    <dt class="col-sm-5">Veli Adı</dt>
+                    <dd class="col-sm-7">@(danisan.VeliAdi ?? "Belirtilmemiş")</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Veli Telefonu</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrEmpty(danisan.Telefon))
+                        {
+                            <a href="tel:@danisan.Telefon" class="text-decoration-none">
+                                <i class="fas fa-phone me-1"></i>@danisan.Telefon
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">İkinci Telefon</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrEmpty(danisan.IkinciTelefon))
+                        {
+                            <a href="tel:@danisan.IkinciTelefon" class="text-decoration-none">
+                                <i class="fas fa-phone me-1"></i>@danisan.IkinciTelefon
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">E-posta</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrEmpty(danisan.Email))
+                        {
+                            <a href="mailto:@danisan.Email" class="text-decoration-none">
+                                <i class="fas fa-envelope me-1"></i>@danisan.Email
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Adres Bilgileri -->
+        @if (!string.IsNullOrEmpty(danisan.Adres) || !string.IsNullOrEmpty(danisan.Sehir) || !string.IsNullOrEmpty(danisan.Ilce))
+        {
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-12">
+                    <h6 class="text-muted mb-2"><i class="fas fa-map-marker-alt me-1"></i>Adres Bilgileri</h6>
+                    <div class="p-3 bg-light rounded">
+                        @if (!string.IsNullOrEmpty(danisan.Adres))
+                        {
+                            <p class="mb-1"><strong>Adres:</strong> @danisan.Adres</p>
+                        }
+                        @if (!string.IsNullOrEmpty(danisan.Sehir) || !string.IsNullOrEmpty(danisan.Ilce))
+                        {
+                            <p class="mb-1">
+                                <strong>Konum:</strong> 
+                                @(danisan.Ilce ?? "") @(danisan.Sehir != null ? "/ " + danisan.Sehir : "")
+
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Tanı Bilgileri -->
+<div class="card-modern mb-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-stethoscope kpi-icon me-2"></i>🏥 Tanı ve Sağlık Bilgileri
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Ana Tanı</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrEmpty(danisan.AnaTani))
+                        {
+                            <span class="badge bg-warning text-dark">@danisan.AnaTani</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">Tanı Tarihi</dt>
+                    <dd class="col-sm-7">
+                        @if (danisan.TaniTarihi.HasValue)
+                        {
+                            <span class="badge bg-info">@danisan.TaniTarihi.Value.ToString("dd.MM.yyyy")</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Engel Durumu</dt>
+                    <dd class="col-sm-7">
+                        @if (danisan.EngelDurumu)
+                        {
+                            <span class="badge bg-danger"><i class="fas fa-wheelchair me-1"></i>Var</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Yok</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">Engel Türü</dt>
+                    <dd class="col-sm-7">@(danisan.EngelTuru ?? "Belirtilmemiş")</dd>
+
+                    <dt class="col-sm-5">Engel Oranı</dt>
+                    <dd class="col-sm-7">
+                        @if (danisan.EngelOrani.HasValue)
+                        {
+                            <span class="badge bg-info">%@danisan.EngelOrani</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Belirtilmemiş</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(danisan.TaniDetaylari) || !string.IsNullOrEmpty(danisan.EkSaglikBilgileri))
+        {
+            <hr class="my-3">
+            <div class="row">
+                @if (!string.IsNullOrEmpty(danisan.TaniDetaylari))
+                {
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-2"><i class="fas fa-clipboard-list me-1"></i>Tanı Detayları</h6>
+                        <div class="p-3 bg-light rounded">
+                            <p class="mb-0">@danisan.TaniDetaylari</p>
+                        </div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(danisan.EkSaglikBilgileri))
+                {
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-2"><i class="fas fa-notes-medical me-1"></i>Ek Sağlık Bilgileri</h6>
+                        <div class="p-3 bg-light rounded">
+                            <p class="mb-0">@danisan.EkSaglikBilgileri</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- İlaç Bilgileri -->
+<div class="card-modern mb-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-pills kpi-icon me-2"></i>💊 İlaç Bilgileri
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">İlaç Kullanımı</dt>
+                    <dd class="col-sm-7">
+                        @if (danisan.IlacKullanimiAktifMi)
+                        {
+                            <span class="badge bg-danger"><i class="fas fa-pills me-1"></i>Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Pasif</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">Kullandığı İlaçlar</dt>
+                    <dd class="col-sm-7">@(danisan.KullandigiIlaclar ?? "Belirtilmemiş")</dd>
+
+                    <dt class="col-sm-5">İlaç Dozları</dt>
+                    <dd class="col-sm-7">@(danisan.IlacDozlari ?? "Belirtilmemiş")</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">İlaç Yan Etkileri</dt>
+                    <dd class="col-sm-7">@(danisan.IlacYanEtkileri ?? "Belirtilmemiş")</dd>
+
+                    <dt class="col-sm-5">Alerjik Reaksiyonlar</dt>
+                    <dd class="col-sm-7">@(danisan.AlerjikReaksiyonlar ?? "Belirtilmemiş")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notlar -->
+@if (!string.IsNullOrEmpty(danisan.Not))
+{
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                <i class="fas fa-sticky-note kpi-icon me-2"></i>📝 Notlar
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="p-3 bg-light rounded">
+                <p class="mb-0">@danisan.Not</p>
+            </div>
+        </div>
+    </div>
+}
+
+
+<!-- Sekmeli Görünüm -->
+<div class="card-modern mb-4">
+    <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs" id="danisanTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="randevu-tab" data-bs-toggle="tab" data-bs-target="#randevu" type="button" role="tab">👤 Randevular</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="odeme-tab" data-bs-toggle="tab" data-bs-target="#odeme" type="button" role="tab">💰 Ödemeler</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="grup-tab" data-bs-toggle="tab" data-bs-target="#grup" type="button" role="tab">👥 Grup Seanslar</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="rapor-tab" data-bs-toggle="tab" data-bs-target="#raporlar" type="button" role="tab">📝 Terapist Seans Raporları</button>
+            </li>
+            @if (danisan.KurumdanAyrildiMi)
+            {
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="ayrilma-tab" data-bs-toggle="tab" data-bs-target="#ayrilma" type="button" role="tab">🚪 Ayrılma Geçmişi</button>
+                </li>
+            }
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="tab-content" id="danisanTabsContent">
+    <!-- Randevular -->
+    <div class="tab-pane fade show active" id="randevu" role="tabpanel">
+        @if (Model.Randevular != null && Model.Randevular.Any())
+        {
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>📅 Randevu Geçmişi</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Saati</th>
+                                    <th>Terapist</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in Model.Randevular)
+                                {
+                                    <tr>
+                                        <td>@r.Baslangic.ToString("dd.MM.yyyy")</td>
+                                        <td>@r.Baslangic.ToString("HH:mm")</td>
+                                        <td>@(r.Terapist?.AdSoyad ?? "Belirtilmemiş")</td>
+                                        <td>
+                                            @{
+                                                var durum = r.RandevuDurumu.GetDisplayName();
+                                            }
+                                            @if (durum.Contains("Tamamlandı"))
+                                            {
+                                                <span class="badge bg-success">@durum</span>
+                                            }
+                                            else if (durum.Contains("İptal"))
+                                            {
+                                                <span class="badge bg-danger">@durum</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">@durum</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>👤 Kayıtlı randevu bulunmamaktadır.
+            </div>
+        }
+    </div>
+
+    <!-- Ödemeler -->
+    <div class="tab-pane fade" id="odeme" role="tabpanel">
+        @if (Model.Odemeler != null && Model.Odemeler.Any())
+        {
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0"><i class="fas fa-money-bill-wave me-2"></i>💰 Ödeme Geçmişi</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Tutar</th>
+                                    <th>Durum</th>
+                                    <th>Açıklama</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var o in Model.Odemeler)
+                                {
+                                    <tr>
+                                        <td>@o.Tarih.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            <span class="fw-bold @(o.OdemeAlindi ? "text-success" : "text-warning")">
+                                                ₺@o.Tutar.ToString("N2")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @if (o.OdemeAlindi)
+                                            {
+                                                <span class="badge bg-success"><i class="fas fa-check me-1"></i>Ödendi</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Bekliyor</span>
+                                            }
+                                        </td>
+                                        <td>@o.Aciklama</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>💰 Ödeme bilgisi bulunmamaktadır.
+            </div>
+        }
+    </div>
+
+    <!-- Grup Seanslar -->
+    <div class="tab-pane fade" id="grup" role="tabpanel">
+        @if (Model.GrupSeanslari != null && Model.GrupSeanslari.Any())
+        {
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-users me-2"></i>👥 Katıldığı Grup Seansları
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>📅 Tarih</th>
+                                            <th>🕐 Saat</th>
+                                            <th>👨‍⚕️ Terapist</th>
+                                            <th>👥 Katılımcı</th>
+                                            <th>💰 Ücret</th>
+                                            <th>📊 Durum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var g in Model.GrupSeanslari)
+                                        {
+                                            <tr class="group-session-row">
+                                                <td>
+                                                    <strong>@g.Baslangic.ToString("dd.MM.yyyy")</strong>
+                                                </td>
+                                                <td>@g.Baslangic.ToString("HH:mm")</td>
+                                                <td>@(g.Terapist?.AdSoyad ?? "Belirtilmemiş")</td>
+                                                <td>
+                                                    <span class="badge bg-secondary">
+                                                        <i class="fas fa-user-friends me-1"></i>@(g.GrupKatilimcilar?.Count ?? 0) kişi
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-success fw-bold">₺@(g.Ucret?.ToString("N2") ?? "0.00")</span>
+                                                    @if ((g.GrupKatilimcilar?.Count ?? 0) > 1 && g.Ucret.HasValue)
+                                                    {
+                                                        <br><small class="text-muted">Kişi başı: ₺@((g.Ucret.Value / (g.GrupKatilimcilar?.Count ?? 1)).ToString("N2"))</small>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @{
+                                                        var durum = g.RandevuDurumu.GetDisplayName();
+                                                    }
+                                                    @if (durum.Contains("Tamamlandı"))
+                                                    {
+                                                        <span class="badge bg-success">
+                                                            <i class="fas fa-check me-1"></i>Tamamlandı
+                                                        </span>
+                                                    }
+                                                    else if (durum.Contains("İptal"))
+                                                    {
+                                                        <span class="badge bg-danger">
+                                                            <i class="fas fa-times me-1"></i>İptal
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-warning">
+                                                            <i class="fas fa-clock me-1"></i>@durum
+                                                        </span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-chart-pie me-2"></i>📊 Grup Seansı İstatistikleri
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item">
+                                        <div class="stat-number text-primary">@Model.GrupSeanslari.Count</div>
+                                        <div class="stat-label">Toplam Katılım</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item">
+                                        <div class="stat-number text-success">
+                                            @{
+                                                decimal toplamHarcama = Model.GrupSeanslari.Sum(g => g.Ucret ?? 0);
+                                            }
+                                            ₺@toplamHarcama.ToString("N0")
+                                        </div>
+                                        <div class="stat-label">Toplam Harcama</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>👥 Grup seansı katılımı bulunmamaktadır.
+            </div>
+        }
+    </div>
+
+    <!-- Terapist Seans Raporları -->
+    <div class="tab-pane fade" id="raporlar" role="tabpanel">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h6 class="mb-0"><i class="fas fa-notes-medical me-2"></i>📝 Terapist Seans Raporları</h6>
+            </div>
+            <div class="card-body">
+                @{
+                    var randevuIds = Model.Randevular?.Select(r => r.Id).ToList() ?? new List<int>();
+                }
+                @if (randevuIds.Any())
+                {
+                    <!-- Basit sunum: raporları tablo halinde göster -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Saat</th>
+                                    <th>Terapist</th>
+                                    <th>Rapor Özeti</th>
+                                    <th>Hedefler</th>
+                                    <th>İlerleme</th>
+                                    <th>Sonraki Plan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in Model.Randevular ?? new List<RehabilitasyonRandevuSistemi.Models.Randevu>())
+                                {
+                                    var seansNotu = r.SeansNotu;
+                                    if (seansNotu == null)
+                                    {
+                                        continue;
+                                    }
+                                    <tr>
+                                        <td>@r.Baslangic.ToString("dd.MM.yyyy")</td>
+                                        <td>@r.Baslangic.ToString("HH:mm")</td>
+                                        <td>@(r.Terapist?.AdSoyad ?? "-")</td>
+                                        <td>@(string.IsNullOrWhiteSpace(seansNotu.Not) ? "-" : seansNotu.Not)</td>
+                                        <td>@(string.IsNullOrWhiteSpace(seansNotu.Hedefler) ? "-" : seansNotu.Hedefler)</td>
+                                        <td>@(string.IsNullOrWhiteSpace(seansNotu.Ilerleme) ? "-" : seansNotu.Ilerleme)</td>
+                                        <td>@(string.IsNullOrWhiteSpace(seansNotu.SonrakiPlan) ? "-" : seansNotu.SonrakiPlan)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Bu danışana ait randevu bulunamadığı için rapor listelenemiyor.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Ayrılma Geçmişi -->
+    @if (danisan.KurumdanAyrildiMi)
+    {
+        <div class="tab-pane fade" id="ayrilma" role="tabpanel">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-door-open me-2"></i>🚪 Ayrılma Geçmişi
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <p class="mb-0 text-muted">Bu danışanın ayrılma geçmişi kayıtları</p>
+                        <div>
+                            <a asp-controller="Danisan" asp-action="AyrilmaGecmisi" asp-route-danisanId="@danisan.Id" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-history me-1"></i> Detaylı Görünüm
+                            </a>
+                        </div>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Ayrılma geçmişi detaylarını görmek için "Detaylı Görünüm" butonuna tıklayın.
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+        </div>
+    </div>
+</div>
+
+<!-- 🚪 Kurumdan Ayrılma Formu -->
+@if (danisan.AktifMi && !danisan.KurumdanAyrildiMi)
+{
+    <div class="card-modern mb-4" style="border-left: 4px solid var(--danger);">
+        <div class="card-header">
+            <h6 class="card-title mb-0">
+                <i class="fas fa-user-times kpi-icon me-2"></i>🚪 Kurumdan Ayrılma İşlemi
+            </h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="KurumdanAyrildi" method="post" class="row g-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@danisan.Id" />
+                
+                <div class="col-md-4">
+                    <label for="ayrilmaTarihi" class="form-label fw-semibold text-dark">
+                        <i class="fas fa-calendar me-1 text-danger"></i>
+                        Ayrılma Tarihi
+                    </label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="ayrilmaTarihi" 
+                           name="ayrilmaTarihi" 
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                    <small class="text-muted">Bugünden eski bir tarih seçebilirsiniz</small>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="ayrilmaNedeni" class="form-label fw-semibold text-dark">
+                        <i class="fas fa-comment me-1 text-danger"></i>
+                        Ayrılma Nedeni <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control" 
+                              id="ayrilmaNedeni" 
+                              name="ayrilmaNedeni" 
+                              rows="2" 
+                              placeholder="Ayrılma nedenini detaylı olarak açıklayın..."
+                              required
+                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                </div>
+                
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" 
+                            class="btn-modern btn-danger w-100" 
+                            onclick="return confirm('Bu danışanı kurumdan ayrıldı olarak işaretlemek istediğinizden emin misiniz? Bu işlem geri alınabilir.')">
+                        <i class="fas fa-user-times me-1"></i>
+                        Kurumdan Ayrıldı
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<!-- 🔄 Kurumdan Ayrılma Bilgileri -->
+@if (danisan.KurumdanAyrildiMi)
+{
+    <div class="card-modern mb-4" style="border-left: 4px solid var(--warning);">
+        <div class="card-header">
+            <h6 class="card-title mb-0">
+                <i class="fas fa-exclamation-triangle kpi-icon me-2"></i>⚠️ Kurumdan Ayrılma Bilgileri
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Ayrılma Tarihi:</strong>
+                    <span class="badge bg-danger ms-2">
+                        <i class="fas fa-calendar me-1"></i>
+                        @(danisan.AyrilmaTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")
+                    </span>
+                </div>
+                <div class="col-md-6">
+                    <strong>Ayrılma Nedeni:</strong>
+                    <p class="mb-0 mt-1">@(danisan.AyrilmaNedeni ?? "Belirtilmemiş")</p>
+                </div>
+                <div class="col-md-2">
+                    <form asp-action="TekrarAktifEt" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@danisan.Id" />
+                        <button type="submit" 
+                                class="btn btn-success btn-sm w-100" 
+                                onclick="return confirm('Bu danışanı tekrar aktif etmek istediğinizden emin misiniz?')">
+                            <i class="fas fa-undo me-1"></i>
+                            Tekrar Aktif Et
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- 📋 Doktor Raporu Hızlı Erişim -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-modern" style="border-left: 4px solid var(--primary);">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-file-medical-alt kpi-icon me-2"></i>📋 Doktor Raporu İşlemleri
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Olustur", "DoktorRaporu", new { danisanId = danisan.Id })" 
+                           class="btn-modern btn-success w-100 mb-2">
+                            <i class="fas fa-plus-circle me-1"></i>
+                            Yeni Doktor Raporu
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Index", "DoktorRaporu", new { danisanId = danisan.Id })" 
+                           class="btn-modern btn-info w-100 mb-2">
+                            <i class="fas fa-list me-1"></i>
+                            Mevcut Raporlar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Doktor Yönetimi -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-modern">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-user-md kpi-icon me-2"></i>👨‍⚕️ Takip Eden Doktorlar
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Hızlı Doktor Ekleme Formu -->
+                <form id="hizliDoktorEklemeForm" class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="doktorAdi" class="form-label fw-semibold">
+                            <i class="fas fa-user-md me-1 text-primary"></i>Doktor Adı Soyadı <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" id="doktorAdi" class="form-control" placeholder="Dr. Ahmet Yılmaz" required 
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="uzmanlikAlani" class="form-label fw-semibold">
+                            <i class="fas fa-stethoscope me-1 text-info"></i>Uzmanlık Alanı
+                        </label>
+                        <input type="text" id="uzmanlikAlani" class="form-control" placeholder="Çocuk Nörolojisi"
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="hastaneKurum" class="form-label fw-semibold">
+                            <i class="fas fa-hospital me-1 text-success"></i>Hastane/Kurum
+                        </label>
+                        <input type="text" id="hastaneKurum" class="form-control" placeholder="Ankara Üniversitesi"
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn-modern btn-primary w-100">
+                            <i class="fas fa-plus me-1"></i> Hızlı Ekle
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Doktor Listesi -->
+                <div id="doktor-listesi">
+                    <div class="text-center py-3">
+                        <i class="fas fa-spinner fa-spin"></i> Yükleniyor...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        // Sayfa yüklendiğinde doktorları yükle
+        $(document).ready(function() {
+            loadDanisanDoktorlari();
+            
+            // Hızlı doktor ekleme formu
+            $('#hizliDoktorEklemeForm').on('submit', function(e) {
+                e.preventDefault();
+                hizliDoktorEkle();
+            });
+        });
+
+        // Hızlı doktor ekleme
+        function hizliDoktorEkle() {
+            const doktorAdi = $('#doktorAdi').val().trim();
+            const uzmanlikAlani = $('#uzmanlikAlani').val().trim();
+            const hastaneKurum = $('#hastaneKurum').val().trim();
+            
+            if (!doktorAdi) {
+                alert('Doktor adı soyadı zorunludur.');
+                $('#doktorAdi').focus();
+                return;
+            }
+            
+            // Loading göster
+            const submitBtn = $('#hizliDoktorEklemeForm button[type="submit"]');
+            const originalText = submitBtn.html();
+            submitBtn.html('<i class="fas fa-spinner fa-spin me-1"></i> Ekleniyor...').prop('disabled', true);
+            
+            $.post('@Url.Action("HizliDoktorEkle", "Danisan")', {
+                danisanId: @danisan.Id,
+                adSoyad: doktorAdi,
+                uzmanlikAlani: uzmanlikAlani,
+                hastaneKurum: hastaneKurum,
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            })
+            .done(function(response) {
+                if (response.success) {
+                    // Formu temizle
+                    $('#hizliDoktorEklemeForm')[0].reset();
+                    // Listeyi yenile
+                    loadDanisanDoktorlari();
+                    // Başarı mesajı
+                    showSuccessMessage('Doktor başarıyla eklendi!');
+                } else {
+                    alert('Hata: ' + response.message);
+                }
+            })
+            .fail(function() {
+                alert('Doktor eklenirken bir hata oluştu.');
+            })
+            .always(function() {
+                // Button'u eski haline getir
+                submitBtn.html(originalText).prop('disabled', false);
+            });
+        }
+
+        // Danışanın doktorlarını yükle
+        function loadDanisanDoktorlari() {
+            $.get('@Url.Action("GetDanisanDoktorlari", "Danisan")', { danisanId: @danisan.Id })
+                .done(function(data) {
+                    let html = '';
+                    if (data.length > 0) {
+                        data.forEach(function(doktor) {
+                            html += `
+                                <div class="card mb-3 border-start border-primary border-3">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-6">
+                                                <h6 class="mb-1 fw-bold text-primary">${doktor.adSoyad}</h6>
+                                                <p class="mb-1 text-muted">
+                                                    <i class="fas fa-stethoscope text-info me-1"></i> 
+                                                    ${doktor.uzmanlikAlani || 'Belirtilmemiş'}
+                                                </p>
+                                                <p class="mb-0 text-muted">
+                                                    <i class="fas fa-hospital text-success me-1"></i> 
+                                                    ${doktor.hastaneKurum || 'Belirtilmemiş'}
+                                                </p>
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <div class="btn-group" role="group">
+                                                    <button class="btn btn-primary btn-sm" onclick="doktorRaporuOlustur(${doktor.id}, '${doktor.adSoyad}', '${doktor.uzmanlikAlani || ''}', '${doktor.hastaneKurum || ''}')">
+                                                        <i class="fas fa-file-medical-alt"></i> Rapor Oluştur
+                                                    </button>
+                                                    <button class="btn btn-info btn-sm" onclick="doktorRaporlariGoster(${doktor.id})">
+                                                        <i class="fas fa-list"></i> Raporlar
+                                                    </button>
+                                                    <button class="btn btn-outline-danger btn-sm" onclick="doktorAtamasiKaldir(${doktor.id})">
+                                                        <i class="fas fa-times"></i> Kaldır
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        html = `
+                            <div class="text-center py-4">
+                                <i class="fas fa-user-md fa-3x text-muted mb-3"></i>
+                                <h6 class="text-muted">Henüz doktor atanmamış</h6>
+                                <p class="text-muted">Yukarıdaki formu kullanarak doktor ekleyebilirsiniz.</p>
+                            </div>
+                        `;
+                    }
+                    $('#doktor-listesi').html(html);
+                })
+                .fail(function() {
+                    $('#doktor-listesi').html(`
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> Doktorlar yüklenirken bir hata oluştu.
+                        </div>
+                    `);
+                });
+        }
+
+        // Başarı mesajı göster
+        function showSuccessMessage(message) {
+            const alertHtml = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            $('#doktor-listesi').before(alertHtml);
+            
+            // 3 saniye sonra otomatik kapat
+            setTimeout(function() {
+                $('.alert-success').fadeOut();
+            }, 3000);
+        }
+
+        // Doktor atamasını kaldır
+        function doktorAtamasiKaldir(doktorId) {
+            if (confirm('Bu doktor atamasını kaldırmak istediğinizden emin misiniz?')) {
+                const bitisTarihi = new Date().toISOString().split('T')[0];
+                
+                $.post('@Url.Action("DoktorAtamasiKaldir", "Danisan")', {
+                    danisanId: @danisan.Id,
+                    doktorId: doktorId,
+                    bitisTarihi: bitisTarihi,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        loadDanisanDoktorlari();
+                        alert('Doktor ataması kaldırıldı.');
+                    } else {
+                        alert('Hata: ' + response.message);
+                    }
+                })
+                .fail(function() {
+                    alert('Doktor ataması kaldırılırken bir hata oluştu.');
+                });
+            }
+        }
+
+        // Doktor raporu oluştur
+        function doktorRaporuOlustur(doktorId, doktorAdi, uzmanlikAlani, hastaneKurum) {
+            const url = '@Url.Action("Olustur", "DoktorRaporu")' + 
+                '?danisanId=' + @danisan.Id + 
+                '&doktorId=' + doktorId +
+                '&doktorAdi=' + encodeURIComponent(doktorAdi) +
+                '&doktorUzmanlik=' + encodeURIComponent(uzmanlikAlani) +
+                '&doktorKurum=' + encodeURIComponent(hastaneKurum);
+            
+            window.location.href = url;
+        }
+
+        // Doktor raporlarını göster
+        function doktorRaporlariGoster(doktorId) {
+            const url = '@Url.Action("Index", "DoktorRaporu")' + 
+                '?danisanId=' + @danisan.Id + 
+                '&doktorId=' + doktorId;
+            
+            window.location.href = url;
+        }
+
+    </script>
+}
+
+</div>

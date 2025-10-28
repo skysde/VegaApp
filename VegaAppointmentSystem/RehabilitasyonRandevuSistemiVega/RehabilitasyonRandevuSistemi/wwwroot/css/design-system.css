@@ -1,0 +1,507 @@
+/* 🎨 PROFESYONEL TASARIM SİSTEMİ - TÜM PROJE İÇİN */
+/* Modern, okunabilir ve tutarlı tasarım sistemi */
+
+:root {
+  /* 🎨 PROFESYONEL RENK PALETİ */
+  --primary: #2563eb;           /* Ana mavi - profesyonel */
+  --primary-light: #3b82f6;     /* Açık mavi */
+  --primary-dark: #1d4ed8;      /* Koyu mavi */
+  --primary-50: #eff6ff;        /* Çok açık mavi */
+  --primary-100: #dbeafe;       /* Açık mavi */
+  --primary-200: #bfdbfe;       /* Orta açık mavi */
+  --primary-300: #93c5fd;       /* Orta mavi */
+  --primary-400: #60a5fa;       /* Orta koyu mavi */
+  --primary-500: #3b82f6;       /* Standart mavi */
+  --primary-600: #2563eb;       /* Koyu mavi */
+  --primary-700: #1d4ed8;       /* Daha koyu mavi */
+  --primary-800: #1e40af;       /* Çok koyu mavi */
+  --primary-900: #1e3a8a;       /* En koyu mavi */
+  
+  --secondary: #64748b;         /* Nötr gri */
+  --secondary-light: #94a3b8;   /* Açık gri */
+  --secondary-dark: #475569;    /* Koyu gri */
+  
+  --success: #059669;           /* Yeşil */
+  --success-light: #10b981;     /* Açık yeşil */
+  --success-dark: #047857;      /* Koyu yeşil */
+  --success-50: #ecfdf5;        /* Çok açık yeşil */
+  --success-500: #10b981;       /* Standart yeşil */
+  --success-600: #059669;       /* Koyu yeşil */
+  
+  --warning: #d97706;           /* Turuncu */
+  --warning-light: #f59e0b;     /* Açık turuncu */
+  --warning-dark: #b45309;      /* Koyu turuncu */
+  --warning-50: #fffbeb;        /* Çok açık turuncu */
+  --warning-500: #f59e0b;       /* Standart turuncu */
+  --warning-600: #d97706;       /* Koyu turuncu */
+  
+  --danger: #dc2626;            /* Kırmızı */
+  --danger-light: #ef4444;      /* Açık kırmızı */
+  --danger-dark: #b91c1c;       /* Koyu kırmızı */
+  --danger-50: #fef2f2;         /* Çok açık kırmızı */
+  --danger-500: #ef4444;        /* Standart kırmızı */
+  --danger-600: #dc2626;        /* Koyu kırmızı */
+  
+  --info: #0891b2;              /* Mavi-yeşil */
+  --info-light: #06b6d4;        /* Açık mavi-yeşil */
+  --info-dark: #0e7490;         /* Koyu mavi-yeşil */
+  --info-50: #ecfeff;           /* Çok açık mavi-yeşil */
+  --info-500: #06b6d4;          /* Standart mavi-yeşil */
+  --info-600: #0891b2;          /* Koyu mavi-yeşil */
+  
+  /* 🎨 NÖTR RENKLER */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  
+  /* 📝 METİN RENKLERİ */
+  --text-primary: #0f172a;      /* Koyu metin - yüksek kontrast */
+  --text-secondary: #475569;    /* Orta metin */
+  --text-muted: #64748b;        /* Soluk metin */
+  --text-white: #ffffff;        /* Beyaz metin */
+  --text-light: #f8fafc;        /* Açık metin */
+  
+  /* 🎨 ARKA PLAN RENKLERİ */
+  --bg-primary: #ffffff;        /* Ana arka plan */
+  --bg-secondary: #f8fafc;      /* İkincil arka plan */
+  --bg-card: #ffffff;           /* Kart arka planı */
+  --bg-overlay: rgba(0, 0, 0, 0.5); /* Overlay */
+  --bg-hover: #f1f5f9;          /* Hover arka planı */
+  
+  /* 🌈 GRADIENTLER */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --gradient-success: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  --gradient-warning: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  --gradient-danger: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  --gradient-info: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  
+  /* 📐 GÖLGELER */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* 🔄 GEÇİŞLER */
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+  --transition-slow: all 0.3s ease;
+  --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* 📏 BORDER RADIUS */
+  --radius-sm: 0.375rem;        /* 6px */
+  --radius-md: 0.5rem;          /* 8px */
+  --radius-lg: 0.75rem;         /* 12px */
+  --radius-xl: 1rem;            /* 16px */
+  --radius-2xl: 1.5rem;         /* 24px */
+  --radius-full: 9999px;        /* Tam yuvarlak */
+  
+  /* 📏 SPACING SİSTEMİ */
+  --space-1: 0.25rem;           /* 4px */
+  --space-2: 0.5rem;            /* 8px */
+  --space-3: 0.75rem;           /* 12px */
+  --space-4: 1rem;              /* 16px */
+  --space-5: 1.25rem;           /* 20px */
+  --space-6: 1.5rem;            /* 24px */
+  --space-8: 2rem;              /* 32px */
+  --space-10: 2.5rem;           /* 40px */
+  --space-12: 3rem;             /* 48px */
+  --space-16: 4rem;             /* 64px */
+  --space-20: 5rem;             /* 80px */
+  
+  /* 📱 BREAKPOINTS */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* 🎯 Z-INDEX SİSTEMİ */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+}
+
+/* 🌙 DARK MODE */
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-white: #ffffff;
+  --text-light: #f8fafc;
+  
+  --gray-50: #1e293b;
+  --gray-100: #334155;
+  --gray-200: #475569;
+  --gray-300: #64748b;
+  --gray-400: #94a3b8;
+  --gray-500: #cbd5e1;
+  --gray-600: #e2e8f0;
+  --gray-700: #f1f5f9;
+  --gray-800: #f8fafc;
+  --gray-900: #ffffff;
+  
+  --bg-hover: #334155;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* 🎨 PROFESYONEL KART TASARIMI */
+.professional-card {
+  background: var(--bg-card);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+
+.professional-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.professional-card-header {
+  background: var(--gradient-primary);
+  color: var(--text-white);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.professional-card-header h3 {
+  color: var(--text-white);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.professional-card-content {
+  padding: var(--space-6);
+  background: var(--bg-card);
+}
+
+/* 🎨 PROFESYONEL BUTON TASARIMI */
+.btn-professional {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 2.5rem;
+}
+
+.btn-professional:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-professional:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--text-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-md);
+  color: var(--text-white);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--gray-300);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-success {
+  background: var(--gradient-success);
+  color: var(--text-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-success:hover {
+  box-shadow: var(--shadow-md);
+  color: var(--text-white);
+}
+
+.btn-warning {
+  background: var(--gradient-warning);
+  color: var(--text-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-warning:hover {
+  box-shadow: var(--shadow-md);
+  color: var(--text-white);
+}
+
+.btn-danger {
+  background: var(--gradient-danger);
+  color: var(--text-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+  box-shadow: var(--shadow-md);
+  color: var(--text-white);
+}
+
+/* 🎨 PROFESYONEL FORM TASARIMI */
+.form-professional {
+  background: var(--bg-card);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-6);
+}
+
+.form-label {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:read-only {
+  background: var(--gray-50);
+  cursor: not-allowed;
+  border-color: var(--gray-200);
+}
+
+/* 🎨 PROFESYONEL BADGE TASARIMI */
+.badge-professional {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-success {
+  background: var(--gradient-success);
+  color: var(--text-white);
+}
+
+.badge-warning {
+  background: var(--gradient-warning);
+  color: var(--text-white);
+}
+
+.badge-danger {
+  background: var(--gradient-danger);
+  color: var(--text-white);
+}
+
+.badge-info {
+  background: var(--gradient-info);
+  color: var(--text-white);
+}
+
+.badge-primary {
+  background: var(--gradient-primary);
+  color: var(--text-white);
+}
+
+/* 📱 RESPONSIVE UTILITIES */
+@media (max-width: 1024px) {
+  .professional-card-header,
+  .professional-card-content {
+    padding: var(--space-5);
+  }
+  
+  .form-professional {
+    padding: var(--space-6);
+  }
+  
+  .btn-professional {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .professional-card-header,
+  .professional-card-content {
+    padding: var(--space-4);
+  }
+  
+  .form-professional {
+    padding: var(--space-4);
+  }
+  
+  .btn-professional {
+    width: 100%;
+    justify-content: center;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .professional-card-header,
+  .professional-card-content {
+    padding: var(--space-3);
+  }
+  
+  .form-professional {
+    padding: var(--space-3);
+  }
+  
+  .btn-professional {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.75rem;
+  }
+  
+  .section-header h3 {
+    font-size: 1rem;
+  }
+  
+  .appointment-title,
+  .edit-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* 🎯 ACCESSIBILITY */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 🎨 ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.6s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

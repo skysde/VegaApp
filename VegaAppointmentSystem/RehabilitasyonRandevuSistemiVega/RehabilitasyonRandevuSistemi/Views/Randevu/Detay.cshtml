@@ -1,0 +1,367 @@
+@model RehabilitasyonRandevuSistemi.Models.Randevu
+@using RehabilitasyonRandevuSistemi.Extensions
+
+@{
+    ViewData["Title"] = "Randevu Detayı";
+    var sure = Model.Bitis - Model.Baslangic;
+    var sureDakika = Math.Round(sure.TotalMinutes, 0);
+}
+
+<!-- 🎨 Modern Design System -->
+@section Styles {
+    <link href="~/css/unified-design-system.css" rel="stylesheet" />
+}
+
+<!-- 🎯 Modern Randevu Detay Sayfası -->
+<div class="container-fluid py-4">
+    <!-- 🎨 Modern Hero Section -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="status-modern @(Model.RandevuDurumu.ToString().ToLower())">
+                        @Model.RandevuDurumu.GetDisplayName()
+                    </div>
+                </div>
+                <h1 class="mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2.25rem;">
+                    <i class="fas fa-calendar-alt me-3"></i>
+                    Randevu Detayı
+                </h1>
+                <div class="d-flex flex-wrap gap-4 mt-3">
+                    <div class="d-flex align-items-center gap-2" style="color: var(--gray-600); font-weight: 500;">
+                        <i class="fas fa-calendar-alt" style="color: var(--primary);"></i>
+                        <span>@Model.Baslangic.ToString("dd MMMM yyyy, dddd")</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2" style="color: var(--gray-600); font-weight: 500;">
+                        <i class="fas fa-clock" style="color: var(--primary);"></i>
+                        <span>@Model.Baslangic.ToString("HH:mm") - @Model.Bitis.ToString("HH:mm")</span>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-group-modern">
+                <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn-modern btn-primary">
+                    <i class="fas fa-edit"></i>
+                    Düzenle
+                </a>
+                <button class="btn-modern btn-outline-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    Yazdır
+                </button>
+                <button class="btn-modern btn-danger" data-action="delete-appointment">
+                    <i class="fas fa-trash"></i>
+                    Sil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📱 Modern Main Content -->
+    <div class="dashboard-grid">
+        <!-- 👤 Modern Patient Info Card -->
+        @if (!Model.GrupSeansiMi)
+        {
+            <div class="card-modern animate-fade-in-up animate-stagger-1">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Danışan Bilgileri</h3>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="kpi-icon" style="width: 40px; height: 40px; font-size: 1rem; background: var(--gradient-primary);">
+                                <span style="color: white; font-weight: 700;">@(Model.Danisan?.AdSoyad?.Substring(0, 1) ?? "D")</span>
+                            </div>
+                            <h4 style="font-weight: 700; color: var(--gray-900); margin: 0;">@(Model.Danisan?.AdSoyad ?? "Bilinmiyor")</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-phone" style="color: var(--primary);"></i>
+                            <span style="color: var(--gray-700); font-weight: 500;">@(Model.Danisan?.Telefon ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                            <span style="color: var(--gray-700); font-weight: 500;">@(Model.Danisan?.Email ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- 📅 Modern Appointment Details Card -->
+        <div class="card-modern animate-fade-in-up animate-stagger-2">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Randevu Detayları</h3>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Tarih</label>
+                    <div style="color: var(--gray-900); font-weight: 500;">@Model.Baslangic.ToString("dd MMMM yyyy, dddd")</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Saat</label>
+                    <div style="color: var(--gray-900); font-weight: 500;">@Model.Baslangic.ToString("HH:mm") - @Model.Bitis.ToString("HH:mm")</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Süre</label>
+                    <div style="color: var(--gray-900); font-weight: 500;">@sureDakika dakika</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Durum</label>
+                    <div>
+                        <span class="status-modern @(Model.RandevuDurumu.ToString().ToLower())">
+                            @Model.RandevuDurumu.GetDisplayName()
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Tür</label>
+                    <div style="color: var(--gray-900); font-weight: 500;">
+                        <i class="@(Model.RandevuTuru == RehabilitasyonRandevuSistemi.Models.Enums.RandevuTuru.Degerlendirme ? "fas fa-clipboard-check" : "fas fa-sync-alt") me-2"></i>
+                        @Model.RandevuTuru.GetDisplayName()
+                    </div>
+                </div>
+                @if (Model.TekrarPeriyodu != null)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Tekrar</label>
+                        <div>
+                            <span class="status-modern info">
+                                <i class="fas fa-repeat me-1"></i>
+                                @Model.TekrarPeriyodu.GetDisplayName()
+                            </span>
+                            @if (Model.TekrarSiraNo.HasValue)
+                            {
+                                <small style="color: var(--gray-500); margin-left: 0.5rem;">
+                                    (@Model.TekrarSiraNo/@Model.TekrarSayisi)
+                                </small>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- 👨‍⚕️ Modern Therapist Card -->
+        <div class="card-modern animate-fade-in-up animate-stagger-3">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Terapist</h3>
+            </div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon" style="width: 40px; height: 40px; font-size: 1rem; background: var(--gradient-info);">
+                            <i class="fas fa-user-md" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; color: var(--gray-900); margin: 0 0 0.25rem 0;">@(Model.Terapist?.AdSoyad ?? "Bilinmiyor")</h4>
+                            <p style="color: var(--gray-600); margin: 0; font-weight: 500;">@(Model.Terapist?.UzmanlikAlaniKategorisi?.Ad ?? "Belirtilmemiş")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 💰 Modern Payment Card -->
+        <div class="card-modern animate-fade-in-up animate-stagger-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Ödeme Bilgileri</h3>
+            </div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center p-3" style="background: var(--gray-50); border-radius: var(--radius-md); border: 1px solid var(--gray-200);">
+                        <div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900);">@(Model.Ucret?.ToString("C2") ?? "Belirtilmemiş")</div>
+                        </div>
+                        <div>
+                            <span class="status-modern @(Model.OdemeAlindi ? "success" : "warning")">
+                                @(Model.OdemeAlindi ? "Ödendi" : "Bekliyor")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👥 Modern Group Session Card (Sadece Grup Seansı) -->
+        @if (Model.GrupSeansiMi)
+        {
+            <div class="card-modern animate-fade-in-up animate-stagger-5">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Grup Seansı Bilgileri</h3>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Grup Seansı</label>
+                        <div style="color: var(--gray-900); font-weight: 500;">@(Model.GrupSeansiMi ? "Evet" : "Hayır")</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Katılımcı Sayısı</label>
+                        <div style="color: var(--gray-900); font-weight: 500;">@(Model.GrupKatilimciSayisi)</div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- 📝 Modern Notes Card -->
+        @if (!string.IsNullOrEmpty(Model.Not))
+        {
+            <div class="card-modern animate-fade-in-up animate-stagger-6">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Notlar</h3>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div style="color: var(--gray-900); font-weight: 500; line-height: 1.6; padding: 1rem; background: var(--gray-50); border-radius: var(--radius-md); border: 1px solid var(--gray-200);">
+                            @Model.Not
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+            <!-- 📝 Pre-registration Notes -->
+            @if (!string.IsNullOrEmpty(Model.OnKayitNotu))
+            {
+                <div class="info-card pre-registration-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Ön-kayıt Notu</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="pre-registration-content">
+                            <p>@Model.OnKayitNotu</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- 🎯 Quick Actions Sidebar -->
+        <div class="quick-actions-sidebar">
+            <div class="action-group">
+                <h4>Hızlı İşlemler</h4>
+                <div class="action-buttons">
+                    <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn-professional btn-primary">
+                        <i class="fas fa-edit"></i>
+                        <span>Düzenle</span>
+                    </a>
+                    <button class="btn-professional btn-secondary" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        <span>Yazdır</span>
+                    </button>
+                    <button class="btn-professional btn-info" data-action="share">
+                        <i class="fas fa-share"></i>
+                        <span>Paylaş</span>
+                    </button>
+                    <a asp-action="Index" class="btn-professional btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Geri Dön</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 📋 Reports Section -->
+            <div class="action-group">
+                <h4>Raporlar</h4>
+                <div class="reports-list">
+                    <p class="text-muted">Rapor bulunamadı</p>
+                </div>
+            </div>
+
+            <!-- 🔍 System Info (Admin/Yetkili) -->
+            @if (User.IsInRole("Admin") || User.IsInRole("Yetkili"))
+            {
+                <div class="action-group">
+                    <h4>Sistem Bilgileri</h4>
+                    <div class="system-info">
+                        <p><strong>ID:</strong> @Model.Id</p>
+                        <p><strong>Oluşturulma:</strong> @Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                               @if (!string.IsNullOrEmpty(Model.DegisiklikLogu))
+                               {
+                                   <p><strong>Son Değişiklik:</strong> @Model.GuncellenmeTarihi?.ToString("dd.MM.yyyy HH:mm")</p>
+                               }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+                        
+<!-- 🎯 Scripts - Ultra Modern -->
+@section Scripts {
+    <script src="~/js/randevu-detail.js" defer></script>
+    <script src="~/js/tekrarlayan-randevu.js" defer></script>
+    
+    <script>
+        // 🎯 Ultra Modern Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Randevu ID'sini data attribute olarak ekle
+            const randevuIdEl = document.createElement('div');
+            randevuIdEl.setAttribute('data-randevu-id', '@Model.Id');
+            randevuIdEl.style.display = 'none';
+            document.body.appendChild(randevuIdEl);
+            
+            // Grup seansı kontrolü
+            if (@Model.GrupSeansiMi.ToString().ToLower()) {
+                document.body.classList.add('grup-seansi');
+            }
+            
+            // Card hover effects
+            const infoCards = document.querySelectorAll('.info-card');
+            infoCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Action buttons hover effects
+            const actionButtons = document.querySelectorAll('.btn-professional');
+            actionButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // 🔁 Tekrarlayan randevu serisi durumunu yükle
+        @if (Model.TekrarlayanRandevuGrupId.HasValue)
+        {
+            <text>
+            loadTekrarlayanRandevuSerisiDurumu('@Model.TekrarlayanRandevuGrupId');
+            </text>
+        }
+    </script>
+    
+    <!-- 🔁 Tekrarlayan Randevu Modal -->
+    @await Html.PartialAsync("_TekrarlayanRandevuSerisiModal")
+}

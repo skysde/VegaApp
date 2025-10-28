@@ -1,0 +1,455 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.AGTESimpleViewModel
+@{
+    ViewData["Title"] = "AGTE Testi Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-edit me-2"></i>
+                        AGTE Testi Düzenle - @Model.DanisanAdi
+                    </h4>
+                    <div class="card-tools">
+                        <a href="@Url.Action("Index")" class="btn btn-light btn-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Geri Dön
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="TestDuzenle" method="post" id="agteForm">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="Id" type="hidden" />
+                        
+                        <div class="row">
+                            <!-- Sol Kolon - Temel Bilgiler -->
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Temel Bilgiler</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="DanisanId" class="form-label">Danışan *</label>
+                                            <select asp-for="DanisanId" class="form-select" asp-items="ViewBag.Danisanlar">
+                                                <option value="">Danışan Seçiniz</option>
+                                            </select>
+                                            <span asp-validation-for="DanisanId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="TerapistId" class="form-label">Terapist *</label>
+                                            <select asp-for="TerapistId" class="form-select" asp-items="ViewBag.Terapistler">
+                                                <option value="">Terapist Seçiniz</option>
+                                            </select>
+                                            <span asp-validation-for="TerapistId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="TestTarihi" class="form-label">Test Tarihi *</label>
+                                            <input asp-for="TestTarihi" type="date" class="form-control" />
+                                            <span asp-validation-for="TestTarihi" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="YasYil" class="form-label">Yaş (Yıl) *</label>
+                                            <input asp-for="YasYil" type="number" class="form-control" min="0" />
+                                            <span asp-validation-for="YasYil" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Notlar ve Değerlendirmeler -->
+                                <div class="card mt-3">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Notlar ve Değerlendirmeler</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="Notlar" class="form-label">Notlar</label>
+                                            <textarea asp-for="Notlar" class="form-control" rows="3" 
+                                                      placeholder="Test sırasında gözlemlediğiniz önemli noktalar..."></textarea>
+                                            <span asp-validation-for="Notlar" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Degerlendirmeler" class="form-label">Değerlendirmeler</label>
+                                            <textarea asp-for="Degerlendirmeler" class="form-control" rows="3" 
+                                                      placeholder="Genel değerlendirme ve öneriler..."></textarea>
+                                            <span asp-validation-for="Degerlendirmeler" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sağ Kolon - Çizim Alanı -->
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">AGTE Gelişim Profili Çizimi</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Çizim Araçları -->
+                                        <div class="row mb-3">
+                                            <div class="col-12">
+                                                <div class="btn-group mb-2" role="group">
+                                                    <button type="button" class="btn btn-outline-primary active" id="penTool" onclick="selectTool('pen')">
+                                                        <i class="fas fa-pen"></i> Kalem
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary" id="pointTool" onclick="selectTool('point')">
+                                                        <i class="fas fa-circle"></i> Nokta
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary" id="lineTool" onclick="selectTool('line')">
+                                                        <i class="fas fa-minus"></i> Çizgi
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger" id="eraserTool" onclick="selectTool('eraser')">
+                                                        <i class="fas fa-eraser"></i> Silgi
+                                                    </button>
+                                                </div>
+                                                
+                                                <div class="btn-group mb-2" role="group">
+                                                    <button type="button" class="btn btn-outline-secondary" onclick="undo()">
+                                                        <i class="fas fa-undo"></i> Geri Al
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-secondary" onclick="redo()">
+                                                        <i class="fas fa-redo"></i> İleri Al
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-warning" onclick="clearDrawing()">
+                                                        <i class="fas fa-trash"></i> Temizle
+                                                    </button>
+                                                </div>
+                                                
+                                                <div class="btn-group mb-2" role="group">
+                                                    <button type="button" class="btn btn-sm" style="background-color: #000000; color: white;" onclick="selectColor('#000000')">Siyah</button>
+                                                    <button type="button" class="btn btn-sm" style="background-color: #ff0000; color: white;" onclick="selectColor('#ff0000')">Kırmızı</button>
+                                                    <button type="button" class="btn btn-sm" style="background-color: #0000ff; color: white;" onclick="selectColor('#0000ff')">Mavi</button>
+                                                    <button type="button" class="btn btn-sm" style="background-color: #00ff00; color: black;" onclick="selectColor('#00ff00')">Yeşil</button>
+                                                    <button type="button" class="btn btn-sm" style="background-color: #ffff00; color: black;" onclick="selectColor('#ffff00')">Sarı</button>
+                                                </div>
+                                                
+                                                <div class="btn-group mb-2" role="group">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectThickness(1)">1px</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectThickness(2)">2px</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary active" onclick="selectThickness(3)">3px</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectThickness(5)">5px</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectThickness(8)">8px</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Canvas Container -->
+                                        <div class="position-relative d-flex justify-content-center">
+                                            <div class="border rounded" style="position: relative; display: inline-block;">
+                                                <!-- Gerçek AGTE Profil Şablonu -->
+                                                <img src="~/images/agte-blank-chart.png" alt="AGTE Profil Şablonu" id="agteTemplate" style="width: 1000px; height: 800px; border: 2px solid #ddd; border-radius: 4px;">
+                                                
+                                                <!-- Canvas - Çizim alanı -->
+                                                <canvas id="drawingCanvas" width="1000" height="800" style="position: absolute; top: 0; left: 0; z-index: 10; cursor: crosshair; border: none; border-radius: 4px;"></canvas>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Çizim Verisi Gizli Alan -->
+                                        <input type="hidden" asp-for="CizimVerisi" id="cizimVerisi" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Butonları -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> İptal
+                                    </a>
+                                    <button type="submit" class="btn btn-primary" onclick="saveDrawingData()">
+                                        <i class="fas fa-save"></i> Güncelle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let canvas, ctx;
+        let isDrawing = false;
+        let currentTool = 'pen';
+        let currentColor = '#000000';
+        let currentThickness = 3;
+        let drawingHistory = [];
+        let historyIndex = -1;
+        let startX, startY;
+        let isLineDrawing = false;
+
+        // Canvas başlatma
+        window.onload = function() {
+            canvas = document.getElementById('drawingCanvas');
+            ctx = canvas.getContext('2d');
+            
+            // Canvas boyutunu resme göre ayarla
+            const templateImg = document.getElementById('agteTemplate');
+            if (templateImg) {
+                canvas.width = templateImg.offsetWidth;
+                canvas.height = templateImg.offsetHeight;
+            }
+            
+            // Canvas ayarları
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = currentThickness;
+            ctx.strokeStyle = currentColor;
+            ctx.fillStyle = currentColor;
+            
+            // Mevcut çizim verisini yükle
+            @if (!string.IsNullOrEmpty(Model.CizimVerisi))
+            {
+                <text>
+                loadDrawing('@Html.Raw(Model.CizimVerisi)');
+                </text>
+            }
+            
+            // Event listeners
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+            
+            // Otomatik kaydetme (her 30 saniyede bir)
+            setInterval(autoSave, 30000);
+        };
+
+        function selectTool(tool) {
+            currentTool = tool;
+            
+            // Update button states
+            document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update cursor
+            switch(tool) {
+                case 'pen':
+                    canvas.style.cursor = 'crosshair';
+                    break;
+                case 'point':
+                    canvas.style.cursor = 'crosshair';
+                    break;
+                case 'line':
+                    canvas.style.cursor = 'crosshair';
+                    break;
+                case 'eraser':
+                    canvas.style.cursor = 'grab';
+                    break;
+            }
+        }
+
+        function selectColor(color) {
+            currentColor = color;
+            document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function selectThickness(thickness) {
+            currentThickness = thickness;
+            document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            startX = x;
+            startY = y;
+            
+            // Canvas ayarlarını araç tipine göre ayarla
+            if (currentTool === 'eraser') {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.lineWidth = currentThickness * 2; // Silgi daha kalın
+            } else {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.lineWidth = currentThickness;
+                ctx.strokeStyle = currentColor;
+                ctx.fillStyle = currentColor;
+            }
+            
+            if (currentTool === 'point') {
+                drawPoint(x, y);
+            } else if (currentTool === 'line') {
+                isLineDrawing = true;
+                // Önceki durumu kaydet
+                saveState();
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            if (currentTool === 'pen') {
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            } else if (currentTool === 'eraser') {
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            } else if (currentTool === 'line' && isLineDrawing) {
+                // Önceki çizimi temizle
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                // Önceki durumu geri yükle
+                if (historyIndex >= 0 && drawingHistory[historyIndex]) {
+                    const img = new Image();
+                    img.onload = function() {
+                        ctx.drawImage(img, 0, 0);
+                        // Yeni çizgiyi çiz
+                        ctx.beginPath();
+                        ctx.moveTo(startX, startY);
+                        ctx.lineTo(x, y);
+                        ctx.stroke();
+                    };
+                    img.src = drawingHistory[historyIndex];
+                } else {
+                    // Yeni çizgiyi çiz
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(x, y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function stopDrawing() {
+            if (isDrawing) {
+                isDrawing = false;
+                isLineDrawing = false;
+                // Canvas ayarlarını sıfırla
+                ctx.globalCompositeOperation = 'source-over';
+                saveState();
+            }
+        }
+
+        function drawPoint(x, y) {
+            ctx.beginPath();
+            ctx.arc(x, y, currentThickness, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function saveState() {
+            historyIndex++;
+            if (historyIndex < drawingHistory.length) {
+                drawingHistory.length = historyIndex;
+            }
+            drawingHistory.push(canvas.toDataURL());
+        }
+
+        function undo() {
+            if (historyIndex > 0) {
+                historyIndex--;
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = drawingHistory[historyIndex];
+            }
+        }
+
+        function redo() {
+            if (historyIndex < drawingHistory.length - 1) {
+                historyIndex++;
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = drawingHistory[historyIndex];
+            }
+        }
+
+        function clearDrawing() {
+            if (confirm('Çizimi temizlemek istediğinizden emin misiniz?')) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                saveState();
+            }
+        }
+
+        function autoSave() {
+            // Çizim verisini gizli alana kaydet
+            const drawingData = canvas.toDataURL();
+            document.getElementById('cizimVerisi').value = drawingData;
+            console.log('Otomatik kaydetme yapıldı');
+        }
+
+        function saveDrawingData() {
+            // Çizim verisini gizli alana kaydet
+            const drawingData = canvas.toDataURL();
+            document.getElementById('cizimVerisi').value = drawingData;
+        }
+
+        function loadDrawing(drawingData) {
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+                saveState();
+            };
+            img.src = drawingData;
+        }
+
+        // Form validasyonu
+        document.getElementById('agteForm').addEventListener('submit', function(e) {
+            const danisanId = document.getElementById('DanisanId').value;
+            const terapistId = document.getElementById('TerapistId').value;
+            const testTarihi = document.getElementById('TestTarihi').value;
+            const yasYil = document.getElementById('YasYil').value;
+            
+            if (!danisanId || !terapistId || !testTarihi || !yasYil) {
+                e.preventDefault();
+                alert('Lütfen tüm zorunlu alanları doldurun.');
+                return false;
+            }
+            
+            // Çizim verisini kaydet
+            saveDrawingData();
+        });
+    </script>
+}

@@ -1,0 +1,2847 @@
+/* 🎨 Professional Dashboard Styles - Modern & Corporate */
+/* CSS Variables - REMOVED (consolidated in site.css) */
+
+/* 🎨 Dashboard Container */
+.dashboard-container {
+    background: var(--gradient-bg);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* 📅 Randevu Kartları - Durum Renkleri - KALDIRILDI: calendar-views.css'de zaten var */
+
+/* 📱 Mobile Responsive Design - Fully Consolidated */
+@media (max-width: 768px) {
+    /* Layout & Structure */
+    .dashboard-container { padding: 1.5rem 0; }
+    .calendar-header { padding: 1.5rem; }
+    .calendar-header-content { flex-direction: column; gap: 1rem; align-items: stretch; }
+    .calendar-controls { flex-direction: column; gap: 0.5rem; }
+    .quick-form-section .row { margin: 0; }
+    .quick-form-section .col-md-3, .quick-form-section .col-md-4 { padding: 0.25rem; }
+    
+    /* Typography */
+    .calendar-title { font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .calendar-subtitle { font-size: 0.75rem; margin-bottom: 0.5rem; }
+    .kpi-content h3 { font-size: 1.5rem; }
+    .therapist-info { font-size: 0.75rem; }
+    .stat-badge { font-size: 0.6rem; padding: 0.15rem 0.3rem; }
+    
+    /* Cards & Components - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    /* Buttons & Actions */
+    .btn-group { flex-direction: column; width: 100%; }
+    .btn-group .btn { border-radius: 6px; margin-bottom: 0.25rem; }
+    .quick-actions { flex-direction: column; gap: 0.5rem; }
+    .quick-actions .btn { width: 100%; font-size: 0.8rem; padding: 0.5rem; }
+    .btn { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
+    
+    /* Forms & Inputs */
+    .form-control { font-size: 0.875rem; padding: 0.375rem 0.75rem; }
+    .danisan-item { padding: 0.5rem; gap: 0.75rem; }
+    .danisan-avatar { width: 32px; height: 32px; font-size: 12px; }
+    .danisan-name { font-size: 0.875rem; }
+    .danisan-details { font-size: 0.75rem; }
+    .danisan-actions { flex-direction: column; gap: 0.25rem; }
+    .modal-actions { flex-direction: column; gap: 0.25rem; }
+    .modal-actions .btn { width: 100%; }
+    
+    /* Calendar & Tables - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    /* Modals & Overlays */
+    .modal-dialog { margin: 0.5rem; max-width: calc(100% - 1rem); }
+    .modal-lg { max-width: 95%; }
+    .modern-modal-body { padding: 2rem; }
+    .form-section { padding: 1.5rem; }
+    .modern-modal-header { padding: 1.5rem; }
+    .modern-modal .modal-title { font-size: 1.5rem; }
+    .footer-content { flex-direction: column; }
+    .modern-btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 576px) {
+    .dashboard-container {
+        padding: 1rem 0;
+    }
+    
+    /* appointment-card - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    .appointment-time {
+        font-size: 0.65rem;
+    }
+    
+    .appointment-patient {
+        font-size: 0.65rem;
+    }
+    
+    .appointment-status {
+        font-size: 0.55rem;
+        padding: 1px 3px;
+    }
+    
+    .calendar-header {
+        padding: 1rem;
+    }
+    
+    .calendar-title {
+        font-size: 1rem;
+    }
+    
+    .modal-xl {
+        max-width: 95vw;
+        margin: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+        max-height: calc(100vh - 100px);
+    }
+    
+    .form-section {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .form-label {
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+    
+    .btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* 📱 Tablet Responsive Design */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .dashboard-container {
+        padding: 1.75rem 0;
+    }
+    
+    /* appointment-card - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    .appointment-time {
+        font-size: 0.75rem;
+    }
+    
+    .appointment-patient {
+        font-size: 0.75rem;
+    }
+    
+    .appointment-status {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+    }
+    
+    .calendar-header {
+        padding: 2rem;
+    }
+    
+    .calendar-title {
+        font-size: 1.4rem;
+    }
+    
+    .modal-xl {
+        max-width: 90vw;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+/* 🖥️ Desktop Responsive Design */
+@media (min-width: 1025px) {
+    .dashboard-container {
+        padding: 2rem 0;
+    }
+    
+    /* appointment-card - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    .appointment-time {
+        font-size: 0.8rem;
+    }
+    
+    .appointment-patient {
+        font-size: 0.8rem;
+    }
+    
+    .appointment-status {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+    
+    .calendar-header {
+        padding: 2.5rem;
+    }
+    
+    .calendar-title {
+        font-size: 1.6rem;
+    }
+    
+    .modal-xl {
+        max-width: 1140px;
+    }
+    
+    .modal-body {
+        padding: 2rem;
+    }
+}
+
+/* 🎨 Enhanced Visual Improvements - Removed (Duplicate) */
+
+.appointment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.appointment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border-color);
+}
+
+/* 🎨 Randevu Durumu Renkleri - KALDIRILDI: calendar-views.css'de yeni sistem kullanılıyor */
+
+/* 📝 Randevu içeriği */
+.appointment-content {
+    position: relative;
+    z-index: 1;
+}
+
+.appointment-patient {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.appointment-time {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.appointment-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+/* 🎯 Durum ikonları - KALDIRILDI: calendar-views.css'de yeni sistem kullanılıyor */
+
+/* 📅 Takvim hücreleri - KALDIRILDI: calendar-views.css'de zaten var */
+
+/* 🕐 Saat slotları */
+.saat-slot {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 8px;
+    background: #f8f9fa;
+    border-right: 2px solid #e9ecef;
+}
+
+/* 👨‍⚕️ Terapist başlıkları */
+.terapist-baslik {
+    background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ⚡ Hızlı Randevu Modal Stilleri - Senior Developer Optimized */
+.quick-form-section {
+    background: rgba(74, 144, 226, 0.02);
+    border: 1px solid rgba(74, 144, 226, 0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.quick-form-section:hover {
+    background: rgba(74, 144, 226, 0.05);
+    border-color: rgba(74, 144, 226, 0.2);
+}
+
+.quick-form-section .form-group {
+    margin-bottom: 0;
+}
+
+.quick-form-section .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quick-form-section .form-label i {
+    font-size: 0.9rem;
+    width: 16px;
+    text-align: center;
+}
+
+.quick-form-section .modern-input,
+.quick-form-section .modern-select {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    background: white;
+}
+
+.quick-form-section .modern-input:focus,
+.quick-form-section .modern-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+    outline: none;
+}
+
+.quick-form-section .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.quick-form-section .input-action {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: var(--transition);
+    z-index: 2;
+}
+
+.quick-form-section .input-action:hover {
+    color: var(--primary-color);
+    background: rgba(74, 144, 226, 0.1);
+}
+
+.quick-form-section .input-suffix {
+    position: absolute;
+    right: 35px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.quick-form-section .modern-textarea {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    resize: vertical;
+    min-height: 60px;
+}
+
+.quick-form-section .modern-textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+    outline: none;
+}
+
+/* 🎯 Modern Switch Stilleri */
+.modern-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modern-switch .form-check-input {
+    width: 2.5rem;
+    height: 1.25rem;
+    border-radius: 1rem;
+    background-color: var(--border-color);
+    border: none;
+    transition: var(--transition);
+}
+
+.modern-switch .form-check-input:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.modern-switch .form-check-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.modern-switch .form-check-label i {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 📊 Özet Kartı */
+.quick-summary-section {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, rgba(123, 104, 238, 0.05) 100%);
+    border: 1px solid rgba(74, 144, 226, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 6px;
+    padding: 0.75rem;
+    box-shadow: var(--shadow-light);
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-header i {
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.summary-header span {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.summary-value {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* 🎨 Modal Boyut Optimizasyonu */
+.modal-lg {
+    max-width: 800px;
+}
+
+.modern-modal .modal-body {
+    padding: 1.5rem;
+}
+
+.modern-modal .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(248, 249, 250, 0.5);
+}
+
+/* 🎯 Responsive Optimizasyonlar - Merged with main mobile section above */
+
+/* 🎨 Hover Efektleri - Senior Developer Optimized */
+.quick-form-section .form-group:hover .form-label {
+    color: var(--primary-color);
+    background: rgba(74, 144, 226, 0.05);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.quick-form-section .modern-input:hover,
+.quick-form-section .modern-select:hover {
+    border-color: var(--primary-light);
+    background: rgba(74, 144, 226, 0.02);
+}
+
+/* 👥 Multi Select Stilleri - Senior Developer Optimized */
+.multi-select-container {
+    position: relative;
+    width: 100%;
+}
+
+.multi-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem;
+    background: white;
+    transition: var(--transition);
+    min-height: 38px;
+    cursor: pointer;
+}
+
+.multi-select-wrapper:hover {
+    border-color: var(--primary-light);
+    background: rgba(74, 144, 226, 0.02);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.1);
+}
+
+.multi-select-wrapper:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+}
+
+/* 🎯 Advanced Checkbox System - Senior Developer Level */
+.danisan-checkbox-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.danisan-checkbox, .danisan-checkbox-main {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkbox-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label:hover {
+    border-color: var(--primary-color);
+    background: rgba(74, 144, 226, 0.05);
+}
+
+.checkmark {
+    position: absolute;
+    display: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.danisan-checkbox:checked + .checkbox-label,
+.danisan-checkbox-main:checked + .checkbox-label {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.danisan-checkbox:checked + .checkbox-label .checkmark,
+.danisan-checkbox-main:checked + .checkbox-label .checkmark {
+    display: block;
+}
+
+.danisan-checkbox-main:indeterminate + .checkbox-label {
+    background: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.danisan-checkbox-main:indeterminate + .checkbox-label .checkmark {
+    display: block;
+    border: none;
+    width: 8px;
+    height: 2px;
+    background: white;
+    transform: translate(-50%, -50%);
+}
+
+/* 🎨 Enhanced Danışan Item Styles */
+.danisan-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    background: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.danisan-item:hover {
+    border-color: var(--primary-light);
+    background: rgba(74, 144, 226, 0.02);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.danisan-item.selected {
+    border-color: var(--success-color);
+    background: rgba(40, 167, 69, 0.05);
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.1);
+}
+
+.danisan-item.danisan-header {
+    background: var(--light-bg);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    cursor: default;
+}
+
+.danisan-item.danisan-header:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.danisan-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.avatar-text {
+    z-index: 2;
+}
+
+.avatar-icon {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    font-size: 12px;
+    background: white;
+    border-radius: 50%;
+    padding: 2px;
+    border: 2px solid var(--primary-color);
+}
+
+.danisan-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.danisan-name {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.danisan-details {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.danisan-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.selection-count {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* 🏷️ Enhanced Tag Styles */
+.danisan-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0.125rem;
+    animation: slideIn 0.3s ease;
+}
+
+.danisan-tag .remove-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.danisan-tag .remove-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 🎯 Modal Actions Stilleri - Senior Developer Level */
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-actions .btn {
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.modal-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-results-info {
+    text-align: right;
+    font-style: italic;
+}
+
+/* 🎨 Enhanced Modal Header */
+.modern-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+}
+
+.modal-title-section {
+    flex: 1;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-subtitle {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+/* 📱 Responsive Design - Merged with main mobile section above */
+
+.selected-danisanlar {
+    flex: 1;
+    min-height: 38px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.empty-selection {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.danisan-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.danisan-tag .remove-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.25rem;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: var(--transition);
+}
+
+.danisan-tag .remove-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.multi-select-toggle {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.multi-select-toggle:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* 📋 Danışan Listesi Stilleri */
+.danisan-list-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: white;
+}
+
+.danisan-list {
+    padding: 0.5rem;
+}
+
+.danisan-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.danisan-item:hover {
+    background: rgba(74, 144, 226, 0.05);
+    border-color: var(--primary-light);
+}
+
+.danisan-item.selected {
+    background: rgba(74, 144, 226, 0.1);
+    border-color: var(--primary-color);
+}
+
+.danisan-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.danisan-info {
+    flex: 1;
+}
+
+.danisan-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.danisan-details {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.danisan-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary-color);
+}
+
+/* 📝 Input Suffix Stilleri */
+.input-suffix {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper .modern-input {
+    padding-right: 60px; /* Suffix için alan bırak */
+}
+
+/* 🎯 Focus States */
+.quick-form-section .modern-input:focus,
+.quick-form-section .modern-select:focus,
+.quick-form-section .modern-textarea:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15), 0 2px 8px rgba(74, 144, 226, 0.1);
+}
+
+/* 🎨 Loading States */
+.quick-form-section .input-action.loading {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 📊 Dashboard Cards - Modern Corporate Style */
+.dashboard-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+    height: 100%;
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.dashboard-card .card-body {
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+}
+
+/* 🎨 Card Color Variations - Enhanced Gradients */
+.card-primary { --card-gradient: var(--gradient-primary); --card-text: white; }
+.card-success { --card-gradient: var(--gradient-success); --card-text: white; }
+.card-warning { --card-gradient: var(--gradient-warning); --card-text: white; }
+.card-info { --card-gradient: var(--gradient-info); --card-text: white; }
+.card-danger { --card-gradient: var(--gradient-danger); --card-text: white; }
+.card-dark { --card-gradient: linear-gradient(135deg, #1F2937 0%, #374151 100%); --card-text: white; }
+
+/* 📊 KPI Cards - Modern Style */
+.kpi-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition);
+    cursor: pointer;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.kpi-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+}
+
+.kpi-positive {
+    color: var(--success-text);
+    border-color: var(--success-text);
+}
+
+.kpi-negative {
+    color: var(--danger-text);
+    border-color: var(--danger-text);
+}
+
+.kpi-neutral {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.trend-value {
+    font-weight: 700;
+}
+
+.kpi-content {
+    text-align: center;
+}
+
+.kpi-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 0.75rem;
+    background: var(--card-gradient, var(--gradient-primary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition);
+    animation: float 3s ease-in-out infinite;
+}
+
+.card-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 0.5rem;
+}
+
+.kpi-detail {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* 📅 Calendar Section - Modern Style */
+.calendar-section {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.calendar-header {
+    background: white;
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+}
+
+.calendar-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+}
+
+.calendar-title-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.calendar-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    line-height: 1.3;
+}
+
+.calendar-title i {
+    color: var(--primary-color);
+    margin-right: 0.75rem;
+    font-size: 1.3rem;
+}
+
+.calendar-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+
+
+.calendar-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    flex-shrink: 0;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.calendar-nav .btn {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid var(--border-color);
+    background: white;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-light);
+}
+
+.calendar-nav .btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.view-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.view-toggle .btn-group {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    border: 2px solid var(--border-color);
+}
+
+.view-toggle .btn {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: white;
+    color: var(--text-primary);
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.view-toggle .btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.view-toggle .btn-primary {
+    background: var(--primary-color);
+    color: white;
+    font-weight: 700;
+    box-shadow: var(--shadow-medium);
+}
+
+.calendar-content {
+    padding: 0;
+}
+
+/* 📊 Section Titles */
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.section-title i {
+    color: var(--primary-text);
+    margin-right: 0.75rem;
+}
+
+/* 🎯 Quick Actions - Modern Style */
+.quick-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.quick-actions .btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    box-shadow: var(--shadow-light);
+}
+
+.quick-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.quick-actions .btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.quick-actions .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.quick-actions .btn-outline-secondary {
+    background: white;
+    color: var(--text-secondary);
+    border: 2px solid var(--border-color);
+}
+
+.quick-actions .btn-outline-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* 📅 Calendar Table - Modern Style - KALDIRILDI: calendar-views.css'de zaten var */
+
+.time-header {
+    background: white !important;
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 60px;
+    max-width: 60px;
+    width: 60px;
+    font-size: 0.8rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.therapist-header {
+    background: white;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 120px;
+    max-width: 200px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.therapist-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.therapist-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.therapist-stats {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.stat-badge {
+    background: rgba(74, 144, 226, 0.1);
+    color: var(--primary-color);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.calendar-table td {
+    border: none;
+    border-bottom: 1px solid #F8F9FA;
+    padding: 0.2rem;
+    vertical-align: top;
+    height: 80px;
+}
+
+.takvim-hucre {
+    background: white;
+    transition: var(--transition);
+    position: relative;
+    min-height: 80px;
+    height: 80px;
+}
+
+.takvim-hucre:hover {
+    background: rgba(74, 144, 226, 0.02);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-light);
+    z-index: 10;
+}
+
+/* 🎨 Randevu Kartı - Ana Stil (Tekrar kaldırıldı) */
+
+.appointment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border-color);
+}
+
+.appointment-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--primary-color);
+}
+
+.appointment-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.appointment-patient {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.appointment-time {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+.appointment-type {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+.appointment-price {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.payment-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.payment-paid {
+    background: var(--success-color);
+}
+
+.payment-pending {
+    background: var(--warning-color);
+}
+
+.empty-slot {
+    background: white;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    min-height: 60px;
+}
+
+.empty-slot:hover {
+    background: rgba(74, 144, 226, 0.02);
+    border-color: var(--primary-color);
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+.empty-slot i {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.empty-slot:hover i {
+    color: var(--primary-color);
+}
+
+/* 🚫 Empty State - Modern Style */
+.empty-state {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.empty-state h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+    text-decoration: none;
+    color: white;
+}
+
+/* 📱 Calendar Mobile Responsive - Merged with main mobile section above */
+
+@media (max-width: 576px) {
+    .dashboard-container {
+        padding: 1rem 0;
+    }
+    
+    .calendar-section {
+        margin-bottom: 1.5rem;
+    }
+    
+    .calendar-header-content {
+        gap: 0.75rem;
+    }
+    
+    .calendar-controls {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.75rem;
+        justify-content: space-between;
+    }
+    
+    .calendar-nav,
+    .view-toggle {
+        justify-content: center;
+    }
+    
+    /* Calendar responsive styles - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    .monthly-cell {
+        height: 60px;
+        padding: 0.2rem;
+    }
+    
+    .weekly-cell {
+        height: 60px;
+        padding: 0.2rem;
+    }
+    
+    .daily-summary-item {
+        padding: 0.5rem;
+    }
+    
+    .daily-summary-list {
+        padding: 0.75rem;
+    }
+    
+    
+    .weekly-calendar-table th {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.7rem;
+    }
+    
+    .kpi-section {
+        margin-bottom: 1.5rem;
+    }
+    
+
+    
+    .quick-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .quick-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .kpi-content h3 {
+        font-size: 1.25rem;
+    }
+    
+    .card-label {
+        font-size: 0.7rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+    
+    .empty-state-icon {
+        font-size: 2.5rem;
+    }
+}
+
+/* 🎨 Accessibility & Focus States */
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card,
+    .kpi-card,
+    .appointment-card,
+    .empty-slot,
+    .action-btn {
+        transition: none;
+    }
+    
+    .dashboard-card:hover,
+    .kpi-card:hover,
+    .appointment-card:hover,
+    .empty-slot:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .dashboard-card {
+        background: var(--bg-secondary);
+        border-color: var(--border-color);
+    }
+    
+    /* Calendar table styles - KALDIRILDI: calendar-views.css'de zaten var */
+    
+    .empty-slot {
+        background: var(--bg-secondary);
+    }
+}
+
+/* 🎯 Focus States */
+.dashboard-card:focus-within,
+.kpi-card:focus-within,
+.appointment-card:focus-within,
+.empty-slot:focus-within,
+.action-btn:focus {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 2px;
+}
+
+/* 🎨 Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 🎨 Modern Modal Styles */
+.modern-modal {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    background: white;
+    overflow: hidden;
+}
+
+.modern-modal-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    padding: 2rem;
+    position: relative;
+}
+
+.modern-modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    pointer-events: none;
+}
+
+.modal-title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.modern-modal .modal-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.modern-modal .modal-title i {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+.modern-modal .modal-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin: 0;
+    font-weight: 400;
+}
+
+.modern-modal-body {
+    background: #f8fafc;
+    padding: 2.5rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* 🎨 Form Sections */
+.form-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.section-title i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+/* 🎨 Form Groups */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.modern-modal .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* 🎨 Input Wrapper */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+/* 🎨 Form Inputs - Consolidated */
+.modern-input, .modern-select, .modern-textarea {
+    width: 100%; padding: 0.875rem 1rem 0.875rem 2.5rem; border: 2px solid #e2e8f0;
+    border-radius: 8px; font-size: 0.95rem; background: white; color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.modern-input:focus, .modern-select:focus, .modern-textarea:focus {
+    outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.modern-input:focus + .input-icon, .modern-select:focus + .input-icon, .modern-textarea:focus + .input-icon {
+    color: var(--primary-color);
+}
+
+.input-suffix {
+    position: absolute;
+    right: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+/* 🎨 Modern Switch */
+.toggle-wrapper {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+}
+
+.modern-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+}
+
+.modern-switch .form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    margin: 0;
+    background-color: #e2e8f0;
+    border: none;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.modern-switch .form-check-input:checked {
+    background-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.modern-switch .form-check-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.modern-switch .form-check-label i {
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.modern-switch .form-check-label small {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* 🎨 Progress Bar */
+.form-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.progress-step.active {
+    opacity: 1;
+}
+
+.progress-step.completed {
+    opacity: 0.8;
+}
+
+.step-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active .step-icon {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.progress-step.completed .step-icon {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.progress-step.active .step-label {
+    color: var(--primary-color);
+}
+
+.progress-step.completed .step-label {
+    color: #10b981;
+}
+
+/* 🎨 Section Headers */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.section-actions .btn {
+    font-size: 0.8rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+}
+
+/* 🎨 Enhanced Form Labels */
+.modern-modal .form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.modern-modal .form-label i {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+/* 🎨 Input Actions */
+.input-action {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.input-action:hover {
+    color: var(--primary-color);
+    background: rgba(74, 144, 226, 0.1);
+}
+
+/* 🎨 Quick Buttons */
+.quick-time-buttons,
+.quick-duration-buttons,
+.quick-price-buttons {
+    position: absolute;
+    right: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 0.25rem;
+}
+
+.quick-time-btn,
+.quick-duration-btn,
+.quick-price-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-time-btn:hover,
+.quick-duration-btn:hover,
+.quick-price-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* 🎨 Textarea Actions */
+.textarea-actions {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* 🎨 Enhanced Modern Footer */
+.modern-modal-footer {
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    padding: 1.5rem 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-left,
+.footer-right {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.modern-btn.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.modern-btn.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.modern-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    text-decoration: none;
+}
+
+.modern-btn i,
+.modern-btn span {
+    color: inherit;
+}
+
+.modern-btn.btn-outline-secondary {
+    background: white;
+    border-color: #e2e8f0;
+    color: var(--text-secondary);
+}
+
+.modern-btn.btn-outline-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.modern-btn.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    font-weight: 600;
+}
+
+.modern-btn.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+    background: linear-gradient(135deg, #3a7bd5 0%, #6a5acd 100%);
+}
+
+.modern-btn.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+/* 🎨 Global btn-primary Stilleri - Tüm submit butonları için - MAXIMUM SPECIFICITY */
+html body button.btn-primary,
+html body input.btn-primary,
+html body a.btn-primary,
+html body .btn-primary,
+html body button[type="submit"].btn-primary,
+html body input[type="submit"].btn-primary {
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1rem !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    cursor: pointer !important;
+}
+
+html body button.btn-primary:hover,
+html body input.btn-primary:hover,
+html body a.btn-primary:hover,
+html body .btn-primary:hover,
+html body button[type="submit"].btn-primary:hover,
+html body input[type="submit"].btn-primary:hover {
+    background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%) !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+    text-decoration: none !important;
+}
+
+html body button.btn-primary:active,
+html body input.btn-primary:active,
+html body a.btn-primary:active,
+html body .btn-primary:active,
+html body button[type="submit"].btn-primary:active,
+html body input[type="submit"].btn-primary:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+}
+
+html body button.btn-primary:focus,
+html body input.btn-primary:focus,
+html body a.btn-primary:focus,
+html body .btn-primary:focus,
+html body button[type="submit"].btn-primary:focus,
+html body input[type="submit"].btn-primary:focus {
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.5) !important;
+    outline: none !important;
+}
+
+/* 🎨 Global btn-success Stilleri - MAXIMUM SPECIFICITY */
+html body button.btn-success,
+html body input.btn-success,
+html body a.btn-success,
+html body .btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1rem !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    cursor: pointer !important;
+}
+
+html body button.btn-success:hover,
+html body input.btn-success:hover,
+html body a.btn-success:hover,
+html body .btn-success:hover {
+    background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%) !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4) !important;
+    text-decoration: none !important;
+}
+
+/* 🎨 Global btn-outline-secondary Stilleri - MAXIMUM SPECIFICITY */
+html body button.btn-outline-secondary,
+html body input.btn-outline-secondary,
+html body a.btn-outline-secondary,
+html body .btn-outline-secondary {
+    border: 1px solid #6c757d !important;
+    color: #6c757d !important;
+    background: white !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    cursor: pointer !important;
+}
+
+html body button.btn-outline-secondary:hover,
+html body input.btn-outline-secondary:hover,
+html body a.btn-outline-secondary:hover,
+html body .btn-outline-secondary:hover {
+    background: #6c757d !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3) !important;
+    text-decoration: none !important;
+}
+
+/* 🎨 Responsive Design - Merged with main mobile section above */
+
+/* 👥 Modern Grup Seansı Checkbox Styles */
+#danisanCheckboxes {
+    max-height: 250px;
+    overflow-y: auto;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#danisanCheckboxes::-webkit-scrollbar {
+    width: 6px;
+}
+
+#danisanCheckboxes::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+#danisanCheckboxes::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+#danisanCheckboxes::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+#danisanCheckboxes .form-check {
+    padding: 0.875rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-bottom: 0.5rem;
+    border: 1px solid transparent;
+    background: #f8fafc;
+}
+
+#danisanCheckboxes .form-check:hover {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    transform: translateX(2px);
+}
+
+#danisanCheckboxes .form-check:last-child {
+    margin-bottom: 0;
+}
+
+#danisanCheckboxes .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 4px;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+
+#danisanCheckboxes .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+#danisanCheckboxes .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+#danisanCheckboxes .form-check-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    min-height: 1.25rem;
+}
+
+/* 🎨 Loading State */
+.loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+}
+
+.loading-state i {
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 🎨 Empty State */
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+}
+
+.empty-state i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+/* 🎨 Error State */
+.error-state {
+    text-align: center;
+    padding: 1.5rem;
+    color: #dc3545;
+    background: #fef2f2;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+}
+
+.error-state i {
+    margin-right: 0.5rem;
+}
+
+/* 🎨 Modern Form Styles - Improved Readability */
+.modern-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.modern-card-header {
+    background: linear-gradient(135deg, #4A90E2 0%, #357abd 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem;
+    border-radius: 0;
+}
+
+.modern-card-header .modal-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.modern-card-header .modal-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.form-section {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.form-section-title {
+    color: #2C3E50;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4A90E2;
+    display: flex;
+    align-items: center;
+}
+
+/* 🎨 Legacy Form Styles - Removed (consolidated above) */
+
+.modern-toggle-container {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+.modern-toggle-container:hover {
+    border-color: #4A90E2;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1);
+}
+
+.modern-switch .form-check-input {
+    width: 2.5rem;
+    height: 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #ced4da;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.modern-switch .form-check-input:checked {
+    background-color: #4A90E2;
+    border-color: #4A90E2;
+}
+
+.modern-switch .form-check-input:focus {
+    box-shadow: 0 0 0 0.15rem rgba(74, 144, 226, 0.15);
+}
+
+.modern-checkbox-container {
+    background: white;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 0.75rem;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.modern-checkbox {
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    margin-bottom: 0.25rem;
+}
+
+.modern-checkbox:hover {
+    background-color: #f8f9fa;
+}
+
+.modern-checkbox .form-check-input {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 3px;
+    border: 1px solid #ced4da;
+    transition: all 0.2s ease;
+}
+
+.modern-checkbox .form-check-input:checked {
+    background-color: #4A90E2;
+    border-color: #4A90E2;
+}
+
+.modern-checkbox .form-check-label {
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modern-checkbox:hover .form-check-label {
+    color: #4A90E2;
+}
+
+.form-actions {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-top: 1rem;
+    border: 1px solid #e9ecef;
+}
+
+/* Form Label Styles */
+.form-label {
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-group.focused {
+    transition: all 0.2s ease;
+}
+
+.form-group.focused .form-label {
+    color: #4A90E2;
+    font-weight: 600;
+}
+
+/* 🎨 Modern Toast Notifications */
+.modern-toast {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    animation: slideInRight 0.3s ease-out;
+}
+
+.modern-toast .toast-header {
+    border-radius: 12px 12px 0 0;
+    font-weight: 600;
+    border: none;
+}
+
+.modern-toast .toast-body {
+    background: white;
+    border-radius: 0 0 12px 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 🎨 Modern Button Loading States */
+.btn-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 🎨 Modern Form Animations */
+.form-group {
+    transition: all 0.3s ease;
+}
+
+.form-group:hover {
+    transform: translateY(-1px);
+}
+
+.modern-input:focus,
+.modern-select:focus,
+.modern-textarea:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(74, 144, 226, 0.15);
+}
+
+/* 🎨 Modern Modal Enhancements */
+.modal-xl {
+    max-width: 1200px;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 2px solid #e9ecef;
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 2px solid #e9ecef;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* 🔧 Modal Z-Index Düzeltmeleri - CSS Variables ile Optimize Edildi */
+html body .modal {
+    z-index: var(--z-modal) !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+}
+
+html body .modal-backdrop {
+    z-index: var(--z-modal-backdrop) !important;
+    pointer-events: auto !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+html body .modal.show {
+    display: block !important;
+    pointer-events: auto !important;
+}
+
+html body .modal-dialog {
+    pointer-events: auto !important;
+    z-index: var(--z-modal) !important;
+}
+
+html body .modal-content {
+    pointer-events: auto !important;
+    z-index: var(--z-modal) !important;
+    position: relative;
+}
+
+/* 🎯 Modal Form Elemanları Etkileşim Düzeltmeleri - CSS Specificity Artırıldı */
+html body .modal input,
+html body .modal select,
+html body .modal textarea,
+html body .modal button {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+    position: relative;
+}
+
+html body .modal .form-control,
+html body .modal .form-select,
+html body .modal .btn {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+    position: relative;
+}
+
+html body .modal .tab-content {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+}
+
+html body .modal .nav-tabs {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+}
+
+html body .modal .nav-tabs .nav-link {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+}
+
+/* Modal içindeki dropdown'lar */
+html body .modal .dropdown-menu {
+    z-index: var(--z-popover) !important;
+    pointer-events: auto !important;
+}
+
+/* Modal form elemanları için özel düzeltmeler */
+html body .modal .form-control:focus,
+html body .modal .form-select:focus {
+    pointer-events: auto !important;
+    z-index: 10 !important;
+}
+
+/* Modal tab içeriği */
+html body .modal .tab-pane {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+}
+
+/* 🎯 Modal Açılma Animasyonu */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+/* 📱 Mobile Responsive Improvements - Merged with main mobile section above */
+
+/* 🎨 Form Switch Styles */
+.form-check-input {
+    background-color: var(--border-color);
+    border-color: var(--border-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-label {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+}
+
+/* 🎨 Renk Yönetimi - Geliştirilmiş Stiller */
+.status-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.status-preview {
+    padding: 1rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.status-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-picker-container {
+    position: relative;
+}
+
+.color-picker {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.color-picker:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.system-badge {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.active-badge {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* 🎨 Renk Önerileri Stilleri */
+.alert-warning .badge {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 🎨 Loading States */
+.btn-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+} 

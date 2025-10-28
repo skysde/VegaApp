@@ -1,0 +1,303 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.AileToplantisiViewModel
+@{
+    ViewData["Title"] = "Aile Toplantısı Düzenle";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 📋 Sayfa Başlığı -->
+    <div class="card-modern">
+        <div class="card-header">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-edit kpi-icon me-3"></i>
+                <div>
+                    <h2 class="card-title gradient-text">Aile Toplantısı Düzenle</h2>
+                    <p class="text-muted mb-0">Toplantı bilgilerini güncelleyin</p>
+                </div>
+            </div>
+            <div class="btn-group-modern">
+                <span class="status-modern status-info">
+                    <i class="fas fa-calendar me-1"></i>
+                    @Model.ToplantiTarihi.ToString("dd MMMM yyyy")
+                </span>
+                <a href="@Url.Action("Index")" class="btn-modern btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>
+                    Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h6 class="card-title">
+                        <i class="fas fa-users kpi-icon me-2"></i>Toplantı Bilgileri
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Duzenle" method="post">
+                    <input asp-for="Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DanisanId" class="form-label">
+                                    Danışan <span class="required">*</span>
+                                </label>
+                                <select asp-for="DanisanId" class="form-control" asp-items="Model.Danisanlar" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                    <option value="">-- Danışan Seçin --</option>
+                                </select>
+                                <span asp-validation-for="DanisanId" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="ToplantiTarihi" class="form-label">
+                                    Toplantı Tarihi <span class="required">*</span>
+                                </label>
+                                <input asp-for="ToplantiTarihi" type="date" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="ToplantiTarihi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ToplantiKonusu" class="form-label">
+                            Toplantı Konusu <span class="required">*</span>
+                        </label>
+                        <input asp-for="ToplantiKonusu" class="form-control" placeholder="Toplantı konusunu girin" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                        <span asp-validation-for="ToplantiKonusu" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Katilimcilar" class="form-label">
+                            Katılımcılar <span class="required">*</span>
+                        </label>
+                        <input asp-for="Katilimcilar" class="form-control" placeholder="Anne, Baba, Veli, vs." style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                        <div class="form-text">Toplantıya katılacak kişileri virgülle ayırarak yazın</div>
+                        <span asp-validation-for="Katilimcilar" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="ToplantiSuresi" class="form-label">Toplantı Süresi (Dakika)</label>
+                                <input asp-for="ToplantiSuresi" type="number" class="form-control" min="15" max="300" placeholder="60" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <div class="form-text">15-300 dakika arasında</div>
+                                <span asp-validation-for="ToplantiSuresi" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="ToplantiYeri" class="form-label">Toplantı Yeri</label>
+                                <input asp-for="ToplantiYeri" class="form-control" placeholder="Toplantı yapılacak yer" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="ToplantiYeri" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="KonusulanKonular" class="form-label">
+                            Konuşulan Konular <span class="required">*</span>
+                        </label>
+                        <textarea asp-for="KonusulanKonular" class="form-control" rows="4" placeholder="Toplantıda konuşulan konuları detaylı olarak yazın" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="KonusulanKonular" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="AlinanKararlar" class="form-label">Alınan Kararlar</label>
+                        <textarea asp-for="AlinanKararlar" class="form-control" rows="3" placeholder="Toplantıda alınan kararları yazın" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="AlinanKararlar" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="SonrakiAdimlar" class="form-label">Sonraki Adımlar</label>
+                        <textarea asp-for="SonrakiAdimlar" class="form-control" rows="3" placeholder="Sonraki adımları ve planları yazın" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="SonrakiAdimlar" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Notlar" class="form-label">Notlar</label>
+                        <textarea asp-for="Notlar" class="form-control" rows="2" placeholder="Ek notlar ve gözlemler" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="Notlar" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="btn-group-modern">
+                        <button type="button" class="btn-modern btn-danger" onclick="confirmDelete()">
+                            <i class="fas fa-trash me-1"></i>
+                            Sil
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn-modern btn-secondary">
+                            <i class="fas fa-times me-1"></i>
+                            İptal
+                        </a>
+                        <button type="submit" class="btn-modern btn-success">
+                            <i class="fas fa-save me-1"></i>
+                            Güncelle
+                        </button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h6 class="card-title">
+                        <i class="fas fa-print kpi-icon me-2"></i>
+                        Hızlı İşlemler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="btn-group-modern">
+                        <button type="button" class="btn-modern btn-outline-primary" onclick="printToplanti()">
+                            <i class="fas fa-print me-2"></i>
+                            Yazdır
+                        </button>
+                        <a href="@Url.Action("Cikti", new { id = Model.Id })" class="btn-modern btn-outline-info" target="_blank">
+                            <i class="fas fa-file-pdf me-2"></i>
+                            PDF Çıktısı
+                        </a>
+                        <button type="button" class="btn-modern btn-outline-success" onclick="copyToClipboard()">
+                            <i class="fas fa-copy me-2"></i>
+                            Kopyala
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Danışan seçildiğinde bilgileri göster
+            const danisanSelect = document.getElementById('DanisanId');
+            if (danisanSelect) {
+                danisanSelect.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    if (selectedOption.value) {
+                        console.log('Seçilen danışan:', selectedOption.text);
+                    }
+                });
+            }
+            
+            // Tarih validasyonu
+            const tarihInput = document.getElementById('ToplantiTarihi');
+            if (tarihInput) {
+                // Bugünün tarihini minimum olarak ayarla
+                const today = new Date().toISOString().split('T')[0];
+                tarihInput.setAttribute('min', today);
+            }
+        });
+        
+        function confirmDelete() {
+            if (confirm('Bu toplantı kaydını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.')) {
+                // Silme işlemi için form oluştur
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("Sil", new { id = Model.Id })';
+                
+                // CSRF token ekle
+                const token = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (token) {
+                    form.appendChild(token.cloneNode());
+                }
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+        
+        function printToplanti() {
+            // Yazdırma için yeni pencere aç
+            const printWindow = window.open('', '_blank');
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Aile Toplantısı Raporu</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; }
+                        .info { margin-bottom: 15px; }
+                        .label { font-weight: bold; }
+                        .content { margin-top: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>Aile Toplantısı Raporu</h1>
+                    </div>
+                    <div class="info">
+                        <p><span class="label">Danışan:</span> @Model.DanisanAdi</p>
+                        <p><span class="label">Toplantı Tarihi:</span> @Model.ToplantiTarihi.ToString("dd MMMM yyyy")</p>
+                        <p><span class="label">Toplantı Konusu:</span> @Model.ToplantiKonusu</p>
+                        <p><span class="label">Katılımcılar:</span> @Model.Katilimcilar</p>
+                        <p><span class="label">Toplantı Süresi:</span> @Model.ToplantiSuresi dakika</p>
+                        <p><span class="label">Toplantı Yeri:</span> @Model.ToplantiYeri</p>
+                    </div>
+                    <div class="content">
+                        <h3>Konuşulan Konular</h3>
+                        <p>@Html.Raw(Model.KonusulanKonular?.Replace("\n", "<br>"))</p>
+                        
+                        <h3>Alınan Kararlar</h3>
+                        <p>@Html.Raw(Model.AlinanKararlar?.Replace("\n", "<br>"))</p>
+                        
+                        <h3>Sonraki Adımlar</h3>
+                        <p>@Html.Raw(Model.SonrakiAdimlar?.Replace("\n", "<br>"))</p>
+                        
+                        <h3>Notlar</h3>
+                        <p>@Html.Raw(Model.Notlar?.Replace("\n", "<br>"))</p>
+                    </div>
+                </body>
+                </html>
+            `;
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function copyToClipboard() {
+            const content = `
+Aile Toplantısı Raporu
+=====================
+
+Danışan: @Model.DanisanAdi
+Toplantı Tarihi: @Model.ToplantiTarihi.ToString("dd MMMM yyyy")
+Toplantı Konusu: @Model.ToplantiKonusu
+Katılımcılar: @Model.Katilimcilar
+Toplantı Süresi: @Model.ToplantiSuresi dakika
+Toplantı Yeri: @Model.ToplantiYeri
+
+Konuşulan Konular:
+@Model.KonusulanKonular
+
+Alınan Kararlar:
+@Model.AlinanKararlar
+
+Sonraki Adımlar:
+@Model.SonrakiAdimlar
+
+Notlar:
+@Model.Notlar
+            `;
+            
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Toplantı bilgileri panoya kopyalandı!');
+            }).catch(() => {
+                alert('Kopyalama işlemi başarısız oldu.');
+            });
+        }
+    </script>
+}

@@ -1,0 +1,384 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.AyarlarViewModel
+@{
+    ViewData["Title"] = "Sistem Ayarları";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+        
+        <!-- 🎨 Renk Ayarları Bölümü -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card-modern">
+                    <div class="card-modern-content">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="card-title gradient-text mb-0">
+                                <i class="fas fa-palette kpi-icon me-2"></i>
+                                Randevu Durumu Renk Ayarları
+                            </h2>
+                            <div class="btn-group-modern">
+                                <button class="btn-modern btn-secondary" onclick="resetDefaultColors()">
+                                    <i class="fas fa-undo me-2"></i>Varsayılanları Geri Yükle
+                                </button>
+                                <button class="btn-modern btn-primary" onclick="saveColorSettings()">
+                                    <i class="fas fa-save me-2"></i>Ayarları Kaydet
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted mb-4">
+                            🎨 Randevu durumlarının takvimde görünecek renklerini özelleştirebilirsiniz. 
+                            <strong>Kenarlık kalınlığı 3px'e çıkarıldı</strong> ve <strong>gölge efektleri</strong> eklendi.
+                            Bu ayarlar tüm kullanıcılar için geçerli olacaktır.
+                        </p>
+                        
+                        <!-- 🎯 Hızlı Renk Önerileri -->
+                        <div class="alert alert-warning">
+                            <h6><i class="fas fa-lightbulb me-2"></i>💡 Renk Önerileri</h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <strong>Geldi:</strong> <span class="badge" style="background-color: #28a745; color: white;">#28a745</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>Gelmedi:</strong> <span class="badge" style="background-color: #dc3545; color: white;">#dc3545</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>İptal:</strong> <span class="badge" style="background-color: #ffc107; color: black;">#ffc107</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>Planlandı:</strong> <span class="badge" style="background-color: #6c757d; color: white;">#6c757d</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 🎯 Renk Ayarları Grid -->
+                        <div class="row" id="colorSettingsGrid">
+                            @foreach (var durum in Model.RandevuDurumlari)
+                            {
+                                <div class="col-lg-4 col-md-6 mb-3">
+                                    <div class="status-card">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="mb-0">@durum.Durum</h5>
+                                            <div class="d-flex gap-2">
+                                                <span class="system-badge">Sistem</span>
+                                                <span class="active-badge">Aktif</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 🎨 Renk Önizleme -->
+                                        <div class="status-preview" 
+                                             style="background-color: @durum.RenkKodu;"
+                                             data-status-id="@durum.Id">
+                                            @durum.Durum
+                                        </div>
+                                        
+                                        <!-- 🎨 Renk Seçici -->
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="color-picker-container">
+                                                <input type="color" 
+                                                       class="color-picker" 
+                                                       value="@durum.RenkKodu"
+                                                       data-status-id="@durum.Id"
+                                                       onchange="updateColorPreview(this)">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <input type="text" 
+                                                       class="form-control" 
+                                                       value="@durum.RenkKodu"
+                                                       data-status-id="@durum.Id"
+                                                       placeholder="#000000"
+                                                       onchange="updateColorPicker(this)">
+                                                <small class="text-muted">HEX renk kodu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- 💡 Bilgi Kartı -->
+                        <div class="alert alert-info mt-4">
+                            <h6><i class="fas fa-info-circle me-2"></i>Renk Ayarları Hakkında</h6>
+                            <ul class="mb-0">
+                                <li><strong>Bekliyor:</strong> Genellikle sarı veya turuncu renkler kullanılır</li>
+                                <li><strong>Tamamlandı:</strong> Yeşil renkler başarıyı temsil eder</li>
+                                <li><strong>İptal/Gelmedi:</strong> Kırmızı veya gri renkler uyarı verir</li>
+                                <li><strong>Ertelendi:</strong> Mavi renkler bilgilendirme amaçlıdır</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 🎨 Danışan Tipi Renk Ayarları Bölümü -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card-modern">
+                    <div class="card-modern-content">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="card-title mb-0">
+                                <i class="fas fa-users text-info me-2"></i>
+                                👥 Danışan Tipi Renk Ayarları
+                            </h2>
+                        </div>
+                        
+                        <p class="text-muted mb-4">
+                            Danışan tiplerinin takvimde görünecek renklerini özelleştirebilirsiniz.
+                        </p>
+                        
+                        <!-- 🎯 Danışan Tipi Renk Ayarları Grid -->
+                        <div class="row" id="danisanTipiColorSettingsGrid">
+                            @foreach (var tip in Model.RandevuTurleri)
+                            {
+                                <div class="col-lg-4 col-md-6 mb-3">
+                                    <div class="status-card">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="mb-0">@tip.Tur</h5>
+                                            <div class="d-flex gap-2">
+                                                <span class="system-badge">Sistem</span>
+                                                <span class="active-badge">Aktif</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 🎨 Renk Önizleme -->
+                                        <div class="status-preview" 
+                                             style="background-color: @tip.RenkKodu;"
+                                             data-tip-id="@tip.Id">
+                                            @tip.Tur
+                                        </div>
+                                        
+                                        <!-- 🎨 Renk Seçici -->
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="color-picker-container">
+                                                <input type="color" 
+                                                       class="color-picker" 
+                                                       value="@tip.RenkKodu"
+                                                       data-tip-id="@tip.Id"
+                                                       onchange="updateRandevuTuruColorPreview(this)">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <input type="text" 
+                                                       class="form-control" 
+                                                       value="@tip.RenkKodu"
+                                                       data-tip-id="@tip.Id"
+                                                       placeholder="#000000"
+                                                       onchange="updateRandevuTuruColorPicker(this)">
+                                                <small class="text-muted">HEX renk kodu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🎨 Renk önizlemesini güncelle
+        function updateColorPreview(colorPicker) {
+            const statusId = colorPicker.dataset.statusId;
+            const newColor = colorPicker.value;
+            
+            // Önizleme alanını güncelle
+            const preview = document.querySelector(`.status-preview[data-status-id="${statusId}"]`);
+            if (preview) {
+                preview.style.backgroundColor = newColor;
+            }
+            
+            // Text input'u güncelle
+            const textInput = document.querySelector(`input[type="text"][data-status-id="${statusId}"]`);
+            if (textInput) {
+                textInput.value = newColor;
+            }
+        }
+        
+        // 🎨 Color picker'ı güncelle
+        function updateColorPicker(textInput) {
+            const statusId = textInput.dataset.statusId;
+            const newColor = textInput.value;
+            
+            // Color picker'ı güncelle
+            const colorPicker = document.querySelector(`input[type="color"][data-status-id="${statusId}"]`);
+            if (colorPicker) {
+                colorPicker.value = newColor;
+            }
+            
+            // Önizleme alanını güncelle
+            const preview = document.querySelector(`.status-preview[data-status-id="${statusId}"]`);
+            if (preview) {
+                preview.style.backgroundColor = newColor;
+            }
+        }
+        
+        // 🎨 Randevu türü renk önizlemesini güncelle
+        function updateRandevuTuruColorPreview(colorPicker) {
+            const tipId = colorPicker.dataset.tipId;
+            const newColor = colorPicker.value;
+            
+            // Önizleme alanını güncelle
+            const preview = document.querySelector(`.status-preview[data-tip-id="${tipId}"]`);
+            if (preview) {
+                preview.style.backgroundColor = newColor;
+            }
+            
+            // Text input'u güncelle
+            const textInput = document.querySelector(`input[type="text"][data-tip-id="${tipId}"]`);
+            if (textInput) {
+                textInput.value = newColor;
+            }
+        }
+        
+        // 🎨 Randevu türü color picker'ı güncelle
+        function updateRandevuTuruColorPicker(textInput) {
+            const tipId = textInput.dataset.tipId;
+            const newColor = textInput.value;
+            
+            // Color picker'ı güncelle
+            const colorPicker = document.querySelector(`input[type="color"][data-tip-id="${tipId}"]`);
+            if (colorPicker) {
+                colorPicker.value = newColor;
+            }
+            
+            // Önizleme alanını güncelle
+            const preview = document.querySelector(`.status-preview[data-tip-id="${tipId}"]`);
+            if (preview) {
+                preview.style.backgroundColor = newColor;
+            }
+        }
+        
+        // 💾 Renk ayarlarını kaydet - Geliştirilmiş
+        async function saveColorSettings() {
+            try {
+                // Loading göster
+                const saveBtn = document.querySelector('button[onclick="saveColorSettings()"]');
+                const originalText = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Kaydediliyor...';
+                saveBtn.disabled = true;
+                
+                const colorSettings = [];
+                
+                // Randevu durumu renk ayarlarını topla
+                document.querySelectorAll('.color-picker[data-status-id]').forEach(picker => {
+                    colorSettings.push({
+                        id: parseInt(picker.dataset.statusId),
+                        renkKodu: picker.value
+                    });
+                });
+                
+                // Danışan tipi renk ayarlarını topla
+                document.querySelectorAll('.color-picker[data-tip-id]').forEach(picker => {
+                    colorSettings.push({
+                        id: parseInt(picker.dataset.tipId),
+                        renkKodu: picker.value
+                    });
+                });
+                
+                // Her renk ayarını tek tek güncelle
+                for (const setting of colorSettings) {
+                    const response = await fetch('/Ayarlar/UpdateRenkAyari', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify({
+                            Id: setting.id,
+                            RenkKodu: setting.renkKodu
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    if (!result.success) {
+                        throw new Error(result.message);
+                    }
+                }
+                
+                showAlert('🎨 Renk ayarları başarıyla kaydedildi! Kenarlık kalınlığı 3px olarak güncellendi.', 'success');
+                
+                // Takvimi yenile
+                if (typeof dashboardManager !== 'undefined') {
+                    dashboardManager.refreshTakvimTable();
+                }
+                
+                // Sayfayı yenile (cache temizlemek için)
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Renk ayarları kaydedilirken hata:', error);
+                showAlert('Renk ayarları kaydedilirken hata oluştu: ' + error.message, 'error');
+            } finally {
+                // Loading'i kaldır
+                const saveBtn = document.querySelector('button[onclick="saveColorSettings()"]');
+                if (saveBtn) {
+                    saveBtn.innerHTML = '<i class="fas fa-save me-2"></i>Ayarları Kaydet';
+                    saveBtn.disabled = false;
+                }
+            }
+        }
+        
+        // 🔄 Varsayılan renkleri geri yükle
+        async function resetDefaultColors() {
+            if (!confirm('Varsayılan renkleri geri yüklemek istediğinizden emin misiniz?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/Ayarlar/ResetRenkAyarlari', {
+                    method: 'POST',
+                    headers: {
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    // Sayfayı yenile
+                    location.reload();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Varsayılan renkler geri yüklenirken hata:', error);
+                showAlert('Varsayılan renkler geri yüklenirken hata oluştu.', 'error');
+            }
+        }
+        
+        // 🚨 Alert göster
+        function showAlert(message, type = 'info') {
+            const alertClass = type === 'success' ? 'alert-success' : 
+                              type === 'error' ? 'alert-danger' : 'alert-info';
+            
+            const alertHtml = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Mevcut alert'leri temizle
+            document.querySelectorAll('.alert').forEach(alert => alert.remove());
+            
+            // Yeni alert'i ekle
+            document.body.insertAdjacentHTML('afterbegin', alertHtml);
+            
+            // 5 saniye sonra otomatik kaldır
+            setTimeout(() => {
+                document.querySelectorAll('.alert').forEach(alert => alert.remove());
+            }, 5000);
+        }
+    </script>
+} 

@@ -1,0 +1,149 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.OdemeViewModel
+
+<form id="hizliOdemeForm">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="DanisanId" class="form-label">Danışan <span class="text-danger">*</span></label>
+            <select class="form-select" id="DanisanId" name="DanisanId" required>
+                <option value="">Danışan seçin...</option>
+                @if (Model.Danisanlar != null)
+                {
+                    @foreach (var danisan in Model.Danisanlar)
+                    {
+                        <option value="@danisan.Value">@danisan.Text</option>
+                    }
+                }
+            </select>
+            <div class="invalid-feedback"></div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <label for="Tutar" class="form-label">Tutar <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <span class="input-group-text">₺</span>
+                <input type="number" class="form-control" id="Tutar" name="Tutar" step="0.01" min="0.01" max="100000" required>
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="Tarih" class="form-label">Ödeme Tarihi <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="Tarih" name="Tarih" value="@Model.Tarih.ToString("yyyy-MM-dd")" required>
+            <div class="invalid-feedback"></div>
+        </div>
+        
+    </div>
+    
+    <div class="mb-3">
+        <label for="Aciklama" class="form-label">Açıklama</label>
+        <textarea class="form-control" id="Aciklama" name="Aciklama" rows="3" maxlength="250" placeholder="Ödeme açıklaması (isteğe bağlı)"></textarea>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="OdemeAlindi" name="OdemeAlindi" checked>
+                <label class="form-check-label" for="OdemeAlindi">
+                    Ödeme alındı olarak işaretle
+                </label>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="AktifMi" name="AktifMi" checked>
+                <label class="form-check-label" for="AktifMi">
+                    Aktif kayıt
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i>İptal
+        </button>
+        <button type="submit" class="btn btn-primary" id="hizliOdemeSubmitBtn">
+            <i class="fas fa-save me-1"></i>Ödeme Ekle
+        </button>
+    </div>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Form validation
+    const form = document.getElementById('hizliOdemeForm');
+    const submitBtn = document.getElementById('hizliOdemeSubmitBtn');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Form validation
+        if (!form.checkValidity()) {
+            e.stopPropagation();
+            form.classList.add('was-validated');
+            return;
+        }
+        
+        // Submit button'u disable et
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Ekleniyor...';
+        
+        // Form verilerini topla
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // AJAX ile gönder
+        fetch('@Url.Action("HizliOdemeEkle", "FinansalPanel")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                // Başarı mesajı göster
+                showNotification('success', result.message);
+                
+                // Modal'ı kapat
+                const modal = bootstrap.Modal.getInstance(document.getElementById('hizliOdemeModal'));
+                modal.hide();
+                
+                // Dashboard'u yenile
+                refreshDashboard();
+            } else {
+                // Hata mesajı göster
+                showNotification('error', result.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('error', 'Ödeme eklenirken hata oluştu.');
+        })
+        .finally(() => {
+            // Submit button'u tekrar aktif et
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-save me-1"></i>Ödeme Ekle';
+        });
+    });
+    
+    // Real-time validation
+    const inputs = form.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.checkValidity()) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            } else {
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+            }
+        });
+    });
+});
+</script>

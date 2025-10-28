@@ -1,0 +1,332 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanViewModel>
+
+@{
+    ViewData["Title"] = "Kurumdan Ayrılan Danışanlar";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- 🎯 Sayfa Başlığı -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-0 text-danger">
+                        <i class="fas fa-user-times me-2"></i>
+                        Kurumdan Ayrılan Danışanlar
+                    </h2>
+                    <p class="text-muted mb-0 fs-6">Kurumdan ayrılan danışanların listesi</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-outline-primary">
+                        <i class="fas fa-users me-1"></i> Danışanlar
+                    </a>
+                    <a asp-action="Ekle" class="btn btn-success">
+                        <i class="fas fa-plus me-1"></i> Yeni Danışan
+                    </a>
+                </div>
+            </div>
+
+            <!-- 🔍 Arama ve Filtreler -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-body p-4">
+                    <form method="get" class="row g-3 align-items-end">
+                        <div class="col-md-6">
+                            <label for="searchTerm" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-search me-1 text-primary"></i>
+                                Arama
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="searchTerm" 
+                                   name="searchTerm" 
+                                   value="@ViewBag.SearchTerm"
+                                   placeholder="Ad soyad, telefon, e-posta veya ayrılma nedeni ile ara...">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="pageSize" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-list me-1 text-primary"></i>
+                                Sayfa Başına
+                            </label>
+                            <select class="form-select" id="pageSize" name="pageSize">
+                                <option value="10" selected="@(ViewBag.PageSize == 10)">10</option>
+                                <option value="20" selected="@(ViewBag.PageSize == 20)">20</option>
+                                <option value="50" selected="@(ViewBag.PageSize == 50)">50</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search me-1"></i> Ara
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 📊 İstatistikler -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card bg-danger text-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-user-times fa-2x mb-2"></i>
+                            <h4 class="mb-0">@ViewBag.TotalCount</h4>
+                            <small>Kurumdan Ayrılan</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-dark shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-calendar-times fa-2x mb-2"></i>
+                            <h4 class="mb-0">@(Model.Count(d => d.AyrilmaTarihi?.Date == DateTime.Today))</h4>
+                            <small>Bugün Ayrılan</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-info text-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-clock fa-2x mb-2"></i>
+                            <h4 class="mb-0">@(Model.Count(d => d.AyrilmaTarihi?.Date >= DateTime.Today.AddDays(-7)))</h4>
+                            <small>Son 7 Gün</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📋 Danışan Listesi -->
+            @if (Model.Any())
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-danger text-white py-3">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fas fa-list me-2"></i>
+                            Kurumdan Ayrılan Danışanlar (@ViewBag.TotalCount)
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0">
+                                            <i class="fas fa-user me-1 text-primary"></i>
+                                            Ad Soyad
+                                        </th>
+                                        <th class="border-0">
+                                            <i class="fas fa-phone me-1 text-primary"></i>
+                                            Telefon
+                                        </th>
+                                        <th class="border-0">
+                                            <i class="fas fa-calendar me-1 text-primary"></i>
+                                            Ayrılma Tarihi
+                                        </th>
+                                        <th class="border-0">
+                                            <i class="fas fa-comment me-1 text-primary"></i>
+                                            Ayrılma Nedeni
+                                        </th>
+                                        <th class="border-0">
+                                            <i class="fas fa-user-md me-1 text-primary"></i>
+                                            Terapist
+                                        </th>
+                                        <th class="border-0 text-center">
+                                            <i class="fas fa-cogs me-1 text-primary"></i>
+                                            İşlemler
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var danisan in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sm bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-0 fw-semibold">@danisan.AdSoyad</h6>
+                                                        <small class="text-muted">@danisan.TcKimlikNo</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(danisan.Telefon))
+                                                {
+                                                    <span class="badge bg-light text-dark">
+                                                        <i class="fas fa-phone me-1"></i>
+                                                        @danisan.Telefon
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (danisan.AyrilmaTarihi.HasValue)
+                                                {
+                                                    <span class="badge bg-danger">
+                                                        <i class="fas fa-calendar me-1"></i>
+                                                        @danisan.AyrilmaTarihi.Value.ToString("dd.MM.yyyy")
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(danisan.AyrilmaNedeni))
+                                                {
+                                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" 
+                                                          title="@danisan.AyrilmaNedeni">
+                                                        @danisan.AyrilmaNedeni
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Detay" asp-route-id="@danisan.Id" 
+                                                       class="btn btn-sm btn-outline-info" 
+                                                       title="Detay Görüntüle">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <form asp-action="TekrarAktifEt" method="post" class="d-inline" 
+                                                          onsubmit="return confirm('Bu danışanı tekrar aktif etmek istediğinizden emin misiniz?')">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@danisan.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-success" 
+                                                                title="Tekrar Aktif Et">
+                                                            <i class="fas fa-undo"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📄 Sayfalama -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <div class="d-flex justify-content-center mt-4">
+                        <nav aria-label="Sayfalama">
+                            <ul class="pagination">
+                                @if (ViewBag.CurrentPage > 1)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" asp-action="KurumdanAyrilanlar" 
+                                           asp-route-page="@(ViewBag.CurrentPage - 1)" 
+                                           asp-route-pageSize="@ViewBag.PageSize" 
+                                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                }
+
+                                @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                                {
+                                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                        <a class="page-link" asp-action="KurumdanAyrilanlar" 
+                                           asp-route-page="@i" 
+                                           asp-route-pageSize="@ViewBag.PageSize" 
+                                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                                            @i
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" asp-action="KurumdanAyrilanlar" 
+                                           asp-route-page="@(ViewBag.CurrentPage + 1)" 
+                                           asp-route-pageSize="@ViewBag.PageSize" 
+                                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- 📭 Boş Durum -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-user-times fa-3x text-muted mb-3"></i>
+                        <h4 class="text-muted">Kurumdan Ayrılan Danışan Bulunamadı</h4>
+                        <p class="text-muted">Henüz kurumdan ayrılan danışan bulunmuyor.</p>
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-users me-1"></i>
+                            Danışanları Görüntüle
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Sayfa yüklendiğinde arama input'una focus ol
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchTerm');
+            if (searchInput) {
+                searchInput.focus();
+            }
+        });
+
+        // Sayfa boyutu değiştiğinde otomatik submit
+        document.getElementById('pageSize').addEventListener('change', function() {
+            this.form.submit();
+        });
+    </script>
+}
+
+<style>
+    .avatar-sm {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .table th {
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .table td {
+        vertical-align: middle;
+    }
+    
+    .btn-group .btn {
+        margin: 0 2px;
+    }
+    
+    .card-header {
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 2px;
+        border: none;
+        color: #6c757d;
+    }
+    
+    .pagination .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+</style>

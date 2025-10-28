@@ -1,0 +1,210 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.SeansNotuViewModel
+
+@{
+    ViewData["Title"] = "Seans Notu Düzenle";
+}
+
+<div class="container-fluid py-4">
+    <div class="card-modern mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-sticky-note me-2 kpi-icon"></i>
+                    Seans Notu Düzenle
+                </h2>
+            </div>
+            <div class="btn-group-modern">
+                <a asp-action="Index" class="btn-modern btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+<form asp-action="Duzenle" method="post" class="needs-validation" novalidate>
+    <input type="hidden" asp-for="Id" />
+    
+    <div class="row">
+        <div class="col-md-8">
+            <!-- 📝 Ana Not Alanı -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-sticky-note me-2 kpi-icon"></i> Seans Notu</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="Not" class="form-label">📝 Seans Notu *</label>
+                        <textarea asp-for="Not" class="form-control" rows="6" placeholder="Seans sırasında yapılan çalışmaları, gözlemleri ve notları buraya yazın..." 
+                                  style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="Not" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label asp-for="Hedefler" class="form-label">🎯 Hedefler</label>
+                            <textarea asp-for="Hedefler" class="form-control" rows="3" placeholder="Bu seans için belirlenen hedefler..." 
+                                      style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                            <span asp-validation-for="Hedefler" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Ilerleme" class="form-label">📈 İlerleme</label>
+                            <textarea asp-for="Ilerleme" class="form-control" rows="3" placeholder="Danışanın gösterdiği ilerleme..." 
+                                      style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                            <span asp-validation-for="Ilerleme" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SonrakiPlan" class="form-label">📋 Sonraki Plan</label>
+                        <textarea asp-for="SonrakiPlan" class="form-control" rows="3" placeholder="Bir sonraki seans için planlanan çalışmalar..." 
+                                  style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                        <span asp-validation-for="SonrakiPlan" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- 🔗 Randevu Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-calendar me-2 kpi-icon"></i> Randevu Bilgileri</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="RandevuId" class="form-label">📅 Randevu *</label>
+                        <select asp-for="RandevuId" asp-items="@(ViewBag.Randevular as IEnumerable<SelectListItem>)" class="form-select" required
+                                style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">-- Randevu Seçiniz --</option>
+                        </select>
+                        <span asp-validation-for="RandevuId" class="text-danger"></span>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.DanisanAdi))
+                    {
+                        <div class="alert alert-info">
+                            <strong>Danışan:</strong> @Model.DanisanAdi<br>
+                            <strong>Uzmanlık Alanı:</strong> @Model.UzmanlikAlani<br>
+                            @if (Model.RandevuTarihi.HasValue)
+                            {
+                                <strong>Tarih:</strong> @Model.RandevuTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                            }
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="TerapistId" class="form-label">👨‍⚕️ Terapist *</label>
+                        <select asp-for="TerapistId" asp-items="@(ViewBag.Terapistler as IEnumerable<SelectListItem>)" class="form-select" required
+                                style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">-- Terapist Seçiniz --</option>
+                        </select>
+                        <span asp-validation-for="TerapistId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SeansTarihi" class="form-label">📅 Seans Tarihi *</label>
+                        <input asp-for="SeansTarihi" type="date" class="form-control" required 
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                        <span asp-validation-for="SeansTarihi" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🏷️ Etiketler ve Değerlendirme -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-tags me-2 kpi-icon"></i> Etiketler ve Değerlendirme</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">🏷️ Etiketler</label>
+                        <div class="row">
+                            @foreach (var etiket in Model.MevcutEtiketler)
+                            {
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="Etiketler" value="@etiket" 
+                                               id="etiket_@etiket.Replace(" ", "_")" 
+                                               @(Model.Etiketler.Contains(etiket) ? "checked" : "") />
+                                        <label class="form-check-label" for="etiket_@etiket.Replace(" ", "_")">
+                                            @etiket
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SeansDegerlendirmesi" class="form-label">⭐ Seans Değerlendirmesi</label>
+                        <select asp-for="SeansDegerlendirmesi" class="form-select"
+                                style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Değerlendirme yapılmadı</option>
+                            <option value="1">1 - Çok Kötü</option>
+                            <option value="2">2 - Kötü</option>
+                            <option value="3">3 - Orta</option>
+                            <option value="4">4 - İyi</option>
+                            <option value="5">5 - Çok İyi</option>
+                        </select>
+                        <span asp-validation-for="SeansDegerlendirmesi" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="DanisanKatilimi" class="form-check-input" type="checkbox" />
+                            <label asp-for="DanisanKatilimi" class="form-check-label">
+                                ✅ Danışan seansa katıldı
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-modern">
+        <div class="card-body">
+            <div class="btn-group-modern">
+                <button type="submit" class="btn-modern btn-success">
+                    <i class="fas fa-save me-2"></i> Güncelle
+                </button>
+                <a asp-action="Index" class="btn-modern btn-secondary">
+                    <i class="fas fa-times me-2"></i> İptal
+                </a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Randevu seçildiğinde otomatik doldur
+        $('#RandevuId').change(function() {
+            const randevuId = $(this).val();
+            if (randevuId) {
+                console.log('🔄 Randevu detayı yükleniyor:', randevuId);
+                $.get(`/api/AjaxApi/randevu-detay/${randevuId}`)
+                    .done(function(response) {
+                        console.log('✅ Randevu detayı yüklendi:', response);
+                        if (response.success) {
+                            const randevu = response.data;
+                            // Terapist ID'sini otomatik doldur
+                            $('#TerapistId').val(randevu.terapistId);
+                            console.log('✅ Terapist seçildi:', randevu.terapistId);
+                        } else {
+                            console.error('❌ Randevu detayı alınamadı:', response.message);
+                        }
+                    })
+                    .fail(function(xhr, status, error) {
+                        console.error('❌ Randevu detayı alınırken hata:', error);
+                        console.error('Response:', xhr.responseText);
+                    });
+            } else {
+                // Randevu seçimi temizlendiğinde terapist seçimini de temizle
+                $('#TerapistId').val('');
+            }
+        });
+    </script>
+} 

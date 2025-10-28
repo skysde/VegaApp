@@ -1,0 +1,44 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.RandevuViewModel
+
+<!-- 💳 Ödeme Ekleme Modal'ı -->
+<div class="modal fade" id="odemeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-credit-card me-2"></i>💳 Ödeme Ekle
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="odemeForm" class="needs-validation" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="randevuId" value="@Model.Id" />
+                    <input type="hidden" id="danisanId" value="@Model.DanisanId" />
+                    
+                    <div class="mb-3">
+                        <label for="odemeTutar" class="form-label">💰 Tutar</label>
+                        <input type="number" class="form-control" id="odemeTutar" 
+                               value="@Model.Ucret" step="0.01" min="0" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="odemeTarihi" class="form-label">📅 Ödeme Tarihi</label>
+                        <input type="date" class="form-control" id="odemeTarihi" 
+                               value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="odemeNotu" class="form-label">📝 Ödeme Notu</label>
+                        <textarea class="form-control" id="odemeNotu" rows="3" 
+                                  placeholder="Ödeme ile ilgili not..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-success" id="odemeKaydet">💾 Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>

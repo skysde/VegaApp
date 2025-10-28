@@ -1,0 +1,307 @@
+@model DevamsizlikListViewModel
+@using RehabilitasyonRandevuSistemi.Models.Enums
+@{
+    ViewData["Title"] = "Devamsızlık Yönetimi";
+    var tip = Model.Filter.Tip;
+    var danisanSayisi = Model.Istatistikler.DanisanDevamsizlik;
+    var terapistSayisi = Model.Istatistikler.TerapistDevamsizlik;
+    var personelSayisi = Model.Istatistikler.PersonelDevamsizlik;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 📊 Başlık ve İstatistikler -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="card-title gradient-text mb-0">
+                        <i class="fas fa-calendar-times kpi-icon me-2"></i>
+                        Devamsızlık Yönetimi
+                    </h2>
+                    <p class="text-muted mb-0">Danışan, terapist ve personel devamsızlık kayıtlarını yönetin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📈 İstatistik Kartları -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-value">@danisanSayisi</div>
+                <div class="kpi-label">Danışan Devamsızlıkları</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +8%
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="kpi-value">@terapistSayisi</div>
+                <div class="kpi-label">Terapist Devamsızlıkları</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    -3%
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <div class="kpi-value">@personelSayisi</div>
+                <div class="kpi-label">Personel Devamsızlıkları</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +5%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔍 Gelişmiş Tab Navigation -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-filter kpi-icon me-2"></i>
+                    Devamsızlık Kategorileri
+                </h6>
+                <div class="btn-group-modern">
+                    <button type="button" class="btn-modern btn-outline-primary" onclick="loadAllTabs()">
+                        <i class="fas fa-sync"></i>
+                        Tümünü Yenile
+                    </button>
+                    <button type="button" class="btn-modern btn-outline-primary" onclick="showTabStats()">
+                        <i class="fas fa-chart-bar"></i>
+                        İstatistikler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <ul class="nav nav-tabs nav-fill" id="devamsizlikTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Danisan ? "active" : "")" 
+                       id="danisan-tab" 
+                       href="@Url.Action("Index", new { tip = DevamsizlikTipi.Danisan })" 
+                       role="tab">
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fas fa-users fa-lg mb-1 @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Danisan ? "text-primary" : "text-muted")"></i>
+                            <span class="fw-semibold">Danışanlar</span>
+                            <small class="status-modern status-primary rounded-pill">@danisanSayisi</small>
+                        </div>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Terapist ? "active" : "")" 
+                       id="terapist-tab" 
+                       href="@Url.Action("Index", new { tip = DevamsizlikTipi.Terapist })" 
+                       role="tab">
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fas fa-user-md fa-lg mb-1 @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Terapist ? "text-info" : "text-muted")"></i>
+                            <span class="fw-semibold">Terapistler</span>
+                            <small class="status-modern status-info rounded-pill">@terapistSayisi</small>
+                        </div>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Personel ? "active" : "")" 
+                       id="personel-tab" 
+                       href="@Url.Action("Index", new { tip = DevamsizlikTipi.Personel })" 
+                       role="tab">
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fas fa-users-cog fa-lg mb-1 @(tip == RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Personel ? "text-secondary" : "text-muted")"></i>
+                            <span class="fw-semibold">Personel</span>
+                            <small class="status-modern status-secondary rounded-pill">@personelSayisi</small>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 🔍 Filtreleme Paneli -->
+    @await Html.PartialAsync("_DevamsizlikFilterPartial", Model.Filter)
+
+    <!-- 📋 Devamsızlık Listesi -->
+    <div class="content-section">
+        <div class="section-header">
+            <h6 class="section-title">
+                <i class="fas fa-list"></i>
+                Devamsızlık Kayıtları
+            </h6>
+            <div class="d-flex align-items-center gap-2">
+                <span class="status-modern status-primary" id="toplam-devamsizlik">@Model.ToplamKayit</span>
+                <span class="text-muted small">toplam kayıt</span>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <!-- Loading Spinner -->
+            <div id="loading-spinner" class="text-center py-4" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Yükleniyor...</span>
+                </div>
+            </div>
+
+            <!-- Devamsızlık Tablosu -->
+            <div id="devamsizlik-table-container">
+                @await Html.PartialAsync("_DevamsizlikTablePartial", Model.Devamsizliklar)
+            </div>
+
+            <!-- Sayfalama -->
+            <div class="p-3">
+                @await Html.PartialAsync("_DevamsizlikPaginationPartial", Model.Devamsizliklar)
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/devamsizlik.js"></script>
+    <script>
+        // Devamsızlık silme fonksiyonu (global)
+        window.silDevamsizlik = function(tip, id, adSoyad) {
+            if (confirm('"' + adSoyad + '" adlı kişinin devamsızlık kaydını silmek istediğinizden emin misiniz?')) {
+                var form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("Sil")';
+                
+                var tipInput = document.createElement('input');
+                tipInput.type = 'hidden';
+                tipInput.name = 'tip';
+                tipInput.value = tip;
+                form.appendChild(tipInput);
+                
+                var idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'id';
+                idInput.value = id;
+                form.appendChild(idInput);
+                
+                var tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                form.appendChild(tokenInput);
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        };
+
+        // 🎯 Gelişmiş Tab Fonksiyonları
+        function loadAllTabs() {
+            // Tüm sekmeleri yenile
+            const tabs = ['danisan', 'terapist', 'personel'];
+            tabs.forEach(tab => {
+                const tabElement = document.getElementById(tab + '-tab');
+                if (tabElement) {
+                    // Tab'a tıklama efekti
+                    tabElement.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        tabElement.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            });
+            
+            // Sayfa yenile
+            setTimeout(() => {
+                window.location.reload();
+            }, 500);
+        }
+
+        function showTabStats() {
+            // İstatistik modal'ı göster
+            const stats = {
+                danisan: @danisanSayisi,
+                terapist: @terapistSayisi,
+                personel: @personelSayisi,
+                toplam: @(danisanSayisi + terapistSayisi + personelSayisi)
+            };
+            
+            const modalHtml = `
+                <div class="modal fade" id="tabStatsModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-chart-bar me-2"></i>
+                                    Devamsızlık İstatistikleri
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="text-center">
+                                            <div class="h3 text-primary">${stats.danisan}</div>
+                                            <div class="text-muted">Danışan</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="text-center">
+                                            <div class="h3 text-info">${stats.terapist}</div>
+                                            <div class="text-muted">Terapist</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="text-center">
+                                            <div class="h3 text-secondary">${stats.personel}</div>
+                                            <div class="text-muted">Personel</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="text-center">
+                                    <div class="h4 text-success">${stats.toplam}</div>
+                                    <div class="text-muted">Toplam Devamsızlık</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Modal'ı DOM'a ekle ve göster
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('tabStatsModal'));
+            modal.show();
+            
+            // Modal kapandığında DOM'dan kaldır
+            document.getElementById('tabStatsModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+
+        // 🎨 Tab hover efektleri
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabLinks = document.querySelectorAll('.nav-tabs .nav-link');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.02)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            });
+        });
+    </script>
+}

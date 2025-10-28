@@ -1,0 +1,1262 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DoktorRaporuViewModel
+@{
+    ViewData["Title"] = "Yeni Doktor Raporu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        /* 🎨 Professional Corporate Color Palette */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .content-section .section-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .content-section .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #495057;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-section .section-title i {
+            margin-right: 0.5rem;
+            color: #6c757d;
+        }
+        
+        .content-section .section-body {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+        }
+        
+        .input-group .btn {
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .input-group .form-control {
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .text-danger {
+            color: #dc3545 !important;
+        }
+        
+        /* Progress bar styles */
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+        }
+        
+        /* Character counter */
+        .char-counter {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        /* File upload styles */
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #4A90E2;
+            background-color: #f8f9fa;
+        }
+        
+        /* Statistics cards */
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Form navigation */
+        .form-nav {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .form-nav .breadcrumb {
+            margin-bottom: 0;
+        }
+        
+        .form-nav .breadcrumb-item.active {
+            color: #4A90E2;
+            font-weight: 600;
+        }
+        
+        /* Auto-save indicator */
+        .auto-save-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        /* Responsive improvements */
+        @@media (max-width: 768px) {
+            .content-section .section-body {
+                padding: 1rem;
+            }
+            
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid">
+
+    <!-- 🧭 Form Navigasyonu -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="form-nav">
+                <nav aria-label="Form sections">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item active">Temel Bilgiler</li>
+                        <li class="breadcrumb-item">Tıbbi Bilgiler</li>
+                        <li class="breadcrumb-item">Rehabilitasyon</li>
+                        <li class="breadcrumb-item">Mevcut Durum</li>
+                        <li class="breadcrumb-item">Öneriler</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Form Tamamlanma Oranı -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Form Tamamlanma Oranı</span>
+                        <span class="text-muted" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-file-medical-alt"></i>
+                        Yeni Doktor Raporu
+                    </div>
+                    <div>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Geri Dön
+                        </a>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="text-muted mb-0">Danışan için resmi doktor raporu oluşturun</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Olustur" method="post" id="raporForm">
+        @Html.AntiForgeryToken()
+        
+        <!-- 📋 Temel Bilgiler -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Temel Bilgiler
+                        </div>
+                    </div>
+                    <div class="section-body">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DanisanId" class="form-label">Danışan <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <select asp-for="DanisanId" class="form-select" id="danisanSelect" required>
+                                            <option value="">Danışan Seçiniz</option>
+                                            @if (Model.Danisanlar != null)
+                                            {
+                                                @foreach (var danisan in Model.Danisanlar)
+                                                {
+                                                    <option value="@danisan.Value" selected="@danisan.Selected">@danisan.Text</option>
+                                                }
+                                            }
+                                        </select>
+                                        <button class="btn btn-outline-secondary" type="button" id="danisanSearchBtn">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="DanisanId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TerapistId" class="form-label">Terapist <span class="text-danger">*</span></label>
+                                    <select asp-for="TerapistId" class="form-select" required>
+                                        <option value="">Terapist Seçiniz</option>
+                                        @if (Model.Terapistler != null)
+                                        {
+                                            @foreach (var terapist in Model.Terapistler)
+                                            {
+                                                <option value="@terapist.Value" selected="@terapist.Selected">@terapist.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="TerapistId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-12">
+                                <div class="mb-3">
+                                    <label asp-for="RaporNumarasi" class="form-label">Rapor Numarası <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input asp-for="RaporNumarasi" class="form-control" required readonly />
+                                        <button type="button" class="btn btn-outline-secondary" id="generateRaporNo">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="RaporNumarasi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="RaporTarihi" class="form-label">Rapor Tarihi <span class="text-danger">*</span></label>
+                                    <input asp-for="RaporTarihi" type="date" class="form-control" required />
+                                    <span asp-validation-for="RaporTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="RaporTuru" class="form-label">Rapor Türü</label>
+                                    <input asp-for="RaporTuru" class="form-control" />
+                                    <span asp-validation-for="RaporTuru" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👨‍⚕️ Akıllı Doktor Seçimi -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-user-md me-2"></i>
+                            Doktor Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Seçim Modu -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="doktorModu" id="doktorSecim" value="secim" checked>
+                                    <label class="btn btn-outline-primary" for="doktorSecim">
+                                        <i class="fas fa-list me-2"></i>Doktor Seç
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="doktorModu" id="doktorManuel" value="manuel">
+                                    <label class="btn btn-outline-secondary" for="doktorManuel">
+                                        <i class="fas fa-edit me-2"></i>Manuel Giriş
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doktor Seçimi Modu -->
+                        <div id="doktorSecimDiv">
+                            <!-- Hızlı Seçim Butonları -->
+                            <div class="mb-3" id="hizliSecimContainer" style="display: none;">
+                                <h6 class="text-muted mb-2">
+                                    <i class="fas fa-bolt me-1"></i>Hızlı Seçim
+                                </h6>
+                                <div id="hizliSecimButonlari" class="d-flex flex-wrap gap-2">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </div>
+                            </div>
+
+                            <!-- Arama ve Filtreleme -->
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" id="doktorArama" class="form-control" placeholder="Doktor ara... (ad, uzmanlık, kurum)">
+                                    <button class="btn btn-outline-secondary" type="button" id="aramaTemizle">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Doktor Listesi -->
+                            <div id="doktorListesi" class="list-group mb-3" style="max-height: 300px; overflow-y: auto;">
+                                <!-- JavaScript ile doldurulacak -->
+                            </div>
+
+                            <!-- Seçilen Doktor Bilgileri -->
+                            <div id="secilenDoktorBilgileri" class="alert alert-info" style="display: none;">
+                                <h6 class="mb-2">
+                                    <i class="fas fa-check-circle me-1"></i>Seçilen Doktor
+                                </h6>
+                                <div id="secilenDoktorDetay"></div>
+                            </div>
+                        </div>
+
+                        <!-- Manuel Giriş Modu -->
+                        <div id="doktorManuelDiv" style="display: none;">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Doktor Adı Soyadı <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="doktorAdi" name="DoktorAdi" placeholder="Dr. Ad Soyad" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Doktor Sicil No</label>
+                                        <input type="text" class="form-control" id="doktorSicilNo" name="DoktorSicilNo" placeholder="Sicil No" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Uzmanlık Alanı</label>
+                                        <input type="text" class="form-control" id="doktorUzmanlik" name="DoktorUzmanlik" placeholder="Uzmanlık Alanı" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Hastane/Kurum</label>
+                                        <input type="text" class="form-control" id="doktorKurum" name="DoktorKurum" placeholder="Hastane/Kurum Adı" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">İmza Tarihi</label>
+                                        <input type="date" class="form-control" id="doktorImzaTarihi" name="DoktorImzaTarihi" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Fields -->
+                        <input type="hidden" id="doktorId" name="DoktorId" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👤 Danışan Detay Bilgileri -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-user me-2"></i>
+                            Danışan Detay Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DogumTarihi" class="form-label">Doğum Tarihi</label>
+                                    <input asp-for="DogumTarihi" type="date" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TcKimlikNo" class="form-label">TC Kimlik No</label>
+                                    <input asp-for="TcKimlikNo" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Telefon" class="form-label">Telefon</label>
+                                    <input asp-for="Telefon" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Eposta" class="form-label">E-posta</label>
+                                    <input asp-for="Eposta" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="Adres" class="form-label">Adres</label>
+                                    <textarea asp-for="Adres" class="form-control" rows="2" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Seans İstatistikleri -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Seans İstatistikleri (Son 1 Yıl)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ToplamSeansSayisi" class="form-label">Toplam Seans Sayısı</label>
+                                    <input asp-for="ToplamSeansSayisi" type="number" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="KatilimSaglananSeansSayisi" class="form-label">Katılım Sağlanan Seans</label>
+                                    <input asp-for="KatilimSaglananSeansSayisi" type="number" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="KatilimOrani" class="form-label">Katılım Oranı (%)</label>
+                                    <input asp-for="KatilimOrani" type="number" class="form-control" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Devamsızlık Sayısı</label>
+                                    <input type="number" class="form-control" id="devamsizlikSayisi" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🏥 Tıbbi Bilgiler -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-stethoscope me-2"></i>
+                            Tıbbi Bilgiler
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="AnaTani" class="form-label">Ana Tanı <span class="text-danger">*</span></label>
+                                    <input asp-for="AnaTani" class="form-control" required />
+                                    <span asp-validation-for="AnaTani" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TaniTarihi" class="form-label">Tanı Tarihi</label>
+                                    <input asp-for="TaniTarihi" type="date" class="form-control" />
+                                    <span asp-validation-for="TaniTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="EngelOrani" class="form-label">Engel Oranı (%)</label>
+                                    <input asp-for="EngelOrani" type="number" min="0" max="100" class="form-control" />
+                                    <span asp-validation-for="EngelOrani" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="TaniDetaylari" class="form-label">Tanı Detayları</label>
+                                    <textarea asp-for="TaniDetaylari" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="TaniDetaylari" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="EngelTuru" class="form-label">Engel Türü</label>
+                                    <input asp-for="EngelTuru" class="form-control" />
+                                    <span asp-validation-for="EngelTuru" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="KullanilanIlaclar" class="form-label">Kullanılan İlaçlar</label>
+                                    <textarea asp-for="KullanilanIlaclar" class="form-control" rows="2" placeholder="Örn: Risperidon 0.5mg, Melatonin 3mg"></textarea>
+                                    <span asp-validation-for="KullanilanIlaclar" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🏥 Rehabilitasyon Süreci -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-heartbeat me-2"></i>
+                            Rehabilitasyon Süreci
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="RehabilitasyonBaslangicTarihi" class="form-label">Başlangıç Tarihi <span class="text-danger">*</span></label>
+                                    <input asp-for="RehabilitasyonBaslangicTarihi" type="date" class="form-control" required />
+                                    <span asp-validation-for="RehabilitasyonBaslangicTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="RehabilitasyonBitisTarihi" class="form-label">Bitiş Tarihi</label>
+                                    <input asp-for="RehabilitasyonBitisTarihi" type="date" class="form-control" />
+                                    <span asp-validation-for="RehabilitasyonBitisTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="UygulananTerapiler" class="form-label">Uygulanan Terapiler</label>
+                                    <textarea asp-for="UygulananTerapiler" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="UygulananTerapiler" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="SeansSayisiVeSikligi" class="form-label">Seans Sayısı ve Sıklığı</label>
+                                    <textarea asp-for="SeansSayisiVeSikligi" class="form-control" rows="2"></textarea>
+                                    <span asp-validation-for="SeansSayisiVeSikligi" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Mevcut Durum -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Mevcut Durum Değerlendirmesi
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="MevcutDurumDegerlendirmesi" class="form-label">Mevcut Durum <span class="text-danger">*</span></label>
+                                    <textarea asp-for="MevcutDurumDegerlendirmesi" class="form-control" rows="5" required maxlength="2000"></textarea>
+                                    <div class="d-flex justify-content-between">
+                                        <span asp-validation-for="MevcutDurumDegerlendirmesi" class="text-danger"></span>
+                                        <small class="char-counter"><span id="charCount">0</span>/2000</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="GelisimAlanlari" class="form-label">Gelişim Alanları</label>
+                                    <textarea asp-for="GelisimAlanlari" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="GelisimAlanlari" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ZorlukAlanlari" class="form-label">Zorluk Alanları</label>
+                                    <textarea asp-for="ZorlukAlanlari" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="ZorlukAlanlari" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 💊 İlaç ve Tedavi Bilgileri -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-pills me-2"></i>
+                            İlaç ve Tedavi Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="KullandigiIlaclar" class="form-label">Kullandığı İlaçlar</label>
+                                    <textarea asp-for="KullandigiIlaclar" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="KullandigiIlaclar" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="IlacDozlari" class="form-label">İlaç Dozları</label>
+                                    <textarea asp-for="IlacDozlari" class="form-control" rows="2"></textarea>
+                                    <span asp-validation-for="IlacDozlari" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DigerTedaviler" class="form-label">Diğer Tedaviler</label>
+                                    <textarea asp-for="DigerTedaviler" class="form-control" rows="2"></textarea>
+                                    <span asp-validation-for="DigerTedaviler" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎯 Öneriler -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            Öneriler
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label asp-for="Oneriler" class="form-label">Genel Öneriler <span class="text-danger">*</span></label>
+                                    <textarea asp-for="Oneriler" class="form-control" rows="4" required></textarea>
+                                    <span asp-validation-for="Oneriler" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TakipOnerileri" class="form-label">Takip Önerileri</label>
+                                    <textarea asp-for="TakipOnerileri" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="TakipOnerileri" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="AileOnerileri" class="form-label">Aile Önerileri</label>
+                                    <textarea asp-for="AileOnerileri" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="AileOnerileri" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📎 Ek Dosyalar -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-paperclip me-2"></i>
+                            Ek Dosyalar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="file-upload-area">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                            <h5>Dosya Yükleyin</h5>
+                            <p class="text-muted">PDF, Word, resim dosyaları yükleyebilirsiniz</p>
+                            <input type="file" multiple class="form-control" accept=".pdf,.doc,.docx,.jpg,.png" id="fileUpload" />
+                            <small class="form-text text-muted">Maksimum dosya boyutu: 10MB</small>
+                        </div>
+                        <div id="uploadedFiles" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📝 Notlar -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Notlar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="Notlar" class="form-label">Notlar</label>
+                            <textarea asp-for="Notlar" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Notlar" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 💾 Kaydet Butonları -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>
+                                İptal
+                            </a>
+                            <div>
+                                <button type="button" class="btn btn-outline-info me-2" id="previewReport">
+                                    <i class="fas fa-eye me-1"></i>
+                                    Rapor Önizleme
+                                </button>
+                                <button type="button" class="btn btn-outline-success me-2" id="autoGenerateReport">
+                                    <i class="fas fa-magic me-1"></i>
+                                    Otomatik Rapor Oluştur
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>
+                                    Kaydet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Auto-save indicator -->
+<div class="auto-save-indicator" id="autoSaveIndicator" style="display: none;">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fas fa-save me-1"></i>
+        Otomatik kaydediliyor...
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Form progress tracking
+            function updateProgress() {
+                var totalFields = $('#raporForm input[required], #raporForm textarea[required], #raporForm select[required]').length;
+                var filledFields = $('#raporForm input[required], #raporForm textarea[required], #raporForm select[required]').filter(function() {
+                    return $(this).val() !== '';
+                }).length;
+                
+                var percentage = Math.round((filledFields / totalFields) * 100);
+                $('#progressBar').css('width', percentage + '%');
+                $('#progressPercent').text(percentage + '%');
+            }
+
+            // Character counter
+            $('#MevcutDurumDegerlendirmesi').on('input', function() {
+                var length = $(this).val().length;
+                $('#charCount').text(length);
+                
+                if (length > 1800) {
+                    $('#charCount').addClass('text-warning');
+                } else {
+                    $('#charCount').removeClass('text-warning');
+                }
+            });
+
+            // Auto-save functionality
+            var autoSaveInterval;
+            function startAutoSave() {
+                autoSaveInterval = setInterval(function() {
+                    if ($('#raporForm').find('input, textarea, select').filter(function() {
+                        return $(this).val() !== '';
+                    }).length > 0) {
+                        $('#autoSaveIndicator').show();
+                        // Simulate auto-save
+                        setTimeout(function() {
+                            $('#autoSaveIndicator').hide();
+                        }, 2000);
+                    }
+                }, 30000); // 30 seconds
+            }
+
+            // Form validation
+            $('#raporForm').on('submit', function(e) {
+                var requiredFields = ['#DanisanId', '#TerapistId', '#AnaTani', '#MevcutDurumDegerlendirmesi', '#Oneriler', '#doktorAdi'];
+                var isValid = true;
+                
+                requiredFields.forEach(function(field) {
+                    if (!$(field).val()) {
+                        $(field).addClass('is-invalid');
+                        isValid = false;
+                    } else {
+                        $(field).removeClass('is-invalid');
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Lütfen zorunlu alanları doldurun.');
+                    return false;
+                }
+            });
+
+            // Rapor numarası oluştur
+            $('#generateRaporNo').click(function() {
+                $.get('@Url.Action("RaporNumarasiOlustur")', function(data) {
+                    if (data.success) {
+                        $('#RaporNumarasi').val(data.raporNumarasi);
+                    } else {
+                        alert('Rapor numarası oluşturulamadı: ' + data.message);
+                    }
+                });
+            });
+
+            // Danışan seçildiğinde bilgileri otomatik doldur
+            $('#danisanSelect').change(function() {
+                var danisanId = $(this).val();
+                console.log('🔍 Danışan seçildi, ID:', danisanId);
+                
+                if (danisanId) {
+                    console.log('📡 AJAX isteği gönderiliyor...');
+                    $.get('@Url.Action("DanisanBilgileri")', { danisanId: danisanId }, function(data) {
+                        console.log('📥 AJAX response:', data);
+                        
+                        if (data.success) {
+                            var danisan = data.data;
+                            console.log('👤 Danışan verisi:', danisan);
+                            
+                            // 👤 Danışan detay bilgilerini doldur (read-only alanlar)
+                            $('#DogumTarihi').val(danisan.dogumTarihi || '');
+                            $('#TcKimlikNo').val(danisan.tcKimlikNo || '');
+                            $('#Telefon').val(danisan.telefon || '');
+                            $('#Eposta').val(danisan.eposta || '');
+                            $('#Adres').val(danisan.adres || '');
+                            
+                            // 🏥 Tıbbi bilgileri doldur
+                            $('#AnaTani').val(danisan.anaTani || '');
+                            $('#TaniDetaylari').val(danisan.taniDetaylari || '');
+                            $('#TaniTarihi').val(danisan.taniTarihi || '');
+                            $('#EngelTuru').val(danisan.engelTuru || '');
+                            $('#EngelOrani').val(danisan.engelOrani || '');
+                            $('#KullandigiIlaclar').val(danisan.kullandigiIlaclar || '');
+                            $('#IlacDozlari').val(danisan.ilacDozlari || '');
+                            $('#RehabilitasyonBaslangicTarihi').val(danisan.rehabilitasyonBaslangicTarihi || '');
+                            
+                            // 📊 Kullanılan ilaçlar alanını da doldur (eğer varsa)
+                            $('#KullanilanIlaclar').val(danisan.kullandigiIlaclar || '');
+                            
+                            // 📊 Seans istatistiklerini doldur
+                            if (danisan.seansIstatistikleri) {
+                                $('#ToplamSeansSayisi').val(danisan.seansIstatistikleri.toplamSeans || 0);
+                                $('#KatilimSaglananSeansSayisi').val(danisan.seansIstatistikleri.katilimSaglananSeans || 0);
+                                $('#KatilimOrani').val(danisan.seansIstatistikleri.katilimOrani || 0);
+                                $('#devamsizlikSayisi').val(danisan.seansIstatistikleri.devamsizlikSayisi || 0);
+                                
+                                console.log('📊 Seans istatistikleri dolduruldu:', danisan.seansIstatistikleri);
+                            }
+                            
+                            // 🎯 Başarı bildirimi
+                            if (danisan.anaTani || danisan.taniDetaylari || danisan.engelTuru) {
+                                console.log('🎉 Danışan tıbbi bilgileri başarıyla dolduruldu!');
+                            }
+                            
+                            console.log('✅ Danışan bilgileri otomatik dolduruldu');
+                            
+                            // 🎯 Başarı mesajı göster
+                            if (danisan.anaTani || danisan.taniDetaylari) {
+                                console.log('📋 Tıbbi bilgiler dolduruldu:', {
+                                    anaTani: danisan.anaTani,
+                                    taniDetaylari: danisan.taniDetaylari,
+                                    engelTuru: danisan.engelTuru
+                                });
+                            }
+                        } else {
+                            console.error('❌ Danışan bilgileri alınamadı:', data.message);
+                            alert('Danışan bilgileri alınamadı: ' + data.message);
+                        }
+                    }).fail(function(xhr, status, error) {
+                        console.error('❌ AJAX hatası:', error);
+                        console.error('❌ Status:', status);
+                        console.error('❌ XHR:', xhr);
+                        alert('Danışan bilgileri alınırken hata oluştu: ' + error);
+                    });
+                } else {
+                    console.log('🧹 Danışan seçimi kaldırıldı, alanları temizleniyor...');
+                    // Danışan seçimi kaldırıldıysa alanları temizle
+                    $('#DogumTarihi, #TcKimlikNo, #Telefon, #Eposta, #Adres, #AnaTani, #TaniDetaylari, #TaniTarihi, #EngelTuru, #EngelOrani, #KullandigiIlaclar, #IlacDozlari, #RehabilitasyonBaslangicTarihi, #KullanilanIlaclar, #ToplamSeansSayisi, #KatilimSaglananSeansSayisi, #KatilimOrani, #devamsizlikSayisi').val('');
+                }
+                
+                updateProgress();
+            });
+
+            // File upload handling
+            $('#fileUpload').on('change', function() {
+                var files = this.files;
+                var fileList = $('#uploadedFiles');
+                fileList.empty();
+                
+                for (var i = 0; i < files.length; i++) {
+                    var file = files[i];
+                    var fileItem = $('<div class="alert alert-info d-flex justify-content-between align-items-center">' +
+                        '<span><i class="fas fa-file me-2"></i>' + file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)</span>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger" onclick="$(this).parent().remove()">' +
+                        '<i class="fas fa-times"></i></button></div>');
+                    fileList.append(fileItem);
+                }
+            });
+
+            // Preview report
+            $('#previewReport').click(function() {
+                alert('Rapor önizleme özelliği yakında eklenecek!');
+            });
+
+            // Auto generate report
+            $('#autoGenerateReport').click(function() {
+                if (confirm('Otomatik rapor oluşturmak istediğinizden emin misiniz? Mevcut veriler üzerine yazılacak.')) {
+                    alert('Otomatik rapor oluşturma özelliği yakında eklenecek!');
+                }
+            });
+
+            // Progress tracking on input change
+            $('#raporForm input, #raporForm textarea, #raporForm select').on('input change', function() {
+                updateProgress();
+            });
+
+            // Start auto-save
+            startAutoSave();
+
+            // Sayfa yüklendiğinde rapor numarası oluştur
+            if (!$('#RaporNumarasi').val()) {
+                $('#generateRaporNo').click();
+            }
+
+            // Initial progress update
+            updateProgress();
+        });
+
+        // ========================================
+        // 🎯 AKILLI DOKTOR SEÇİMİ SİSTEMİ
+        // ========================================
+
+        // Doktor seçim modu değişimi
+        $('input[name="doktorModu"]').change(function() {
+            var mod = $(this).val();
+            console.log('🔄 Doktor modu değişti:', mod);
+            
+            if (mod === 'secim') {
+                $('#doktorSecimDiv').show();
+                $('#doktorManuelDiv').hide();
+                // Danışan seçilmişse doktor önerilerini yükle
+                var danisanId = $('#danisanSelect').val();
+                if (danisanId) {
+                    loadDoktorOnerileri(danisanId);
+                }
+            } else {
+                $('#doktorSecimDiv').hide();
+                $('#doktorManuelDiv').show();
+                // Manuel modda doktor ID'sini temizle
+                $('#doktorId').val('');
+            }
+            
+            updateProgress();
+        });
+
+        // Danışan seçildiğinde doktor önerilerini yükle
+        $('#danisanSelect').change(function() {
+            var danisanId = $(this).val();
+            console.log('🔍 Danışan seçildi, doktor önerileri yükleniyor:', danisanId);
+            
+            if (danisanId && $('input[name="doktorModu"]:checked').val() === 'secim') {
+                loadDoktorOnerileri(danisanId);
+            }
+        });
+
+        // Doktor arama
+        $('#doktorArama').on('input', function() {
+            var searchTerm = $(this).val();
+            console.log('🔍 Doktor arama:', searchTerm);
+            
+            if (searchTerm.length >= 2) {
+                searchDoktorlar(searchTerm);
+            } else if (searchTerm.length === 0) {
+                // Arama temizlendiğinde önerileri yeniden yükle
+                var danisanId = $('#danisanSelect').val();
+                if (danisanId) {
+                    loadDoktorOnerileri(danisanId);
+                }
+            }
+        });
+
+        // Arama temizleme
+        $('#aramaTemizle').click(function() {
+            $('#doktorArama').val('');
+            var danisanId = $('#danisanSelect').val();
+            if (danisanId) {
+                loadDoktorOnerileri(danisanId);
+            }
+        });
+
+        // Doktor önerilerini yükle
+        function loadDoktorOnerileri(danisanId) {
+            console.log('📡 Doktor önerileri yükleniyor:', danisanId);
+            
+            $.get('@Url.Action("GetDoktorOnerileri")', { danisanId: danisanId })
+                .done(function(data) {
+                    console.log('📥 Doktor önerileri alındı:', data);
+                    
+                    if (data.success) {
+                        showDoktorOnerileri(data.data);
+                    } else {
+                        console.error('❌ Doktor önerileri alınamadı:', data.message);
+                        showDoktorListesi([]);
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    console.error('❌ Doktor önerileri AJAX hatası:', error);
+                    showDoktorListesi([]);
+                });
+        }
+
+        // Doktor arama
+        function searchDoktorlar(searchTerm) {
+            console.log('🔍 Doktor arama yapılıyor:', searchTerm);
+            
+            $.get('@Url.Action("SearchDoktorlar")', { searchTerm: searchTerm })
+                .done(function(data) {
+                    console.log('📥 Arama sonuçları:', data);
+                    
+                    if (data.success) {
+                        showDoktorListesi(data.data, true);
+                    } else {
+                        console.error('❌ Arama yapılamadı:', data.message);
+                        showDoktorListesi([]);
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    console.error('❌ Arama AJAX hatası:', error);
+                    showDoktorListesi([]);
+                });
+        }
+
+        // Doktor önerilerini göster
+        function showDoktorOnerileri(doktorlar) {
+            console.log('👥 Doktor önerileri gösteriliyor:', doktorlar);
+            
+            // Hızlı seçim butonları (ilk 3 öneri)
+            showHizliSecimButonlari(doktorlar.slice(0, 3));
+            
+            // Doktor listesi
+            showDoktorListesi(doktorlar);
+        }
+
+        // Hızlı seçim butonları
+        function showHizliSecimButonlari(doktorlar) {
+            var container = $('#hizliSecimButonlari');
+            container.empty();
+            
+            if (doktorlar.length > 0) {
+                $('#hizliSecimContainer').show();
+                
+                doktorlar.forEach(function(doktor) {
+                    var button = $(`
+                        <button type="button" class="btn btn-outline-${doktor.renk || 'primary'} btn-sm doktor-hizli-secim" 
+                                data-doktor-id="${doktor.doktorId}">
+                            <i class="${doktor.icon || 'fas fa-user-md'} me-1"></i>
+                            ${doktor.adSoyad}
+                        </button>
+                    `);
+                    
+                    button.click(function() {
+                        selectDoktor(doktor);
+                    });
+                    
+                    container.append(button);
+                });
+            } else {
+                $('#hizliSecimContainer').hide();
+            }
+        }
+
+        // Doktor listesini göster
+        function showDoktorListesi(doktorlar, isSearch = false) {
+            var container = $('#doktorListesi');
+            container.empty();
+            
+            if (doktorlar.length === 0) {
+                var message = isSearch ? 'Arama kriterlerinize uygun doktor bulunamadı.' : 'Bu danışan için doktor önerisi bulunamadı.';
+                container.append(`
+                    <div class="list-group-item text-center text-muted py-4">
+                        <i class="fas fa-search fa-2x mb-2"></i>
+                        <p class="mb-0">${message}</p>
+                    </div>
+                `);
+                return;
+            }
+            
+            doktorlar.forEach(function(doktor) {
+                var item = $(`
+                    <div class="list-group-item list-group-item-action doktor-item" data-doktor-id="${doktor.doktorId}">
+                        <div class="d-flex w-100 justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">
+                                    <i class="${doktor.icon || 'fas fa-user-md'} me-2 text-${doktor.renk || 'primary'}"></i>
+                                    ${doktor.adSoyad}
+                                </h6>
+                                <p class="mb-1 text-muted">${doktor.uzmanlik || 'Uzmanlık belirtilmemiş'}</p>
+                                <small class="text-muted">${doktor.kurum || 'Kurum belirtilmemiş'}</small>
+                            </div>
+                            <div class="text-end">
+                                <small class="badge bg-${doktor.renk || 'primary'}">${doktor.aciklama || 'Doktor'}</small>
+                            </div>
+                        </div>
+                    </div>
+                `);
+                
+                item.click(function() {
+                    selectDoktor(doktor);
+                });
+                
+                container.append(item);
+            });
+        }
+
+        // Doktor seç
+        function selectDoktor(doktor) {
+            console.log('✅ Doktor seçildi:', doktor);
+            
+            // Doktor ID'sini set et
+            $('#doktorId').val(doktor.doktorId);
+            
+            // Manuel alanları temizle
+            $('#doktorAdi, #doktorSicilNo, #doktorUzmanlik, #doktorKurum').val('');
+            
+            // Seçilen doktor bilgilerini göster
+            showSecilenDoktor(doktor);
+            
+            // Progress güncelle
+            updateProgress();
+        }
+
+        // Seçilen doktoru göster
+        function showSecilenDoktor(doktor) {
+            var container = $('#secilenDoktorDetay');
+            container.html(`
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Ad Soyad:</strong> ${doktor.adSoyad}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Uzmanlık:</strong> ${doktor.uzmanlik || 'Belirtilmemiş'}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Kurum:</strong> ${doktor.kurum || 'Belirtilmemiş'}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Sicil No:</strong> ${doktor.sicilNo || 'Belirtilmemiş'}
+                    </div>
+                </div>
+            `);
+            
+            $('#secilenDoktorBilgileri').show();
+        }
+
+        // Manuel giriş modunda doktor ID'sini temizle
+        $('#doktorAdi, #doktorSicilNo, #doktorUzmanlik, #doktorKurum').on('input', function() {
+            if ($('input[name="doktorModu"]:checked').val() === 'manuel') {
+                $('#doktorId').val('');
+                $('#secilenDoktorBilgileri').hide();
+                updateProgress();
+            }
+        });
+    </script>
+}

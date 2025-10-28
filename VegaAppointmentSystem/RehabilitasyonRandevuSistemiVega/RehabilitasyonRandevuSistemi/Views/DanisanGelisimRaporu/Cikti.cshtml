@@ -1,0 +1,426 @@
+@model RehabilitasyonRandevuSistemi.Models.DanisanGelisimRaporu
+@{
+    ViewData["Title"] = "Gelişim Raporu";
+    Layout = null; // PDF çıktısı için layout kullanmıyoruz
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4A90E2;
+        }
+        
+        .header h1 {
+            color: #2C3E50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            color: #6C7B7F;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #4A90E2;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #2C3E50;
+            min-width: 120px;
+            margin-right: 10px;
+        }
+        
+        .info-value {
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-primary {
+            background: #4A90E2;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #66BB6A;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #FFB74D;
+            color: #212529;
+        }
+        
+        .badge-info {
+            background: #64B5F6;
+            color: white;
+        }
+        
+        .rating-section {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .rating-section h3 {
+            color: #2C3E50;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+        }
+        
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .rating-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rating-label {
+            font-weight: 600;
+            color: #2C3E50;
+            font-size: 1rem;
+        }
+        
+        .rating-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4A90E2;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 8px;
+            width: 100%;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4A90E2 0%, #7B68EE 100%);
+            transition: width 0.3s ease;
+            border-radius: 6px;
+        }
+        
+        .content-section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .content-section h3 {
+            color: #2C3E50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+        }
+        
+        .content-section p {
+            color: #495057;
+            line-height: 1.8;
+            text-align: justify;
+            white-space: pre-wrap;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4A90E2;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6C7B7F;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+            color: #6C7B7F;
+            font-size: 0.9rem;
+        }
+        
+        .icon {
+            margin-right: 8px;
+            color: #4A90E2;
+        }
+        
+        @@media print {
+            body {
+                padding: 0;
+            }
+            
+            .content-section {
+                page-break-inside: avoid;
+            }
+            
+            .header {
+                page-break-after: avoid;
+            }
+            
+            .rating-section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @@page {
+            margin: 1cm;
+            size: A4;
+        }
+    </style>
+</head>
+<body>
+    <!-- 📋 Başlık -->
+    <div class="header">
+        <h1>
+            <span class="icon">📈</span>
+            Gelişim Raporu
+        </h1>
+        <p class="subtitle">@Model.RaporTarihi.ToString("dd MMMM yyyy") - @Model.RaporDonemi</p>
+    </div>
+
+    <!-- 📊 Temel Bilgiler -->
+    <div class="info-section">
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">📅 Tarih:</span>
+                <span class="info-value">@Model.RaporTarihi.ToString("dd MMMM yyyy")</span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">👤 Danışan:</span>
+                <span class="info-value">
+                    <span class="badge badge-primary">@Model.DanisanAdi</span>
+                </span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">📅 Dönem:</span>
+                <span class="info-value">
+                    <span class="badge badge-info">@Model.RaporDonemi</span>
+                </span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">📊 Toplam Seans:</span>
+                <span class="info-value">@Model.ToplamSeansSayisi</span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">✅ Katıldığı Seans:</span>
+                <span class="info-value">@Model.KatildigiSeansSayisi</span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">📈 Devam Oranı:</span>
+                <span class="info-value">
+                    <span class="badge badge-success">%@Model.DevamOrani</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📈 Gelişim Puanları -->
+    <div class="rating-section">
+        <h3>
+            <span class="icon">⭐</span>
+            Gelişim Puanları
+        </h3>
+        
+    </div>
+
+    <!-- 📊 Devamsızlık İstatistikleri -->
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-value">@Model.ToplamSeansSayisi</span>
+            <span class="stat-label">Toplam Seans</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value">@Model.KatildigiSeansSayisi</span>
+            <span class="stat-label">Katıldığı Seans</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value">@Model.DevamsizlikSayisi</span>
+            <span class="stat-label">Devamsızlık</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value">%@Model.DevamOrani</span>
+            <span class="stat-label">Devam Oranı</span>
+        </div>
+    </div>
+
+    <!-- 📈 Genel Gelişim Durumu -->
+    <div class="content-section">
+        <h3>
+            <span class="icon">📈</span>
+            Genel Gelişim Durumu
+        </h3>
+        <p>@Model.GenelGelisimDurumu</p>
+    </div>
+
+    <!-- 🎯 Hedefler -->
+    @if (!string.IsNullOrEmpty(Model.Hedefler))
+    {
+        <div class="content-section">
+            <h3>
+                <span class="icon">🎯</span>
+                Hedefler
+            </h3>
+            <p>@Model.Hedefler</p>
+        </div>
+    }
+
+    <!-- ✅ Ulaşılan Hedefler -->
+    @if (!string.IsNullOrEmpty(Model.UlasilanHedefler))
+    {
+        <div class="content-section">
+            <h3>
+                <span class="icon">✅</span>
+                Ulaşılan Hedefler
+            </h3>
+            <p>@Model.UlasilanHedefler</p>
+        </div>
+    }
+
+    <!-- ▶️ Devam Eden Hedefler -->
+    @if (!string.IsNullOrEmpty(Model.DevamEdenHedefler))
+    {
+        <div class="content-section">
+            <h3>
+                <span class="icon">▶️</span>
+                Devam Eden Hedefler
+            </h3>
+            <p>@Model.DevamEdenHedefler</p>
+        </div>
+    }
+
+    <!-- ➕ Yeni Hedefler -->
+    @if (!string.IsNullOrEmpty(Model.YeniHedefler))
+    {
+        <div class="content-section">
+            <h3>
+                <span class="icon">➕</span>
+                Yeni Hedefler
+            </h3>
+            <p>@Model.YeniHedefler</p>
+        </div>
+    }
+
+    <!-- 💡 Öneriler -->
+    @if (!string.IsNullOrEmpty(Model.Oneriler))
+    {
+        <div class="content-section">
+            <h3>
+                <span class="icon">💡</span>
+                Öneriler
+            </h3>
+            <p>@Model.Oneriler</p>
+        </div>
+    }
+
+    <!-- 📄 Footer -->
+    <div class="footer">
+        <p>
+            <strong>Rehabilitasyon Randevu Sistemi</strong><br>
+            Bu rapor @DateTime.Now.ToString("dd MMMM yyyy HH:mm") tarihinde oluşturulmuştur.
+        </p>
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde otomatik yazdır
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.KullaniciViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid py-4">
+    <!-- 📋 Kullanıcı Düzenleme Formu -->
+    <div class="card-modern">
+        <div class="card-header">
+            <h1 class="card-title" style="background: linear-gradient(135deg, var(--primary) 0%, var(--info) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0;">
+                <i class="fas fa-user-edit kpi-icon me-2"></i>
+                Kullanıcıyı Düzenle
+            </h1>
+        </div>
+        <div class="card-body">
+            <form asp-action="Duzenle" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="AdSoyad" class="form-label"></label>
+        <input asp-for="AdSoyad" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="KullaniciAdi" class="form-label"></label>
+        <input asp-for="KullaniciAdi" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+        <span asp-validation-for="KullaniciAdi" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Sifre" class="form-label">Yeni Şifre</label>
+        <input asp-for="Sifre" class="form-control" type="password" placeholder="Şifre değiştirmek istemiyorsanız boş bırakın" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+        <small class="form-text text-muted">Şifre değiştirmek istemiyorsanız boş bırakın</small>
+        <span asp-validation-for="Sifre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="SifreTekrar" class="form-label">Şifre Tekrarı</label>
+        <input asp-for="SifreTekrar" class="form-control" type="password" placeholder="Şifre tekrarını girin" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+        <span asp-validation-for="SifreTekrar" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="RolId" class="form-label">Rol</label>
+        <select asp-for="RolId" asp-items="ViewBag.Roller" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></select>
+        <span asp-validation-for="RolId" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="AktifMi" class="form-check-input" />
+        <label asp-for="AktifMi" class="form-check-label"></label>
+    </div>
+            <button type="submit" class="btn-modern btn-primary">Güncelle</button>
+            <a asp-action="Index" class="btn-modern btn-secondary">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

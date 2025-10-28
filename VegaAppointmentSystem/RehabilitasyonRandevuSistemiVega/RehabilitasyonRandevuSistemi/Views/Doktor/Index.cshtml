@@ -1,0 +1,200 @@
+@model IEnumerable<RehabilitasyonRandevuSistemi.Models.Doktor>
+@{
+    ViewData["Title"] = "Doktor Yönetimi";
+}
+
+<div class="container-fluid py-4">
+    <!-- Başlık ve İstatistikler -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="card-title gradient-text mb-0">
+                        <i class="fas fa-user-md kpi-icon me-2"></i>
+                        Doktor Yönetimi
+                    </h2>
+                    <p class="text-muted mb-0">Sistemde kayıtlı doktorları yönetin</p>
+                </div>
+                <div class="btn-group-modern">
+                    <a href="@Url.Action("Ekle")" class="btn-modern btn-primary">
+                        <i class="fas fa-plus"></i> Yeni Doktor Ekle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Arama ve Filtreler -->
+    <div class="card-modern mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <form method="get" class="input-group">
+                        <input type="text" name="searchTerm" class="form-control" 
+                               placeholder="Doktor adı, uzmanlık alanı veya hastane ara..." 
+                               value="@ViewData["SearchTerm"]"
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <button type="submit" class="btn-modern btn-outline-secondary">
+                            <i class="fas fa-search"></i> Ara
+                        </button>
+                    </form>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-end">
+                        <span class="status-modern status-secondary align-self-center">
+                            Toplam @ViewData["TotalCount"] doktor
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doktor Listesi -->
+    <div class="card-modern">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Doktor</th>
+                                <th>Uzmanlık Alanı</th>
+                                <th>Hastane/Kurum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var doktor in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                                 style="width: 40px; height: 40px;">
+                                                <i class="fas fa-user-md"></i>
+                                            </div>
+                                            <div>
+                                                <strong>@doktor.AdSoyad</strong>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(doktor.UzmanlikAlani))
+                                        {
+                                            <span class="badge bg-info">@doktor.UzmanlikAlani</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Belirtilmemiş</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(doktor.HastaneKurum))
+                                        {
+                                            <span>@doktor.HastaneKurum</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Belirtilmemiş</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Detay", new { id = doktor.Id })" 
+                                               class="btn-modern btn-sm btn-info" title="Detay">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="@Url.Action("Duzenle", new { id = doktor.Id })" 
+                                               class="btn-modern btn-sm btn-warning" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn-modern btn-sm btn-danger" 
+                                                    onclick="silDoktor(@doktor.Id, '@doktor.AdSoyad')" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sayfalama -->
+                @if ((ViewData["TotalPages"] as int?) > 1)
+                {
+                    <nav aria-label="Doktor sayfalama">
+                        <ul class="pagination justify-content-center">
+                            @if ((ViewData["CurrentPage"] as int?) > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("Index", new { page = (ViewData["CurrentPage"] as int?) - 1, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"] })">
+                                        <i class="fas fa-chevron-left"></i> Önceki
+                                    </a>
+                                </li>
+                            }
+
+                            @for (int i = Math.Max(1, (ViewData["CurrentPage"] as int?) - 2 ?? 1); i <= Math.Min((ViewData["TotalPages"] as int?) ?? 1, (ViewData["CurrentPage"] as int?) + 2 ?? 1); i++)
+                            {
+                                <li class="page-item @(i == (ViewData["CurrentPage"] as int?) ? "active" : "")">
+                                    <a class="page-link" href="@Url.Action("Index", new { page = i, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"] })">@i</a>
+                                </li>
+                            }
+
+                            @if ((ViewData["CurrentPage"] as int?) < (ViewData["TotalPages"] as int?))
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("Index", new { page = (ViewData["CurrentPage"] as int?) + 1, pageSize = ViewData["PageSize"], searchTerm = ViewData["SearchTerm"] })">
+                                        Sonraki <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-user-md fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Henüz doktor eklenmemiş</h4>
+                    <p class="text-muted">İlk doktoru eklemek için aşağıdaki butona tıklayın.</p>
+                    <a href="@Url.Action("Ekle")" class="btn-modern btn-primary">
+                        <i class="fas fa-plus"></i> İlk Doktoru Ekle
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function silDoktor(id, adSoyad) {
+            if (confirm(`"${adSoyad}" adlı doktoru silmek istediğinizden emin misiniz?\n\nBu işlem geri alınamaz.`)) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("Sil")';
+                
+                const token = document.querySelector('[name="__RequestVerificationToken"]').value;
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = token;
+                form.appendChild(tokenInput);
+                
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'id';
+                idInput.value = id;
+                form.appendChild(idInput);
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+}

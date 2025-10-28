@@ -1,0 +1,492 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanViewModel
+
+<div class="container-fluid py-4">
+    <!-- 🎯 Modern Sayfa Başlığı -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="display-6 fw-bold text-gradient-primary mb-2">
+                    <i class="fas fa-edit me-3"></i>Danışan Bilgilerini Güncelle
+                </h1>
+                <p class="text-muted mb-0">@Model.AdSoyad için bilgileri düzenleyin</p>
+            </div>
+            <div class="btn-group-modern">
+                <a asp-action="Detay" asp-route-id="@Model.Id" class="btn-modern btn-info">
+                    <i class="fas fa-eye me-2"></i>Detay Görüntüle
+                </a>
+                <a asp-action="Index" class="btn-modern btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Listeye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+<form asp-action="Duzenle" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="RowVersion" />
+
+                <div class="row">
+                    <!-- Sol Kolon - Ana Bilgiler -->
+                    <div class="col-lg-8">
+                        <!-- 👤 Modern Temel Bilgiler -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-user"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">Temel Bilgiler</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="AdSoyad" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-id-card me-1 text-primary"></i>
+                                            Ad Soyad
+                                        </label>
+                                        <input asp-for="AdSoyad" class="form-control" required 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="TcKimlikNo" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-id-badge me-1 text-primary"></i>
+                                            TC Kimlik No
+                                        </label>
+                                        <input asp-for="TcKimlikNo" class="form-control" placeholder="11 haneli TC Kimlik No" maxlength="11" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="TcKimlikNo" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-4">
+                                        <label asp-for="DogumTarihi" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-calendar me-1 text-primary"></i>
+                                            Doğum Tarihi
+                                        </label>
+                                        <input asp-for="DogumTarihi" type="date" class="form-control" required 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="DogumTarihi" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="DogumYeri" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-map-marker-alt me-1 text-primary"></i>
+                                            Doğum Yeri
+                                        </label>
+                                        <input asp-for="DogumYeri" class="form-control" placeholder="Doğum yeri" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="DogumYeri" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="Cinsiyet" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-venus-mars me-1 text-primary"></i>
+                                            Cinsiyet
+                                        </label>
+                                        <select asp-for="Cinsiyet" asp-items="Html.GetEnumSelectList<RehabilitasyonRandevuSistemi.Models.Enums.Cinsiyet>()" class="form-select" required
+                                                style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                            <option value="">Seçiniz</option>
+                                        </select>
+                                        <span asp-validation-for="Cinsiyet" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="EgitimDurumu" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-graduation-cap me-1 text-primary"></i>
+                                            Eğitim Durumu
+                                        </label>
+                                        <input asp-for="EgitimDurumu" class="form-control" placeholder="Eğitim durumu" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="EgitimDurumu" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Okul" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-school me-1 text-primary"></i>
+                                            Okul
+                                        </label>
+                                        <input asp-for="Okul" class="form-control" placeholder="Okul adı" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="Okul" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 📸 Modern Fotoğraf -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-camera"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">Fotoğraf</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        @if (!string.IsNullOrEmpty(Model.Fotograf))
+                                        {
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold text-dark">
+                                                    <i class="fas fa-image me-1 text-warning"></i>
+                                                    Mevcut Fotoğraf
+                                                </label>
+                                                <div>
+                                                    <img src="@Model.Fotograf" alt="Mevcut Fotoğraf" class="img-thumbnail" style="max-width: 200px; max-height: 200px;" />
+                                                </div>
+                                            </div>
+                                        }
+                                        <label asp-for="Fotograf" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-upload me-1 text-warning"></i>
+                                            Profil Fotoğrafı
+                                        </label>
+                                        <input asp-for="Fotograf" class="form-control" type="file" accept=".jpg,.jpeg,.png,.gif" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <div class="form-text">JPG, JPEG, PNG veya GIF formatında, maksimum 5MB boyutunda fotoğraf yükleyebilirsiniz.</div>
+                                        <span asp-validation-for="Fotograf" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 👨‍👩‍👧‍👦 Modern Aile ve Veli Bilgileri -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-users"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">Aile ve Veli Bilgileri</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label asp-for="VeliAdi" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-user-shield me-1 text-success"></i>
+                                            Veli Adı Soyadı
+                                        </label>
+                                        <input asp-for="VeliAdi" class="form-control" required 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="VeliAdi" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="AnneAdi" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-female me-1 text-success"></i>
+                                            Anne Adı
+                                        </label>
+                                        <input asp-for="AnneAdi" class="form-control" placeholder="Anne adı" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="AnneAdi" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="BabaAdi" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-male me-1 text-success"></i>
+                                            Baba Adı
+                                        </label>
+                                        <input asp-for="BabaAdi" class="form-control" placeholder="Baba adı" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="BabaAdi" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 📞 Modern İletişim Bilgileri -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-phone"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">İletişim Bilgileri</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="Telefon" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-phone me-1 text-info"></i>
+                                            Veli Telefonu
+                                        </label>
+                                        <input asp-for="Telefon" class="form-control" placeholder="05xx xxx xx xx" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="Telefon" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="IkinciTelefon" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-phone-alt me-1 text-info"></i>
+                                            İkinci Telefon
+                                        </label>
+                                        <input asp-for="IkinciTelefon" class="form-control" placeholder="İkinci telefon (opsiyonel)" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="IkinciTelefon" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="Email" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-envelope me-1 text-info"></i>
+                                            E-posta
+                                        </label>
+                                        <input asp-for="Email" type="email" class="form-control" placeholder="E-posta adresi" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="Email" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Adres" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-map me-1 text-info"></i>
+                                            Adres
+                                        </label>
+                                        <textarea asp-for="Adres" class="form-control" rows="2" placeholder="Açık adres"
+                                                  style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                        <span asp-validation-for="Adres" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="Sehir" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-city me-1 text-info"></i>
+                                            Şehir
+                                        </label>
+                                        <input asp-for="Sehir" class="form-control" placeholder="Şehir" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="Sehir" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="Ilce" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-map-pin me-1 text-info"></i>
+                                            İlçe
+                                        </label>
+                                        <input asp-for="Ilce" class="form-control" placeholder="İlçe" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="Ilce" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon - Ek Bilgiler -->
+                    <div class="col-lg-4">
+                        <!-- 🏥 Modern Tanı ve Sağlık Bilgileri -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-heartbeat"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">Tanı ve Sağlık</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label asp-for="AnaTani" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-stethoscope me-1 text-warning"></i>
+                                        Ana Tanı
+                                    </label>
+                                    <input asp-for="AnaTani" class="form-control" placeholder="Ana tanı" 
+                                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                    <span asp-validation-for="AnaTani" class="text-danger small"></span>
+                                </div>
+
+        <div class="mb-3">
+                                    <label asp-for="TaniTarihi" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-calendar-check me-1 text-warning"></i>
+                                        Tanı Tarihi
+                                    </label>
+                                    <input asp-for="TaniTarihi" type="date" class="form-control" 
+                                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                    <span asp-validation-for="TaniTarihi" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="TaniDetaylari" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-file-medical me-1 text-warning"></i>
+                                        Tanı Detayları
+                                    </label>
+                                    <textarea asp-for="TaniDetaylari" class="form-control" rows="3" placeholder="Tanı detayları"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="TaniDetaylari" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="EkSaglikBilgileri" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-plus-circle me-1 text-warning"></i>
+                                        Ek Sağlık Bilgileri
+                                    </label>
+                                    <textarea asp-for="EkSaglikBilgileri" class="form-control" rows="3" placeholder="Ek sağlık bilgileri"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="EkSaglikBilgileri" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <div class="form-check">
+                                        <input asp-for="EngelDurumu" class="form-check-input" type="checkbox" />
+                                        <label asp-for="EngelDurumu" class="form-check-label fw-semibold text-dark">
+                                            <i class="fas fa-wheelchair me-1 text-warning"></i>
+                                            Engel Durumu
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label asp-for="EngelTuru" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-info-circle me-1 text-warning"></i>
+                                            Engel Türü
+                                        </label>
+                                        <input asp-for="EngelTuru" class="form-control" placeholder="Engel türü" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="EngelTuru" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="EngelOrani" class="form-label fw-semibold text-dark">
+                                            <i class="fas fa-percentage me-1 text-warning"></i>
+                                            Engel Oranı (%)
+                                        </label>
+                                        <input asp-for="EngelOrani" class="form-control" type="number" min="0" max="100" placeholder="%" 
+                                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                        <span asp-validation-for="EngelOrani" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+        </div>
+
+                        <!-- 💊 Modern İlaç Bilgileri -->
+                        <div class="card-modern mb-4 animate-fade-in-up">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="kpi-icon me-3">
+                                    <i class="fas fa-pills"></i>
+                                </i>
+                                <h5 class="mb-0 fw-bold">İlaç Bilgileri</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input asp-for="IlacKullanimiAktifMi" class="form-check-input" type="checkbox" />
+                                        <label asp-for="IlacKullanimiAktifMi" class="form-check-label fw-semibold text-dark">
+                                            <i class="fas fa-check-circle me-1 text-danger"></i>
+                                            İlaç Kullanımı Aktif mi?
+                                        </label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="KullandigiIlaclar" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-prescription-bottle me-1 text-danger"></i>
+                                        Kullandığı İlaçlar
+                                    </label>
+                                    <textarea asp-for="KullandigiIlaclar" class="form-control" rows="3" placeholder="Kullandığı ilaçlar"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="KullandigiIlaclar" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="IlacDozlari" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-ruler me-1 text-danger"></i>
+                                        İlaç Dozları
+                                    </label>
+                                    <textarea asp-for="IlacDozlari" class="form-control" rows="2" placeholder="İlaç dozları"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="IlacDozlari" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="IlacYanEtkileri" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-exclamation-triangle me-1 text-danger"></i>
+                                        İlaç Yan Etkileri
+                                    </label>
+                                    <textarea asp-for="IlacYanEtkileri" class="form-control" rows="2" placeholder="İlaç yan etkileri"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="IlacYanEtkileri" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+                                    <label asp-for="AlerjikReaksiyonlar" class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-allergies me-1 text-danger"></i>
+                                        Alerjik Reaksiyonlar
+                                    </label>
+                                    <textarea asp-for="AlerjikReaksiyonlar" class="form-control" rows="2" placeholder="Alerjik reaksiyonlar"
+                                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);"></textarea>
+                                    <span asp-validation-for="AlerjikReaksiyonlar" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+
+
+                <!-- 🎯 Modern Aksiyon Butonları -->
+                <div class="card-modern animate-fade-in-up">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Son güncelleme: @(Model.GuncellenmeTarihi?.ToString("dd.MM.yyyy HH:mm") ?? "Henüz güncellenmedi")
+                                </small>
+                            </div>
+                            <div class="btn-group-modern">
+                                <a asp-action="Index" class="btn-modern btn-secondary btn-lg">
+                                    <i class="fas fa-times me-2"></i>İptal
+                                </a>
+                                <button type="submit" class="btn-modern btn-success btn-lg">
+                                    <i class="fas fa-save me-2"></i>Güncelle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    
+    <script>
+        // Form validation için Bootstrap validation'ı aktifleştir
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+
+        // Form alanlarına focus olduğunda animasyon ekle
+        document.querySelectorAll('.form-control, .form-select').forEach(function(element) {
+            element.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            element.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+
+        // Randevu türü değiştiğinde değerlendirme notlarını göster/gizle
+        document.querySelector('[name="VarsayilanRandevuTuru"]')?.addEventListener('change', function() {
+            const degerlendirmeDiv = document.getElementById('degerlendirmeNotlariDiv');
+            if (this.value === '0') {
+                degerlendirmeDiv.style.display = 'block';
+            } else {
+                degerlendirmeDiv.style.display = 'none';
+            }
+        });
+        
+        // Sayfa yüklendiğinde kontrol et
+        document.addEventListener('DOMContentLoaded', function() {
+            const randevuTuru = document.querySelector('[name="VarsayilanRandevuTuru"]')?.value;
+            if (randevuTuru === '1') {
+                document.getElementById('degerlendirmeNotlariDiv').style.display = 'block';
+            }
+        });
+    </script>
+}
+

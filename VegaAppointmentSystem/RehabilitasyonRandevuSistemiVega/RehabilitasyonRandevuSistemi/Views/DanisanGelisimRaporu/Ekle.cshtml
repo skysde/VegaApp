@@ -1,0 +1,931 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanGelisimRaporuViewModel
+@{
+    ViewData["Title"] = "Yeni Gelişim Raporu";
+}
+
+@section Styles {
+    <style>
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 0;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .form-header h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .form-content {
+            padding: 2rem;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        .form-section h5 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section h5 i {
+            margin-right: 0.5rem;
+            color: #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            color: #dc3545;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        .form-text {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+            color: #495057;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 0.5rem;
+            color: #667eea;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+        
+        .list-group-item {
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-left: 3px solid #667eea;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            color: #0c5460;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .stats-card h6 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stats-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stats-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+        
+        .stats-card .trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .stats-card .trend.positive {
+            color: #28a745;
+        }
+        
+        .stats-card .trend.negative {
+            color: #dc3545;
+        }
+        
+        .stats-card .trend.neutral {
+            color: #6c757d;
+        }
+        
+        .devamsizlik-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .devamsizlik-summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        .devamsizlik-summary h6 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .devamsizlik-summary h6 i {
+            margin-right: 0.5rem;
+            color: #667eea;
+        }
+        
+        .progress-ring {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+        
+        .progress-ring .background {
+            stroke: #e9ecef;
+        }
+        
+        .progress-ring .progress {
+            stroke: #667eea;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .progress-ring .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .progress-ring {
+            position: relative;
+        }
+        
+        @@media (max-width: 768px) {
+            .form-content {
+                padding: 1rem;
+            }
+            
+            .form-section {
+                padding: 1rem;
+            }
+            
+            .form-header {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fas fa-plus text-primary me-2"></i>
+                        Yeni Gelişim Raporu
+                    </h2>
+                    <p class="text-muted mb-0">Danışanın gelişim durumu ve devamsızlık bilgilerini kaydedin</p>
+                </div>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>
+                    Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="form-container">
+                <div class="form-header">
+                    <h4><i class="fas fa-chart-line me-2"></i>Yeni Gelişim Raporu</h4>
+                    <p class="mb-0 mt-2 opacity-75">Danışanın gelişim durumu ve devamsızlık bilgilerini kaydedin</p>
+                </div>
+
+                <div class="form-content">
+                    <form asp-action="Ekle" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <!-- Temel Bilgiler -->
+                        <div class="form-section">
+                            <h5><i class="fas fa-user"></i>Temel Bilgiler</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="DanisanId" class="form-label">
+                                            Danışan <span class="required">*</span>
+                                        </label>
+                                        <select asp-for="DanisanId" class="form-control" asp-items="Model.Danisanlar">
+                                            <option value="">-- Danışan Seçin --</option>
+                                        </select>
+                                        <span asp-validation-for="DanisanId" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="RaporTarihi" class="form-label">
+                                            Rapor Tarihi <span class="required">*</span>
+                                        </label>
+                                        <input asp-for="RaporTarihi" type="date" class="form-control" />
+                                        <span asp-validation-for="RaporTarihi" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="RaporDonemi" class="form-label">
+                                    Rapor Dönemi <span class="required">*</span>
+                                </label>
+                                <input asp-for="RaporDonemi" class="form-control" placeholder="Örn: Ocak 2024, 1. Çeyrek 2024" />
+                                <span asp-validation-for="RaporDonemi" class="invalid-feedback"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="GenelGelisimDurumu" class="form-label">
+                                    Genel Gelişim Durumu <span class="required">*</span>
+                                </label>
+                                <textarea asp-for="GenelGelisimDurumu" class="form-control" rows="4" placeholder="Danışanın genel gelişim durumunu detaylı olarak açıklayın"></textarea>
+                                <span asp-validation-for="GenelGelisimDurumu" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+
+                        <!-- Devamsızlık Bilgileri -->
+                        <div class="form-section">
+                            <h5><i class="fas fa-calendar-check"></i>Devamsızlık Bilgileri</h5>
+                            <p class="text-muted mb-3">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Danışan seçildiğinde otomatik olarak yüklenir
+                            </p>
+
+                            <div class="alert alert-info" id="devamsizlikBilgi" style="display: none;">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <span id="devamsizlikMesaj">Devamsızlık bilgileri otomatik olarak yüklenecek...</span>
+                            </div>
+
+                            <!-- Devamsızlık Özeti -->
+                            <div class="devamsizlik-summary" id="devamsizlikOzeti" style="display: none;">
+                                <h6><i class="fas fa-chart-pie"></i>Devamsızlık Özeti</h6>
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="progress-ring">
+                                            <svg width="80" height="80">
+                                                <circle cx="40" cy="40" r="36" class="background"></circle>
+                                                <circle cx="40" cy="40" r="36" class="progress" id="devamOraniRing"></circle>
+                                            </svg>
+                                            <div class="progress-ring .progress-text" id="devamOraniText">-%</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h4 mb-1 text-success" id="katildigiSeansOzet">-</div>
+                                                    <small class="text-muted">Katıldığı Seans</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h4 mb-1 text-danger" id="devamsizlikOzet">-</div>
+                                                    <small class="text-muted">Devamsızlık</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- İstatistik Kartları -->
+                            <div class="devamsizlik-grid">
+                                <div class="stats-card">
+                                    <div class="icon">
+                                        <i class="fas fa-calendar-alt text-primary"></i>
+                                    </div>
+                                    <h6>Toplam Seans</h6>
+                                    <div class="value" id="toplamSeansDisplay">-</div>
+                                    <div class="trend neutral" id="toplamSeansTrend">
+                                        <i class="fas fa-info-circle me-1"></i>Toplam
+                                    </div>
+                                </div>
+                                
+                                <div class="stats-card">
+                                    <div class="icon">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                    </div>
+                                    <h6>Katıldığı Seans</h6>
+                                    <div class="value" id="katildigiSeansDisplay">-</div>
+                                    <div class="trend positive" id="katildigiSeansTrend">
+                                        <i class="fas fa-arrow-up me-1"></i>Başarılı
+                                    </div>
+                                </div>
+                                
+                                <div class="stats-card">
+                                    <div class="icon">
+                                        <i class="fas fa-times-circle text-danger"></i>
+                                    </div>
+                                    <h6>Devamsızlık</h6>
+                                    <div class="value" id="devamsizlikDisplay">-</div>
+                                    <div class="trend negative" id="devamsizlikTrend">
+                                        <i class="fas fa-arrow-down me-1"></i>Eksik
+                                    </div>
+                                </div>
+                                
+                                <div class="stats-card">
+                                    <div class="icon">
+                                        <i class="fas fa-percentage text-info"></i>
+                                    </div>
+                                    <h6>Devam Oranı</h6>
+                                    <div class="value" id="devamOraniDisplay">-%</div>
+                                    <div class="trend" id="devamOraniTrend">
+                                        <i class="fas fa-chart-line me-1"></i>Oran
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detaylı Analiz -->
+                            <div class="row" id="detayliAnaliz" style="display: none;">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Mazeretli Devamsızlık</h6>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            <div class="h3 text-warning mb-2" id="mazeretliDevamsizlikDisplay">-</div>
+                                            <small class="text-muted">Geçerli mazeret</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="mb-0"><i class="fas fa-times me-2"></i>Mazeretsiz Devamsızlık</h6>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            <div class="h3 text-danger mb-2" id="mazeretsizDevamsizlikDisplay">-</div>
+                                            <small class="text-muted">Mazeretsiz devamsızlık</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden inputs for form submission -->
+                            <input asp-for="ToplamSeansSayisi" type="hidden" />
+                            <input asp-for="KatildigiSeansSayisi" type="hidden" />
+                            <input asp-for="DevamsizlikSayisi" type="hidden" />
+                            <input asp-for="MazeretliDevamsizlik" type="hidden" />
+                            <input asp-for="MazeretsizDevamsizlik" type="hidden" />
+                            <input asp-for="DevamOrani" type="hidden" />
+                        </div>
+
+                        <!-- Ek Dosyalar -->
+                        <div class="form-section">
+                            <h5><i class="fas fa-paperclip"></i>Ek Dosyalar</h5>
+                            
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                <h6>Dosyaları buraya sürükleyin veya seçin</h6>
+                                <p class="text-muted mb-3">Word, PDF, Excel, PowerPoint dosyaları</p>
+                                <input type="file" id="ekDosyalar" name="EkDosyalar" multiple 
+                                       accept=".doc,.docx,.pdf,.xls,.xlsx,.ppt,.pptx,.txt" 
+                                       class="form-control" style="display: none;" />
+                                <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('ekDosyalar').click()">
+                                    <i class="fas fa-plus me-1"></i>Dosya Seç
+                                </button>
+                                <div class="form-text mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Maksimum dosya boyutu: 10MB
+                                </div>
+                            </div>
+                            
+                            <div id="dosyaListesi" class="mt-3" style="display: none;">
+                                <h6>Seçilen Dosyalar:</h6>
+                                <ul id="secilenDosyalar" class="list-group"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Hedefler ve Öneriler -->
+                        <div class="form-section">
+                            <h5><i class="fas fa-bullseye"></i>Hedefler ve Öneriler</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Hedefler" class="form-label">Hedefler</label>
+                                        <textarea asp-for="Hedefler" class="form-control" rows="3" placeholder="Belirlenen hedefleri yazın"></textarea>
+                                        <span asp-validation-for="Hedefler" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="UlasilanHedefler" class="form-label">Ulaşılan Hedefler</label>
+                                        <textarea asp-for="UlasilanHedefler" class="form-control" rows="3" placeholder="Ulaşılan hedefleri yazın"></textarea>
+                                        <span asp-validation-for="UlasilanHedefler" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="DevamEdenHedefler" class="form-label">Devam Eden Hedefler</label>
+                                        <textarea asp-for="DevamEdenHedefler" class="form-control" rows="3" placeholder="Devam eden hedefleri yazın"></textarea>
+                                        <span asp-validation-for="DevamEdenHedefler" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="YeniHedefler" class="form-label">Yeni Hedefler</label>
+                                        <textarea asp-for="YeniHedefler" class="form-control" rows="3" placeholder="Yeni belirlenen hedefleri yazın"></textarea>
+                                        <span asp-validation-for="YeniHedefler" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Oneriler" class="form-label">Öneriler</label>
+                                        <textarea asp-for="Oneriler" class="form-control" rows="3" placeholder="Genel önerileri yazın"></textarea>
+                                        <span asp-validation-for="Oneriler" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="VeliOnerileri" class="form-label">Veli Önerileri</label>
+                                        <textarea asp-for="VeliOnerileri" class="form-control" rows="3" placeholder="Veliye verilecek önerileri yazın"></textarea>
+                                        <span asp-validation-for="VeliOnerileri" class="invalid-feedback"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="GelisimNotlari" class="form-label">Gelişim Notları</label>
+                                <textarea asp-for="GelisimNotlari" class="form-control" rows="3" placeholder="Ek gelişim notları"></textarea>
+                                <span asp-validation-for="GelisimNotlari" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-times me-1"></i>
+                                İptal
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>
+                                Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Danışan seçildiğinde otomatik devamsızlık bilgilerini yükle
+            const danisanSelect = document.getElementById('DanisanId');
+            const devamsizlikBilgi = document.getElementById('devamsizlikBilgi');
+            const devamsizlikMesaj = document.getElementById('devamsizlikMesaj');
+            
+            if (danisanSelect) {
+                danisanSelect.addEventListener('change', function() {
+                    const danisanId = this.value;
+                    if (danisanId) {
+                        // Loading göster
+                        devamsizlikBilgi.style.display = 'block';
+                        devamsizlikMesaj.textContent = 'Devamsızlık bilgileri yükleniyor...';
+                        devamsizlikBilgi.className = 'alert alert-info';
+                        
+                        // AJAX ile devamsızlık bilgilerini getir
+                        fetch(`/DanisanGelisimRaporu/GetDevamsizlikBilgisi?danisanId=${danisanId}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    // Hidden form alanlarını doldur
+                                    document.getElementById('ToplamSeansSayisi').value = data.toplamSeans;
+                                    document.getElementById('KatildigiSeansSayisi').value = data.katildigiSeans;
+                                    document.getElementById('DevamsizlikSayisi').value = data.devamsizlik;
+                                    document.getElementById('MazeretliDevamsizlik').value = data.mazeretliDevamsizlik;
+                                    document.getElementById('MazeretsizDevamsizlik').value = data.mazeretsizDevamsizlik;
+                                    document.getElementById('DevamOrani').value = data.devamOrani;
+                                    
+                                    // Ana kartları güncelle
+                                    document.getElementById('toplamSeansDisplay').textContent = data.toplamSeans;
+                                    document.getElementById('katildigiSeansDisplay').textContent = data.katildigiSeans;
+                                    document.getElementById('devamsizlikDisplay').textContent = data.devamsizlik;
+                                    document.getElementById('devamOraniDisplay').textContent = data.devamOrani + '%';
+                                    
+                                    // Özet bölümünü güncelle
+                                    document.getElementById('katildigiSeansOzet').textContent = data.katildigiSeans;
+                                    document.getElementById('devamsizlikOzet').textContent = data.devamsizlik;
+                                    document.getElementById('devamOraniText').textContent = data.devamOrani + '%';
+                                    
+                                    // Detaylı analiz bölümünü güncelle
+                                    document.getElementById('mazeretliDevamsizlikDisplay').textContent = data.mazeretliDevamsizlik;
+                                    document.getElementById('mazeretsizDevamsizlikDisplay').textContent = data.mazeretsizDevamsizlik;
+                                    
+                                    // Progress ring animasyonu
+                                    updateProgressRing(data.devamOrani);
+                                    
+                                    // Trend analizi
+                                    updateTrends(data);
+                                    
+                                    // Bölümleri göster
+                                    document.getElementById('devamsizlikOzeti').style.display = 'block';
+                                    document.getElementById('detayliAnaliz').style.display = 'block';
+                                    
+                                    devamsizlikMesaj.textContent = 'Devamsızlık bilgileri başarıyla yüklendi.';
+                                    devamsizlikBilgi.className = 'alert alert-success';
+                                    
+                                    // 3 saniye sonra mesajı gizle
+                                    setTimeout(() => {
+                                        devamsizlikBilgi.style.display = 'none';
+                                    }, 3000);
+                                } else {
+                                    devamsizlikMesaj.textContent = 'Devamsızlık bilgileri yüklenirken bir hata oluştu.';
+                                    devamsizlikBilgi.className = 'alert alert-danger';
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                devamsizlikMesaj.textContent = 'Devamsızlık bilgileri yüklenirken bir hata oluştu.';
+                                devamsizlikBilgi.className = 'alert alert-danger';
+                            });
+                    } else {
+                        // Danışan seçimi kaldırıldıysa alanları temizle
+                        document.getElementById('ToplamSeansSayisi').value = '';
+                        document.getElementById('KatildigiSeansSayisi').value = '';
+                        document.getElementById('DevamsizlikSayisi').value = '';
+                        document.getElementById('MazeretliDevamsizlik').value = '';
+                        document.getElementById('MazeretsizDevamsizlik').value = '';
+                        document.getElementById('DevamOrani').value = '';
+                        
+                        // Ana kartları temizle
+                        document.getElementById('toplamSeansDisplay').textContent = '-';
+                        document.getElementById('katildigiSeansDisplay').textContent = '-';
+                        document.getElementById('devamsizlikDisplay').textContent = '-';
+                        document.getElementById('devamOraniDisplay').textContent = '-%';
+                        
+                        // Özet bölümünü temizle
+                        document.getElementById('katildigiSeansOzet').textContent = '-';
+                        document.getElementById('devamsizlikOzet').textContent = '-';
+                        document.getElementById('devamOraniText').textContent = '-%';
+                        
+                        // Detaylı analiz bölümünü temizle
+                        document.getElementById('mazeretliDevamsizlikDisplay').textContent = '-';
+                        document.getElementById('mazeretsizDevamsizlikDisplay').textContent = '-';
+                        
+                        // Progress ring'i sıfırla
+                        updateProgressRing(0);
+                        
+                        // Bölümleri gizle
+                        document.getElementById('devamsizlikOzeti').style.display = 'none';
+                        document.getElementById('detayliAnaliz').style.display = 'none';
+                        
+                        devamsizlikBilgi.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Tarih validasyonu
+            const tarihInput = document.getElementById('RaporTarihi');
+            if (tarihInput) {
+                // Bugünün tarihini minimum olarak ayarla
+                const today = new Date().toISOString().split('T')[0];
+                tarihInput.setAttribute('min', today);
+            }
+            
+            // Dosya upload alanı için drag & drop
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const dosyaInput = document.getElementById('ekDosyalar');
+            const dosyaListesi = document.getElementById('dosyaListesi');
+            const secilenDosyalar = document.getElementById('secilenDosyalar');
+
+            // Drag & drop events
+            if (fileUploadArea) {
+                fileUploadArea.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('dragover');
+                });
+
+                fileUploadArea.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                });
+
+                fileUploadArea.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                    const files = e.dataTransfer.files;
+                    handleFiles(files);
+                });
+
+                fileUploadArea.addEventListener('click', function() {
+                    dosyaInput.click();
+                });
+            }
+
+            // Dosya seçimi işlemi
+            if (dosyaInput) {
+                dosyaInput.addEventListener('change', function() {
+                    handleFiles(this.files);
+                });
+            }
+
+            function handleFiles(files) {
+                const dosyalar = Array.from(files);
+                
+                if (dosyalar.length > 0) {
+                    dosyaListesi.style.display = 'block';
+                    secilenDosyalar.innerHTML = '';
+                    
+                    dosyalar.forEach((dosya, index) => {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                        
+                        // Dosya tipine göre ikon belirle
+                        let icon = 'fas fa-file';
+                        if (dosya.name.toLowerCase().includes('.pdf')) icon = 'fas fa-file-pdf text-danger';
+                        else if (dosya.name.toLowerCase().includes('.doc')) icon = 'fas fa-file-word text-primary';
+                        else if (dosya.name.toLowerCase().includes('.xls')) icon = 'fas fa-file-excel text-success';
+                        else if (dosya.name.toLowerCase().includes('.ppt')) icon = 'fas fa-file-powerpoint text-warning';
+                        
+                        listItem.innerHTML = `
+                            <div>
+                                <i class="${icon} me-2"></i>
+                                <strong>${dosya.name}</strong>
+                                <small class="text-muted ms-2">(${(dosya.size / 1024 / 1024).toFixed(2)} MB)</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeFile(${index})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        secilenDosyalar.appendChild(listItem);
+                    });
+                } else {
+                    dosyaListesi.style.display = 'none';
+                }
+            }
+        });
+        
+        // Progress ring animasyonu
+        function updateProgressRing(percentage) {
+            const circle = document.getElementById('devamOraniRing');
+            if (circle) {
+                const radius = 36;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (percentage / 100) * circumference;
+                
+                circle.style.strokeDasharray = circumference;
+                circle.style.strokeDashoffset = circumference;
+                
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = offset;
+                }, 100);
+            }
+        }
+        
+        // Trend analizi
+        function updateTrends(data) {
+            const devamOrani = parseFloat(data.devamOrani);
+            
+            // Devam oranı trendi
+            const devamOraniTrend = document.getElementById('devamOraniTrend');
+            if (devamOraniTrend) {
+                if (devamOrani >= 80) {
+                    devamOraniTrend.className = 'trend positive';
+                    devamOraniTrend.innerHTML = '<i class="fas fa-arrow-up me-1"></i>Mükemmel';
+                } else if (devamOrani >= 60) {
+                    devamOraniTrend.className = 'trend neutral';
+                    devamOraniTrend.innerHTML = '<i class="fas fa-minus me-1"></i>Orta';
+                } else {
+                    devamOraniTrend.className = 'trend negative';
+                    devamOraniTrend.innerHTML = '<i class="fas fa-arrow-down me-1"></i>Düşük';
+                }
+            }
+            
+            // Katıldığı seans trendi
+            const katildigiSeansTrend = document.getElementById('katildigiSeansTrend');
+            if (katildigiSeansTrend) {
+                const katildigiSeans = parseInt(data.katildigiSeans);
+                if (katildigiSeans > 0) {
+                    katildigiSeansTrend.className = 'trend positive';
+                    katildigiSeansTrend.innerHTML = '<i class="fas fa-check me-1"></i>Başarılı';
+                } else {
+                    katildigiSeansTrend.className = 'trend negative';
+                    katildigiSeansTrend.innerHTML = '<i class="fas fa-times me-1"></i>Katılmamış';
+                }
+            }
+            
+            // Devamsızlık trendi
+            const devamsizlikTrend = document.getElementById('devamsizlikTrend');
+            if (devamsizlikTrend) {
+                const devamsizlik = parseInt(data.devamsizlik);
+                if (devamsizlik === 0) {
+                    devamsizlikTrend.className = 'trend positive';
+                    devamsizlikTrend.innerHTML = '<i class="fas fa-check me-1"></i>Yok';
+                } else if (devamsizlik <= 2) {
+                    devamsizlikTrend.className = 'trend neutral';
+                    devamsizlikTrend.innerHTML = '<i class="fas fa-minus me-1"></i>Az';
+                } else {
+                    devamsizlikTrend.className = 'trend negative';
+                    devamsizlikTrend.innerHTML = '<i class="fas fa-arrow-down me-1"></i>Çok';
+                }
+            }
+        }
+        
+        // Dosya kaldırma fonksiyonu
+        function removeFile(index) {
+            const dt = new DataTransfer();
+            const dosyaInput = document.getElementById('ekDosyalar');
+            
+            Array.from(dosyaInput.files).forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+            
+            dosyaInput.files = dt.files;
+            dosyaInput.dispatchEvent(new Event('change'));
+        }
+    </script>
+}

@@ -1,0 +1,262 @@
+/* 🎯 Context Menu Styles */
+.context-menu {
+    position: fixed;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    min-width: 180px;
+    z-index: 9999;
+    font-size: 14px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.15s ease;
+    pointer-events: none;
+}
+
+.context-menu.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.context-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    color: #333;
+    text-decoration: none;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+}
+
+.context-menu-item:hover {
+    background-color: #f8f9fa;
+    color: #007bff;
+}
+
+.context-menu-item:active {
+    background-color: #e9ecef;
+}
+
+.context-menu-item i {
+    width: 16px;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.context-menu-item.danger {
+    color: #dc3545;
+}
+
+.context-menu-item.danger:hover {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.context-menu-item.warning {
+    color: #fd7e14;
+}
+
+.context-menu-item.warning:hover {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.context-menu-item.success {
+    color: #28a745;
+}
+
+.context-menu-item.success:hover {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.context-menu-item.info {
+    color: #17a2b8;
+}
+
+.context-menu-item.info:hover {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.context-menu-separator {
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 4px 0;
+}
+
+/* 🎨 Modern Context Menu Variants */
+.context-menu.modern {
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.context-menu.dark {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.context-menu.dark .context-menu-item {
+    color: #e2e8f0;
+}
+
+.context-menu.dark .context-menu-item:hover {
+    background-color: #4a5568;
+    color: #ffffff;
+}
+
+.context-menu.dark .context-menu-separator {
+    background-color: #4a5568;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+    .context-menu {
+        min-width: 200px;
+        font-size: 16px;
+    }
+    
+    .context-menu-item {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+    
+    .context-menu-item i {
+        width: 20px;
+        font-size: 16px;
+    }
+}
+
+/* 🎯 Animation Keyframes */
+@keyframes contextMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes contextMenuFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+}
+
+.context-menu.fade-in {
+    animation: contextMenuFadeIn 0.15s ease-out;
+}
+
+.context-menu.fade-out {
+    animation: contextMenuFadeOut 0.15s ease-in;
+}
+
+/* 🎨 Context Menu Item States */
+.context-menu-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.context-menu-item:disabled:hover {
+    background-color: transparent;
+    color: inherit;
+}
+
+/* 🎯 Context Menu Positioning */
+.context-menu.positioned {
+    position: fixed;
+}
+
+.context-menu.positioned.top-left {
+    transform-origin: top left;
+}
+
+.context-menu.positioned.top-right {
+    transform-origin: top right;
+}
+
+.context-menu.positioned.bottom-left {
+    transform-origin: bottom left;
+}
+
+.context-menu.positioned.bottom-right {
+    transform-origin: bottom right;
+}
+
+/* 🎨 Context Menu Themes */
+.context-menu.theme-primary .context-menu-item:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.context-menu.theme-success .context-menu-item:hover {
+    background-color: #28a745;
+    color: white;
+}
+
+.context-menu.theme-warning .context-menu-item:hover {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.context-menu.theme-danger .context-menu-item:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* 🎯 Context Menu Accessibility */
+.context-menu:focus-within {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.context-menu-item:focus {
+    outline: 2px solid #007bff;
+    outline-offset: -2px;
+}
+
+/* 🎨 Context Menu Loading State */
+.context-menu-item.loading {
+    position: relative;
+    color: #6c757d;
+    cursor: wait;
+}
+
+.context-menu-item.loading::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e0e0e0;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(360deg); }
+}

@@ -1,0 +1,438 @@
+@{
+    ViewData["Title"] = "📊 İzin Grafikleri";
+}
+
+@section Styles {
+    <style>
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chart-title i {
+            margin-right: 0.5rem;
+            color: #6c757d;
+        }
+        
+        .filter-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-bottom: 1rem;
+        }
+        
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            color: #6c757d;
+        }
+        
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            padding: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Başlık ve Filtreler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="filter-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h2 class="mb-1">
+                            <i class="fas fa-chart-line text-primary"></i>
+                            📊 İzin Grafikleri
+                        </h2>
+                        <p class="text-muted mb-0">İzin kullanım verilerini görsel olarak analiz edin</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-info" onclick="showPrintPreview('grafik-icerik', 'İzin Grafikleri')">
+                            <i class="fas fa-eye"></i> Önizleme
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="printReport('grafik-icerik', 'İzin Grafikleri')">
+                            <i class="fas fa-print"></i> Yazdır
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="exportToPDF('grafik-icerik', 'izin_grafikleri.pdf')">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="tipSelect" class="form-label">Tip</label>
+                        <select id="tipSelect" class="form-select">
+                            <option value="terapist">Terapist</option>
+                            <option value="personel">Personel</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="baslangicTarihi" class="form-label">Başlangıç Tarihi</label>
+                        <input type="date" id="baslangicTarihi" class="form-control" value="@DateTime.Today.AddMonths(-6).ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="bitisTarihi" class="form-label">Bitiş Tarihi</label>
+                        <input type="date" id="bitisTarihi" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="button" class="btn btn-primary w-100" onclick="loadGrafikler()">
+                            <i class="fas fa-sync"></i> Grafikleri Yükle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📄 Grafik İçeriği -->
+    <div id="grafik-icerik" data-print="true" data-print-title="İzin Grafikleri">
+        <!-- 📈 İstatistik Kartları -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="stats-grid" id="istatistikKartlari">
+                    <div class="stat-card">
+                        <div class="stat-number" id="toplamIzin">-</div>
+                        <div class="stat-label">Toplam İzin</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="onayOrani">-</div>
+                        <div class="stat-label">Onay Oranı</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="enCokIzin">-</div>
+                        <div class="stat-label">En Çok İzin Kullanan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="ortalamaGun">-</div>
+                        <div class="stat-label">Ortalama İzin Günü</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Grafikler -->
+        <div class="row">
+            <!-- Aylık Trend Grafiği -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-line"></i>
+                        Aylık İzin Kullanımı Trendi
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="aylikTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İzin Türü Dağılımı -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-pie"></i>
+                        İzin Türü Dağılımı
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="turDagilimChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kişi Bazlı Kullanım -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Kişi Bazlı İzin Kullanımı
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="kisiBazliChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İzin Durumları -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-doughnut"></i>
+                        İzin Durumları
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="durumDagilimChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/print-helper.js"></script>
+    <script>
+        let charts = {};
+
+        // Sayfa yüklendiğinde grafikleri yükle
+        $(document).ready(function() {
+            loadGrafikler();
+        });
+
+        // Grafikleri yükle
+        function loadGrafikler() {
+            const tip = $('#tipSelect').val();
+            const baslangic = $('#baslangicTarihi').val();
+            const bitis = $('#bitisTarihi').val();
+
+            // Loading göster
+            showLoading('Grafikler yükleniyor...');
+
+            $.get('@Url.Action("GetIzinGrafikData", "Izin")', {
+                tip: tip,
+                baslangic: baslangic,
+                bitis: bitis
+            })
+            .done(function(data) {
+                // Mevcut grafikleri temizle
+                Object.values(charts).forEach(chart => chart.destroy());
+                charts = {};
+
+                // İstatistikleri güncelle
+                updateIstatistikler(data);
+
+                // Grafikleri oluştur
+                createAylikTrendChart(data.AylikTrend);
+                createTurDagilimChart(data.TurDagilimi);
+                createKisiBazliChart(data.KisiBazliKullanim);
+                createDurumDagilimChart(data.DurumDagilimi);
+
+                hideLoading();
+            })
+            .fail(function() {
+                hideLoading();
+                showError('Grafikler yüklenirken bir hata oluştu.');
+            });
+        }
+
+        // İstatistikleri güncelle
+        function updateIstatistikler(data) {
+            const aylikTrend = data.AylikTrend;
+            const durumDagilimi = data.DurumDagilimi;
+            const kisiBazli = data.KisiBazliKullanim;
+            
+            const toplamIzin = aylikTrend.izinSayilari.reduce((a, b) => a + b, 0);
+            const toplamDurum = durumDagilimi.bekleyen + durumDagilimi.onaylandi + durumDagilimi.reddedildi;
+            const onayOrani = toplamDurum > 0 ? ((durumDagilimi.onaylandi / toplamDurum) * 100).toFixed(1) : 0;
+            const enCokIzin = kisiBazli.izinGunleri.length > 0 ? Math.max(...kisiBazli.izinGunleri) : 0;
+            const ortalamaGun = kisiBazli.izinGunleri.length > 0 ? (kisiBazli.izinGunleri.reduce((a, b) => a + b, 0) / kisiBazli.izinGunleri.length).toFixed(1) : 0;
+            
+            $('#toplamIzin').text(toplamIzin);
+            $('#onayOrani').text(onayOrani + '%');
+            $('#enCokIzin').text(enCokIzin);
+            $('#ortalamaGun').text(ortalamaGun);
+        }
+
+        // Aylık trend grafiği
+        function createAylikTrendChart(data) {
+            const ctx = document.getElementById('aylikTrendChart').getContext('2d');
+            charts.aylikTrend = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.aylar,
+                    datasets: [{
+                        label: 'İzin Sayısı',
+                        data: data.izinSayilari,
+                        borderColor: '#4A90E2',
+                        backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Tür dağılım grafiği
+        function createTurDagilimChart(data) {
+            const ctx = document.getElementById('turDagilimChart').getContext('2d');
+            charts.turDagilim = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.turler,
+                    datasets: [{
+                        data: data.sayilar,
+                        backgroundColor: [
+                            '#4A90E2',
+                            '#7B68EE',
+                            '#FF6B6B',
+                            '#4ECDC4',
+                            '#45B7D1',
+                            '#96CEB4',
+                            '#FFEAA7',
+                            '#DDA0DD'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Kişi bazlı grafik
+        function createKisiBazliChart(data) {
+            const ctx = document.getElementById('kisiBazliChart').getContext('2d');
+            charts.kisiBazli = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.kisiler,
+                    datasets: [{
+                        label: 'İzin Günü',
+                        data: data.izinGunleri,
+                        backgroundColor: '#4A90E2',
+                        borderColor: '#357ABD',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Durum dağılım grafiği
+        function createDurumDagilimChart(data) {
+            const ctx = document.getElementById('durumDagilimChart').getContext('2d');
+            charts.durumDagilim = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Beklemede', 'Onaylandı', 'Reddedildi'],
+                    datasets: [{
+                        data: [data.bekleyen, data.onaylandi, data.reddedildi],
+                        backgroundColor: ['#FFC107', '#28A745', '#DC3545'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Loading göster
+        function showLoading(message = 'Yükleniyor...') {
+            $('.chart-wrapper').html(`
+                <div class="loading-spinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">${message}</span>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Loading gizle
+        function hideLoading() {
+            // Loading spinner'ları kaldır
+        }
+
+        // Başarı mesajı göster
+        function showSuccess(message) {
+            // Toast notification veya alert
+            console.log('Success:', message);
+        }
+
+        // Hata mesajı göster
+        function showError(message) {
+            alert('Hata: ' + message);
+        }
+    </script>
+}

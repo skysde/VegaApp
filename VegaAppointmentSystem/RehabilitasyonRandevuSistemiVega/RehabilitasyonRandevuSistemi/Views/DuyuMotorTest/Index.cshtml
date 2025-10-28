@@ -1,0 +1,118 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.DuyuMotorTestAnalizViewModel>
+@{
+    ViewData["Title"] = "Duyu Motor Test Listesi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-brain text-primary"></i>
+                        Duyu ve Motor Fonksiyon Test Listesi
+                    </h3>
+                    <div class="card-tools">
+                        <a href="@Url.Action("TestEkle")" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i> Yeni Test
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle"></i>
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Çocuk Adı</th>
+                                        <th>Danışan</th>
+                                        <th>Terapist</th>
+                                        <th>Test Tarihi</th>
+                                        <th>Yaş</th>
+                                        <th>Risk Seviyesi</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var test in Model)
+                                    {
+                                        <tr>
+                                            <td>@test.Id</td>
+                                            <td>@test.CocukAdi</td>
+                                            <td>@test.DanisanAdi</td>
+                                            <td>@test.TerapistAdi</td>
+                                            <td>@test.TestTarihi.ToString("dd.MM.yyyy")</td>
+                                            <td>@test.CocukYasi</td>
+                                            <td>
+                                                <span class="badge @(test.GenelRiskSeviyesi.ToString() switch {
+                                                    "Dusuk" => "bg-success",
+                                                    "Orta" => "bg-warning",
+                                                    "Yuksek" => "bg-danger",
+                                                    "Kritik" => "bg-dark",
+                                                    _ => "bg-secondary"
+                                                })">
+                                                    @test.GenelRiskSeviyesiAdi
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a href="@Url.Action("AnalizSonucu", new { id = test.Id })" 
+                                                       class="btn btn-info btn-sm" title="Analiz Sonucu">
+                                                        <i class="fas fa-chart-line"></i>
+                                                    </a>
+                                                    <a href="@Url.Action("TestDuzenle", new { id = test.Id })" 
+                                                       class="btn btn-warning btn-sm" title="Düzenle">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a href="@Url.Action("PdfRapor", new { id = test.Id })" 
+                                                       class="btn btn-secondary btn-sm" title="PDF Rapor">
+                                                        <i class="fas fa-file-pdf"></i>
+                                                    </a>
+                                                    <form method="post" action="@Url.Action("TestSil")" class="d-inline" 
+                                                          onsubmit="return confirm('Bu testi silmek istediğinizden emin misiniz?')">
+                                                        <input type="hidden" name="id" value="@test.Id" />
+                                                        <button type="submit" class="btn btn-danger btn-sm" title="Sil">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            Henüz hiç Duyu Motor testi bulunmamaktadır.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

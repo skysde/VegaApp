@@ -1,0 +1,589 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.PersonelViewModel
+
+@{
+    ViewData["Title"] = "Personel Detayı";
+    var maasGecmisi = ViewData["MaasGecmisi"] as IEnumerable<RehabilitasyonRandevuSistemi.Models.PersonelMaas>;
+    var izinGecmisi = ViewData["IzinGecmisi"] as IEnumerable<RehabilitasyonRandevuSistemi.Models.PersonelIzin>;
+    var devamsizlikGecmisi = ViewData["DevamsizlikGecmisi"] as IEnumerable<RehabilitasyonRandevuSistemi.Models.PersonelDevamsizlik>;
+}
+
+<div class="container-fluid py-4">
+    <!-- 📝 Başlık -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="card-title gradient-text mb-0">
+                        <i class="fas fa-user kpi-icon me-2"></i>
+                        Personel Detayı
+                    </h2>
+                    <p class="text-muted mb-0">@Model.Ad @Model.Soyad - Detaylı bilgiler</p>
+                </div>
+                <div class="btn-group-modern">
+                    <a href="@Url.Action("Duzenle", new { id = Model.Id })" class="btn-modern btn-warning">
+                        <i class="fas fa-edit me-1"></i>
+                        Düzenle
+                    </a>
+    @if (Model.KurumdanAyrildiMi)
+    {
+        <a href="@Url.Action("AyrilmaGecmisi", new { personelId = Model.Id })" class="btn-modern btn-outline-danger">
+            <i class="fas fa-door-open me-1"></i>
+            Ayrılma Geçmişi
+        </a>
+        <button type="button" class="btn-modern btn-success" data-bs-toggle="modal" data-bs-target="#tekrarAktifEtModal">
+            <i class="fas fa-undo me-1"></i> Tekrar Aktif Et
+        </button>
+    }
+                    <a href="@Url.Action("Index")" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>
+                        Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sol Kolon - Ana Bilgiler -->
+        <div class="col-lg-8">
+            <!-- 👤 Temel Bilgiler -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-user kpi-icon me-2"></i>
+                        Temel Bilgiler
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Ad</label>
+                            <p class="form-control-plaintext mb-0">@Model.Ad</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Soyad</label>
+                            <p class="form-control-plaintext mb-0">@Model.Soyad</p>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">TC Kimlik No</label>
+                            <p class="form-control-plaintext mb-0">@(Model.TcKimlikNo ?? "Belirtilmemiş")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Doğum Tarihi</label>
+                            <p class="form-control-plaintext mb-0">@(Model.DogumTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</p>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Doğum Yeri</label>
+                            <p class="form-control-plaintext mb-0">@(Model.DogumYeri ?? "Belirtilmemiş")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Cinsiyet</label>
+                            <p class="form-control-plaintext mb-0">@(Model.Cinsiyet ?? "Belirtilmemiş")</p>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Telefon</label>
+                            <p class="form-control-plaintext mb-0">
+                                @if (!string.IsNullOrEmpty(Model.Telefon))
+                                {
+                                    <a href="tel:@Model.Telefon" class="text-decoration-none">
+                                        <i class="fas fa-phone me-1"></i>@Model.Telefon
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>Belirtilmemiş</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">E-posta</label>
+                            <p class="form-control-plaintext mb-0">
+                                @if (!string.IsNullOrEmpty(Model.Eposta))
+                                {
+                                    <a href="mailto:@Model.Eposta" class="text-decoration-none">
+                                        <i class="fas fa-envelope me-1"></i>@Model.Eposta
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>Belirtilmemiş</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🏢 İş Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-briefcase kpi-icon me-2"></i>
+                        İş Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Personel Kategorisi</label>
+                            <p class="form-control-plaintext mb-0">
+                                <span class="status-modern status-info">@Model.PersonelKategorisi</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">İşe Başlama Tarihi</label>
+                            <p class="form-control-plaintext mb-0">@(Model.IseBaslamaTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</p>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Durum</label>
+                            <p class="form-control-plaintext mb-0">
+                                @if (Model.AktifMi && !Model.KurumdanAyrildiMi)
+                                {
+                                    <span class="status-modern status-success">Aktif</span>
+                                }
+                                else if (Model.KurumdanAyrildiMi)
+                                {
+                                    <span class="status-modern status-danger">Kurumdan Ayrıldı</span>
+                                }
+                                else
+                                {
+                                    <span class="status-modern status-secondary">Pasif</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            @if (Model.KurumdanAyrildiMi)
+                            {
+                                <label class="form-label fw-semibold text-dark">Ayrılma Tarihi</label>
+                                <p class="form-control-plaintext mb-0">@(Model.AyrilmaTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</p>
+                            }
+                        </div>
+                    </div>
+                    @if (Model.KurumdanAyrildiMi && !string.IsNullOrEmpty(Model.AyrilmaNedeni))
+                    {
+                        <div class="row g-3 mt-2">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark">Ayrılma Nedeni</label>
+                                <p class="form-control-plaintext mb-0">@Model.AyrilmaNedeni</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- 💰 Maaş Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-money-bill-wave kpi-icon me-2"></i>
+                        Maaş Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Maaş (₺) - Aylık</label>
+                            <p class="form-control-plaintext mb-0">@(Model.Maas?.ToString("C") ?? "Belirtilmemiş")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark">Maaş Türü</label>
+                            <p class="form-control-plaintext mb-0">Aylık</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 📍 Adres Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-map-marker-alt kpi-icon me-2"></i>
+                        Adres Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-dark">Adres</label>
+                        <p class="form-control-plaintext mb-0">@(Model.Adres ?? "Belirtilmemiş")</p>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-dark">Şehir</label>
+                            <p class="form-control-plaintext mb-0">@(Model.Sehir ?? "Belirtilmemiş")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-dark">İlçe</label>
+                            <p class="form-control-plaintext mb-0">@(Model.Ilce ?? "Belirtilmemiş")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-dark">Posta Kodu</label>
+                            <p class="form-control-plaintext mb-0">@(Model.PostaKodu ?? "Belirtilmemiş")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📝 Not -->
+            @if (!string.IsNullOrEmpty(Model.Not))
+            {
+                <div class="card-modern mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title">
+                            <i class="fas fa-sticky-note kpi-icon me-2"></i>
+                            Not
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="mb-0">@Model.Not</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Sağ Kolon - Fotoğraf ve İstatistikler -->
+        <div class="col-lg-4">
+            <!-- 📸 Fotoğraf -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-camera kpi-icon me-2"></i>
+                        Profil Fotoğrafı
+                    </h5>
+                </div>
+                <div class="card-body p-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.Fotograf))
+                    {
+                        <img src="@Model.Fotograf" alt="Profil Fotoğrafı" class="rounded-circle mb-3" 
+                             style="width: 200px; height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3" 
+                             style="width: 200px; height: 200px; border: 3px dashed #dee2e6;">
+                            <i class="fas fa-user fa-4x text-muted"></i>
+                        </div>
+                    }
+                    <button type="button" class="btn-modern btn-warning btn-sm" onclick="uploadPhoto(@Model.Id)">
+                        <i class="fas fa-upload me-1"></i>
+                        Fotoğraf Yükle
+                    </button>
+                </div>
+            </div>
+
+            <!-- 📊 İstatistikler -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-bar kpi-icon me-2"></i>
+                        İstatistikler
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h4 class="text-warning mb-0">@Model.ToplamDevamsizlik</h4>
+                                <small class="text-muted">Toplam Devamsızlık</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h4 class="text-danger mb-0">@Model.ToplamGecikme</h4>
+                                <small class="text-muted">Toplam Gecikme</small>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h4 class="text-info mb-0">@Model.ToplamIzinHakki</h4>
+                                <small class="text-muted">Toplam İzin Hakkı</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h4 class="text-success mb-0">@Model.KalanIzin</h4>
+                                <small class="text-muted">Kalan İzin</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📅 Sistem Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle kpi-icon me-2"></i>
+                        Sistem Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-dark">Kayıt Tarihi</label>
+                        <p class="form-control-plaintext mb-0">@Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                    </div>
+                    @if (Model.GuncellemeTarihi.HasValue)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-dark">Son Güncelleme</label>
+                            <p class="form-control-plaintext mb-0">@Model.GuncellemeTarihi.Value.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- 🚪 Kurumdan Ayrılma İşlemi -->
+            @if (Model.AktifMi && !Model.KurumdanAyrildiMi)
+            {
+                <div class="card-modern border-danger mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-user-times kpi-icon me-2"></i>🚪 Kurumdan Ayrılma İşlemi
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="KurumdanAyrildi" method="post" class="row g-3">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            
+                            <div class="col-md-4">
+                                <label for="ayrilmaTarihi" class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-calendar me-1 text-danger"></i>
+                                    Ayrılma Tarihi
+                                </label>
+                                <input type="date" 
+                                       class="form-control" 
+                                       id="ayrilmaTarihi" 
+                                       name="ayrilmaTarihi" 
+                                       max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                       value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                <small class="text-muted">Bugünden eski bir tarih seçebilirsiniz</small>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="ayrilmaNedeni" class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-comment me-1 text-danger"></i>
+                                    Ayrılma Nedeni <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" 
+                                          id="ayrilmaNedeni" 
+                                          name="ayrilmaNedeni" 
+                                          rows="2" 
+                                          placeholder="Ayrılma nedenini detaylı olarak açıklayın..."
+                                          required></textarea>
+                            </div>
+                            
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" 
+                                        class="btn-modern btn-danger w-100" 
+                                        onclick="return confirm('Bu personeli kurumdan ayrıldı olarak işaretlemek istediğinizden emin misiniz? Bu işlem geri alınabilir.')">
+                                    <i class="fas fa-user-times me-1"></i>
+                                    Kurumdan Ayrıldı
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            <!-- 🔄 Kurumdan Ayrılma Bilgileri -->
+            @if (Model.KurumdanAyrildiMi)
+            {
+                <div class="card-modern border-warning mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-exclamation-triangle kpi-icon me-2"></i>⚠️ Kurumdan Ayrılma Bilgileri
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <strong>Ayrılma Tarihi:</strong>
+                                <span class="status-modern status-danger ms-2">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    @(Model.AyrilmaTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")
+                                </span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Ayrılma Nedeni:</strong>
+                                <p class="mb-0 mt-1">@(Model.AyrilmaNedeni ?? "Belirtilmemiş")</p>
+                            </div>
+                            <div class="col-md-2">
+                                <form asp-action="TekrarAktifEt" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@Model.Id" />
+                                    <button type="submit" 
+                                            class="btn-modern btn-success btn-sm w-100" 
+                                            onclick="return confirm('Bu personeli tekrar aktif etmek istediğinizden emin misiniz?')">
+                                        <i class="fas fa-undo me-1"></i>
+                                        Tekrar Aktif Et
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- 📸 Fotoğraf Yükleme Modal -->
+<div class="modal fade" id="fotoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Fotoğraf Yükle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="fotoForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Fotoğraf Seçin</label>
+                        <input type="file" class="form-control" id="fotoInput" accept=".jpg,.jpeg,.png,.gif" required>
+                        <div class="form-text">JPG, JPEG, PNG veya GIF formatında, maksimum 5MB boyutunda fotoğraf yükleyebilirsiniz.</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-modern btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn-modern btn-primary" onclick="yukleFoto()">Yükle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Tekrar Aktif Et Modal -->
+<div class="modal fade" id="tekrarAktifEtModal" tabindex="-1" aria-labelledby="tekrarAktifEtModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="tekrarAktifEtModalLabel">
+                    <i class="fas fa-undo me-2"></i>Personeli Tekrar Aktif Et
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Personel" asp-action="TekrarAktifEt" method="post">
+                <div class="modal-body">
+                    <input type="hidden" name="personelId" value="@Model.Id" />
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Dikkat!</strong> Bu işlem personeli tekrar aktif hale getirecektir. 
+                        Bu işlem geri alınamaz ve ayrılma geçmişinde kayıt altına alınacaktır.
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tekrarAktifEtmeNedeni" class="form-label">
+                            <i class="fas fa-comment me-1"></i>Tekrar Aktif Etme Nedeni
+                        </label>
+                        <textarea class="form-control" id="tekrarAktifEtmeNedeni" name="tekrarAktifEtmeNedeni" 
+                                  rows="3" placeholder="Personelin neden tekrar aktif edildiğini açıklayın..." required></textarea>
+                        <div class="form-text">Bu bilgi ayrılma geçmişinde saklanacaktır.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="onayKutusu" required>
+                            <label class="form-check-label" for="onayKutusu">
+                                Bu işlemi yapmak istediğimi onaylıyorum
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modern btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>İptal
+                    </button>
+                    <button type="submit" class="btn-modern btn-success" id="tekrarAktifEtBtn" disabled>
+                        <i class="fas fa-undo me-1"></i>Tekrar Aktif Et
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentPersonelId = @Model.Id;
+
+        // Tekrar aktif et modal açıldığında event handler'ları bağla
+        $('#tekrarAktifEtModal').on('shown.bs.modal', function() {
+            // Modal açıldığında event handler'ları bağla
+            $('#onayKutusu').off('change').on('change', function() {
+                if ($(this).is(':checked') && $('#tekrarAktifEtmeNedeni').val().trim() !== '') {
+                    $('#tekrarAktifEtBtn').prop('disabled', false);
+                } else {
+                    $('#tekrarAktifEtBtn').prop('disabled', true);
+                }
+            });
+            
+            $('#tekrarAktifEtmeNedeni').off('input').on('input', function() {
+                if ($('#onayKutusu').is(':checked') && $(this).val().trim() !== '') {
+                    $('#tekrarAktifEtBtn').prop('disabled', false);
+                } else {
+                    $('#tekrarAktifEtBtn').prop('disabled', true);
+                }
+            });
+        });
+
+        // Modal kapandığında form'u temizle
+        $('#tekrarAktifEtModal').on('hidden.bs.modal', function() {
+            $('#tekrarAktifEtmeNedeni').val('');
+            $('#onayKutusu').prop('checked', false);
+            $('#tekrarAktifEtBtn').prop('disabled', true);
+        });
+
+        function uploadPhoto(personelId) {
+            currentPersonelId = personelId;
+            new bootstrap.Modal(document.getElementById('fotoModal')).show();
+        }
+
+        function yukleFoto() {
+            const fileInput = document.getElementById('fotoInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Lütfen bir fotoğraf seçin.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('id', currentPersonelId);
+            formData.append('foto', file);
+
+            fetch('@Url.Action("FotoYukle")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Fotoğraf yüklenirken bir hata oluştu.');
+            });
+        }
+
+    </script>
+}

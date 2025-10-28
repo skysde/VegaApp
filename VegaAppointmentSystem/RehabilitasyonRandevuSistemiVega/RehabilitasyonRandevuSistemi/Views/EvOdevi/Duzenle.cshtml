@@ -1,0 +1,570 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.EvOdeviViewModel
+
+@{
+    ViewData["Title"] = "Ev Ödevi Düzenle";
+    var terapistler = ViewData["Terapistler"] as List<SelectListItem> ?? new List<SelectListItem>();
+    var danisanlar = ViewData["Danisanlar"] as List<SelectListItem> ?? new List<SelectListItem>();
+    var durumlar = ViewData["Durumlar"] as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid py-4">
+    <!-- 🔙 Geri Dön Butonu -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <a href="@Url.Action("Index")" class="btn-modern btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>
+                Geri Dön
+            </a>
+        </div>
+    </div>
+
+    <!-- 📋 Ev Ödevi Düzenleme Formu -->
+    <div class="card-modern">
+        <div class="card-header">
+            <h1 class="card-title" style="background: linear-gradient(135deg, var(--primary) 0%, var(--info) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0;">
+                <i class="fas fa-edit kpi-icon me-2"></i>
+                Ev Ödevi Düzenle
+            </h1>
+        </div>
+        
+        <div class="card-body">
+            <form method="post" action="@Url.Action("Duzenle")" enctype="multipart/form-data" id="odevForm">
+                <input asp-for="Id" type="hidden" />
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="TerapistId">
+                                <i class="fas fa-user-md me-1"></i>
+                                Terapist <span class="required">*</span>
+                            </label>
+                            <select asp-for="TerapistId" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" required>
+                                <option value="">Terapist seçin...</option>
+                                @foreach (var terapist in terapistler)
+                                {
+                                    var isSelected = Model.TerapistId.ToString() == terapist.Value;
+                                    <option value="@terapist.Value" selected="@isSelected">@terapist.Text</option>
+                                }
+                            </select>
+                            <div class="form-text">Ödevi veren terapisti seçin</div>
+                            <span asp-validation-for="TerapistId" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="DanisanId">
+                                <i class="fas fa-user me-1"></i>
+                                Danışan <span class="required">*</span>
+                            </label>
+                            <select asp-for="DanisanId" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" required>
+                                <option value="">Danışan seçin...</option>
+                                @foreach (var danisan in danisanlar)
+                                {
+                                    var isSelected = Model.DanisanId.ToString() == danisan.Value;
+                                    <option value="@danisan.Value" selected="@isSelected">@danisan.Text</option>
+                                }
+                            </select>
+                            <div class="form-text">Ödevi alacak danışanı seçin</div>
+                            <span asp-validation-for="DanisanId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="Baslik">
+                        <i class="fas fa-heading me-1"></i>
+                        Ödev Başlığı <span class="required">*</span>
+                    </label>
+                    <input asp-for="Baslik" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" placeholder="Ödev başlığını girin..." required />
+                    <div class="form-text">Ödev için kısa ve açıklayıcı bir başlık yazın</div>
+                    <span asp-validation-for="Baslik" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="Aciklama">
+                        <i class="fas fa-align-left me-1"></i>
+                        Ödev Açıklaması <span class="required">*</span>
+                    </label>
+                    <textarea asp-for="Aciklama" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" rows="4" placeholder="Ödev açıklamasını detaylı olarak yazın..." required></textarea>
+                    <div class="form-text">Ödev ile ilgili tüm detayları açıklayın</div>
+                    <span asp-validation-for="Aciklama" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="VerilisTarihi">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                Veriliş Tarihi <span class="required">*</span>
+                            </label>
+                            <input asp-for="VerilisTarihi" type="date" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" required />
+                            <div class="form-text">Ödevin verildiği tarih</div>
+                            <span asp-validation-for="VerilisTarihi" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="TeslimTarihi">
+                                <i class="fas fa-calendar-check me-1"></i>
+                                Teslim Tarihi
+                            </label>
+                            <input asp-for="TeslimTarihi" type="date" class="form-control" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                            <div class="form-text">Ödevin teslim edilmesi gereken tarih (opsiyonel)</div>
+                            <span asp-validation-for="TeslimTarihi" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="Durum">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Durum
+                            </label>
+                            <select asp-for="Durum" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                @foreach (var durum in durumlar)
+                                {
+                                    var isSelected = Model.Durum.ToString() == durum.Value;
+                                    <option value="@durum.Value" selected="@isSelected">@durum.Text</option>
+                                }
+                            </select>
+                            <div class="form-text">Ödevin mevcut durumu</div>
+                            <span asp-validation-for="Durum" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📎 Mevcut Dosya -->
+                @if (Model.DosyaVarMi)
+                {
+                    <div class="current-file">
+                        <div class="current-file-header">
+                            <h6 class="current-file-title">
+                                <i class="fas fa-file me-1"></i>
+                                Mevcut Dosya
+                            </h6>
+                            <div class="ms-auto">
+                                <a href="@Url.Action("DosyaIndir", new { id = Model.Id })" class="btn btn-sm btn-outline-primary me-2">
+                                    <i class="fas fa-download me-1"></i>
+                                    İndir
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="silDosya()">
+                                    <i class="fas fa-trash me-1"></i>
+                                    Sil
+                                </button>
+                            </div>
+                        </div>
+                        <div class="current-file-info">
+                            <div>
+                                <i class="fas @Model.DosyaIcon text-primary me-2"></i>
+                                <span class="current-file-name">@Model.DosyaAdi</span>
+                            </div>
+                            <div class="current-file-size">@Model.DosyaBoyutuFormatli</div>
+                        </div>
+                    </div>
+                }
+
+                <!-- 📎 Yeni Dosya Yükleme Bölümü -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-file-upload me-1"></i>
+                        @(Model.DosyaVarMi ? "Yeni Dosya Yükle" : "Ödev Dosyası")
+                    </label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <div class="file-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h5>Dosyaları Yüklemek İçin Tıklayın veya Sürükleyin</h5>
+                        <p class="text-muted mb-3">PDF, JPG, JPEG, PNG dosyaları kabul edilir (Max: 10MB her dosya için)</p>
+                        <input asp-for="OdevDosyalari" type="file" class="form-control" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple style="display: none;" />
+                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open me-1"></i>
+                            @(Model.DosyalarVarMi ? "Yeni Dosyalar Seç" : "Dosyalar Seç")
+                        </button>
+                    </div>
+                    <div class="file-info" id="fileInfo">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-file text-primary me-2"></i>
+                            <div>
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-size" id="fileSize"></div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger ms-auto" onclick="clearFiles()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-text">
+                        @if (Model.DosyaVarMi)
+                        {
+                            <text>Mevcut dosyayı değiştirmek için yeni dosya seçin</text>
+                        }
+                        else
+                        {
+                            <text>Ödev ile ilgili dosya ekleyebilirsiniz (isteğe bağlı)</text>
+                        }
+                    </div>
+                </div>
+
+                <!-- 📝 Terapist Notu -->
+                <div class="form-group">
+                    <label class="form-label" for="TerapistNotu">
+                        <i class="fas fa-sticky-note me-1"></i>
+                        Terapist Notu
+                    </label>
+                    <textarea asp-for="TerapistNotu" class="form-control" rows="3" placeholder="Ödev hakkında notlarınızı yazın..."></textarea>
+                    <div class="form-text">Ödev ile ilgili ek notlar (isteğe bağlı)</div>
+                    <span asp-validation-for="TerapistNotu" class="text-danger"></span>
+                </div>
+
+                <!-- 📊 Değerlendirme -->
+                <div class="form-group">
+                    <label class="form-label" for="Degerlendirme">
+                        <i class="fas fa-star me-1"></i>
+                        Değerlendirme (1-5)
+                    </label>
+                    <select asp-for="Degerlendirme" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <option value="">Değerlendirme seçin...</option>
+                        <option value="1" selected="@(Model.Degerlendirme == 1)">1 - Çok Zayıf</option>
+                        <option value="2" selected="@(Model.Degerlendirme == 2)">2 - Zayıf</option>
+                        <option value="3" selected="@(Model.Degerlendirme == 3)">3 - Orta</option>
+                        <option value="4" selected="@(Model.Degerlendirme == 4)">4 - İyi</option>
+                        <option value="5" selected="@(Model.Degerlendirme == 5)">5 - Mükemmel</option>
+                    </select>
+                    <div class="form-text">Ödevin kalitesini değerlendirin (isteğe bağlı)</div>
+                    <span asp-validation-for="Degerlendirme" class="text-danger"></span>
+                </div>
+
+                <!-- 🔗 Seans Notu ID (Hidden) -->
+                @if (Model.SeansNotuId.HasValue)
+                {
+                    <input asp-for="SeansNotuId" type="hidden" />
+                }
+
+                <!-- 📤 Form Butonları -->
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="@Url.Action("Detay", new { id = Model.Id })" class="btn-modern btn-outline-secondary">
+                        <i class="fas fa-eye me-1"></i>
+                        Detayları Gör
+                    </a>
+                    <a href="@Url.Action("Index")" class="btn-modern btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>
+                        İptal
+                    </a>
+                    <button type="submit" class="btn-modern btn-primary">
+                        <i class="fas fa-save me-1"></i>
+                        Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🎯 Modern JavaScript with Enhanced UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize file management
+            initializeFileManagement();
+            
+            // Initialize form validation
+            initializeFormValidation();
+            
+            // Initialize animations
+            initializeAnimations();
+        });
+
+        // 📁 Enhanced File Management
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+
+        // 🎨 Animation Initialization
+        function initializeAnimations() {
+            // Animate form elements on load
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.opacity = '0';
+                group.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    group.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    group.style.opacity = '1';
+                    group.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        // 📁 File Management Initialization
+        function initializeFileManagement() {
+            // Event Listeners
+            fileUploadArea.addEventListener('dragover', handleDragOver);
+            fileUploadArea.addEventListener('dragleave', handleDragLeave);
+            fileUploadArea.addEventListener('drop', handleDrop);
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+        }
+
+        // ✅ Form Validation Initialization
+        function initializeFormValidation() {
+            const form = document.getElementById('odevForm');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        }
+
+        // 🎨 Enhanced Drag & Drop Handlers
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileUploadArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!fileUploadArea.contains(e.relatedTarget)) {
+                fileUploadArea.classList.remove('dragover');
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileUploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                showToast(`${files.length} dosya seçildi`, 'success');
+                fileInput.files = files;
+                showFilesInfo(files);
+            }
+        }
+
+        function handleFileSelect(e) {
+            if (e.target.files.length > 0) {
+                showToast('Dosya seçildi', 'success');
+                showFilesInfo(e.target.files);
+            }
+        }
+
+        function showFilesInfo(files) {
+            if (files.length === 1) {
+                fileName.textContent = files[0].name;
+                fileSize.textContent = formatFileSize(files[0].size);
+            } else {
+                fileName.textContent = `${files.length} dosya seçildi`;
+                const totalSize = Array.from(files).reduce((sum, file) => sum + file.size, 0);
+                fileSize.textContent = formatFileSize(totalSize);
+            }
+            fileInfo.classList.add('show');
+        }
+
+        function clearFiles() {
+            fileInput.value = '';
+            fileInfo.classList.remove('show');
+            showToast('Dosyalar temizlendi', 'warning');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function silDosya() {
+            // Create modern confirmation modal
+            const modal = document.createElement('div');
+            modal.className = 'modal fade show';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Dosya Silme Onayı
+                            </h5>
+                            <button type="button" class="btn-close" onclick="this.closest('.modal').remove()"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Mevcut dosyayı silmek istediğinizden emin misiniz?</p>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Bu işlem geri alınamaz!
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-modern btn-outline-secondary" onclick="this.closest('.modal').remove()">
+                                <i class="fas fa-times me-1"></i>
+                                İptal
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="confirmDeleteFile(this.closest('.modal'))">
+                                <i class="fas fa-trash me-1"></i>
+                                Sil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            document.body.classList.add('modal-open');
+        }
+
+        function confirmDeleteFile(modal) {
+            showLoading(modal.querySelector('.btn-danger'));
+            
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("DosyaSil")';
+            
+            var token = document.createElement('input');
+            token.type = 'hidden';
+            token.name = '__RequestVerificationToken';
+            token.value = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            
+            var idInput = document.createElement('input');
+            idInput.type = 'hidden';
+            idInput.name = 'id';
+            idInput.value = '@Model.Id';
+            
+            form.appendChild(token);
+            form.appendChild(idInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // ✅ Enhanced Form Validation
+        function handleFormSubmit(e) {
+            const terapistId = document.getElementById('TerapistId').value;
+            const danisanId = document.getElementById('DanisanId').value;
+            const baslik = document.getElementById('Baslik').value.trim();
+            const aciklama = document.getElementById('Aciklama').value.trim();
+            
+            if (!terapistId) {
+                e.preventDefault();
+                showToast('Lütfen bir terapist seçin!', 'error');
+                document.getElementById('TerapistId').focus();
+                return false;
+            }
+            
+            if (!danisanId) {
+                e.preventDefault();
+                showToast('Lütfen bir danışan seçin!', 'error');
+                document.getElementById('DanisanId').focus();
+                return false;
+            }
+            
+            if (!baslik) {
+                e.preventDefault();
+                showToast('Lütfen ödev başlığını girin!', 'error');
+                document.getElementById('Baslik').focus();
+                return false;
+            }
+            
+            if (!aciklama) {
+                e.preventDefault();
+                showToast('Lütfen ödev açıklamasını girin!', 'error');
+                document.getElementById('Aciklama').focus();
+                return false;
+            }
+            
+            if (aciklama.length < 10) {
+                e.preventDefault();
+                showToast('Ödev açıklaması en az 10 karakter olmalıdır!', 'error');
+                document.getElementById('Aciklama').focus();
+                return false;
+            }
+
+            // Show loading state
+            showLoading(e.target.querySelector('button[type="submit"]'));
+            showToast('Ödev güncelleniyor...', 'success');
+        }
+
+        // 🎨 Toast Notification System
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Show toast
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // 🔄 Loading State Management
+        function showLoading(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Yükleniyor...';
+            button.disabled = true;
+            
+            // Re-enable after 3 seconds (fallback)
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 3000);
+        }
+
+        // 📅 Enhanced Date Validation
+        document.getElementById('VerilisTarihi').addEventListener('change', function() {
+            const verilisTarihi = new Date(this.value);
+            const teslimTarihiInput = document.getElementById('TeslimTarihi');
+            const bugun = new Date();
+            bugun.setHours(0, 0, 0, 0);
+            
+            // Gelecek tarih kontrolü
+            if (verilisTarihi > bugun) {
+                showToast('Veriliş tarihi gelecekte olamaz!', 'error');
+                this.value = bugun.toISOString().split('T')[0];
+                return;
+            }
+            
+            if (teslimTarihiInput.value) {
+                const teslimTarihi = new Date(teslimTarihiInput.value);
+                if (teslimTarihi <= verilisTarihi) {
+                    teslimTarihiInput.value = this.value;
+                }
+            }
+            
+            teslimTarihiInput.min = this.value;
+        });
+
+        // Teslim tarihi kontrolü
+        document.getElementById('TeslimTarihi').addEventListener('change', function() {
+            const teslimTarihi = new Date(this.value);
+            const verilisTarihi = new Date(document.getElementById('VerilisTarihi').value);
+            
+            if (teslimTarihi <= verilisTarihi) {
+                showToast('Teslim tarihi veriliş tarihinden önce olamaz!', 'error');
+                this.value = document.getElementById('VerilisTarihi').value;
+            }
+        });
+    </script>
+}

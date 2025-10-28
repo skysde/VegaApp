@@ -1,0 +1,152 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DoktorViewModel
+@{
+    ViewData["Title"] = "Doktor Düzenle - " + Model.AdSoyad;
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="card-title gradient-text mb-0">
+                                <i class="fas fa-user-edit kpi-icon me-2"></i>
+                                Doktor Düzenle
+                            </h2>
+                            <p class="text-muted mb-0">@Model.AdSoyad - Doktor bilgilerini güncelleyin</p>
+                        </div>
+                        <div class="btn-group-modern">
+                            <a href="@Url.Action("Detay", new { id = Model.Id })" class="btn-modern btn-outline-info">
+                                <i class="fas fa-eye"></i> Detay
+                            </a>
+                            <a href="@Url.Action("Index")" class="btn-modern btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Geri Dön
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card-modern">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-user-md kpi-icon me-2"></i> Doktor Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Duzenle" method="post" enctype="multipart/form-data">
+                        <input asp-for="Id" type="hidden" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <!-- Temel Bilgiler -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary border-bottom pb-2">
+                                    <i class="fas fa-user"></i> Temel Bilgiler
+                                </h6>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AdSoyad" class="form-label">
+                                    <i class="fas fa-user"></i> Ad Soyad *
+                                </label>
+                                <input asp-for="AdSoyad" class="form-control" placeholder="Dr. Ad Soyad" required 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="UzmanlikAlani" class="form-label">
+                                    <i class="fas fa-stethoscope"></i> Uzmanlık Alanı
+                                </label>
+                                <input asp-for="UzmanlikAlani" class="form-control" placeholder="Örn: Çocuk Psikiyatrisi" 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="UzmanlikAlani" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="HastaneKurum" class="form-label">
+                                    <i class="fas fa-hospital"></i> Hastane/Kurum
+                                </label>
+                                <input asp-for="HastaneKurum" class="form-control" placeholder="Örn: Ankara Üniversitesi Hastanesi" 
+                                       style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                                <span asp-validation-for="HastaneKurum" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Kaydet Butonu -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="btn-group-modern">
+                                    <a href="@Url.Action("Detay", new { id = Model.Id })" class="btn-modern btn-outline-info">
+                                        <i class="fas fa-eye"></i> Detay
+                                    </a>
+                                    <a href="@Url.Action("Index")" class="btn-modern btn-outline-secondary">
+                                        <i class="fas fa-times"></i> İptal
+                                    </a>
+                                    <button type="submit" class="btn-modern btn-warning">
+                                        <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yardım Paneli -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-question-circle"></i> Yardım
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lightbulb"></i> İpuçları:</h6>
+                        <ul class="mb-0">
+                            <li><strong>Ad Soyad:</strong> Doktorun tam adını girin</li>
+                            <li><strong>Uzmanlık Alanı:</strong> Doktorun uzman olduğu alanı belirtin</li>
+                            <li><strong>Hastane/Kurum:</strong> Doktorun çalıştığı kurumu yazın</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <h6><i class="fas fa-check-circle"></i> Güncelleme:</h6>
+                        <p class="mb-0">
+                            Değişiklikler kaydedildikten sonra doktor bilgileri güncellenecek ve 
+                            tüm ilgili sayfalarda yeni bilgiler görünecektir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Form validasyonu
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const adSoyad = document.querySelector('[name="AdSoyad"]').value.trim();
+            
+            if (!adSoyad) {
+                e.preventDefault();
+                alert('Doktor adı soyadı zorunludur.');
+                document.querySelector('[name="AdSoyad"]').focus();
+                return false;
+            }
+        });
+    </script>
+}

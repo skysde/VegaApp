@@ -1,0 +1,407 @@
+@model RehabilitasyonRandevuSistemi.Controllers.ErrorMonitoringDashboard
+@{
+    ViewData["Title"] = "Error Monitoring Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-modern">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="card-title gradient-text mb-0">
+                            <i class="fas fa-exclamation-triangle kpi-icon me-2"></i>
+                            Error Monitoring Dashboard
+                        </h3>
+                        <div class="btn-group-modern">
+                            <button type="button" class="btn-modern btn-outline-primary" data-card-widget="refresh" onclick="refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button type="button" class="btn-modern btn-outline-secondary" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Error Statistics Overview -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-danger">
+                                <div class="inner">
+                                    <h3>@Model.ErrorStatistics.TotalErrors</h3>
+                                    <p>Total Errors</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-warning">
+                                <div class="inner">
+                                    <h3>@Model.ErrorStatistics.CriticalErrors</h3>
+                                    <p>Critical Errors</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info">
+                                <div class="inner">
+                                    <h3>@Model.ErrorStatistics.Warnings</h3>
+                                    <p>Warnings</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-success">
+                                <div class="inner">
+                                    <h3>@Model.ErrorStatistics.Uptime.Days</h3>
+                                    <p>Days Uptime</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Trends Chart -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Error Trends</h3>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="errorTrendsChart" height="100"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Critical Errors Table -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Critical Errors</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped" id="criticalErrorsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Error ID</th>
+                                                    <th>Message</th>
+                                                    <th>Category</th>
+                                                    <th>First Occurrence</th>
+                                                    <th>Last Occurrence</th>
+                                                    <th>Count</th>
+                                                    <th>Severity</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var error in Model.CriticalErrors)
+                                                {
+                                                    <tr>
+                                                        <td>@error.ErrorId</td>
+                                                        <td>@error.Message</td>
+                                                        <td>
+                                                            <span class="badge badge-@(error.Category.ToString().ToLower() switch {
+                                                                "Database" => "danger",
+                                                                "Network" => "warning",
+                                                                "Security" => "danger",
+                                                                "System" => "info",
+                                                                _ => "secondary"
+                                                            })">
+                                                                @error.Category
+                                                            </span>
+                                                        </td>
+                                                        <td>@error.FirstOccurrence.ToString("yyyy-MM-dd HH:mm")</td>
+                                                        <td>@error.LastOccurrence.ToString("yyyy-MM-dd HH:mm")</td>
+                                                        <td>@error.OccurrenceCount</td>
+                                                        <td>
+                                                            <span class="badge badge-@(error.Severity.ToLower() switch {
+                                                                "critical" => "danger",
+                                                                "high" => "warning",
+                                                                "medium" => "info",
+                                                                _ => "secondary"
+                                                            })">
+                                                                @error.Severity
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn btn-sm btn-primary" onclick="attemptRecovery('@error.ErrorId', '@error.Message')">
+                                                                <i class="fas fa-wrench"></i> Recover
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Categories Chart -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Errors by Category</h3>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="errorCategoriesChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Errors by Context</h3>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="errorContextsChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Performance Metrics</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-info">
+                                                    <i class="fas fa-tachometer-alt"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Avg CPU Usage</span>
+                                                    <span class="info-box-number">@Model.PerformanceReport.AverageCpuUsage.ToString("F1")%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-success">
+                                                    <i class="fas fa-memory"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Avg Memory Usage</span>
+                                                    <span class="info-box-number">@Model.PerformanceReport.AverageMemoryUsageMB.ToString("F1") MB</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-warning">
+                                                    <i class="fas fa-database"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">DB Queries</span>
+                                                    <span class="info-box-number">N/A</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-primary">
+                                                    <i class="fas fa-cache"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Cache Hit Ratio</span>
+                                                    <span class="info-box-number">N/A</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Events -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Security Events</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-danger">
+                                                    <i class="fas fa-shield-alt"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Total Security Events</span>
+                                                    <span class="info-box-number">@Model.SecurityReport.TotalSecurityEvents</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-warning">
+                                                    <i class="fas fa-user-times"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Failed Login Attempts</span>
+                                                    <span class="info-box-number">@Model.SecurityReport.FailedLoginAttempts</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="info-box">
+                                                <span class="info-box-icon bg-info">
+                                                    <i class="fas fa-eye"></i>
+                                                </span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Suspicious Activities</span>
+                                                    <span class="info-box-number">@Model.SecurityReport.SuspiciousActivities</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        Last updated: @Model.LastUpdated.ToString("yyyy-MM-dd HH:mm:ss")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Error Trends Chart
+        const errorTrendsCtx = document.getElementById('errorTrendsChart').getContext('2d');
+        const errorTrendsChart = new Chart(errorTrendsCtx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.ErrorTrends.TrendPoints.Select(tp => tp.Date.ToString("MM-dd")).ToArray())),
+                datasets: [{
+                    label: 'Error Count',
+                    data: @Html.Raw(Json.Serialize(Model.ErrorTrends.TrendPoints.Select(tp => tp.ErrorCount).ToArray())),
+                    borderColor: 'rgb(220, 53, 69)',
+                    backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Error Categories Chart
+        const errorCategoriesCtx = document.getElementById('errorCategoriesChart').getContext('2d');
+        const errorCategoriesChart = new Chart(errorCategoriesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.ErrorStatistics.ErrorsByCategory.Keys.ToArray())),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(Model.ErrorStatistics.ErrorsByCategory.Values.ToArray())),
+                    backgroundColor: [
+                        '#dc3545', '#fd7e14', '#ffc107', '#20c997', '#0dcaf0',
+                        '#6f42c1', '#e83e8c', '#6c757d'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Error Contexts Chart
+        const errorContextsCtx = document.getElementById('errorContextsChart').getContext('2d');
+        const errorContextsChart = new Chart(errorContextsCtx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.ErrorStatistics.ErrorsByContext.Keys.ToArray())),
+                datasets: [{
+                    label: 'Error Count',
+                    data: @Html.Raw(Json.Serialize(Model.ErrorStatistics.ErrorsByContext.Values.ToArray())),
+                    backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Functions
+        function refreshDashboard() {
+            location.reload();
+        }
+
+        function generateReport() {
+            $.post('@Url.Action("GenerateErrorReport", "ErrorMonitoring")', function(data) {
+                if (data.reportId) {
+                    alert('Report generated successfully! Report ID: ' + data.reportId);
+                } else {
+                    alert('Error generating report: ' + data.error);
+                }
+            });
+        }
+
+        function attemptRecovery(errorId, context) {
+            if (confirm('Are you sure you want to attempt recovery for this error?')) {
+                $.post('@Url.Action("AttemptRecovery", "ErrorMonitoring")', {
+                    errorId: errorId,
+                    context: context
+                }, function(data) {
+                    if (data.isRecovered) {
+                        alert('Recovery successful: ' + data.message);
+                        location.reload();
+                    } else {
+                        alert('Recovery failed: ' + data.message);
+                    }
+                });
+            }
+        }
+
+        // Auto-refresh every 5 minutes
+        setInterval(function() {
+            location.reload();
+        }, 300000);
+    </script>
+}

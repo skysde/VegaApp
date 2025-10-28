@@ -1,0 +1,283 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DuyuMotorTestAnalizViewModel
+@{
+    ViewData["Title"] = "Duyu Motor Test Analiz Sonucu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line text-primary"></i>
+                        Duyu Motor Test Analiz Sonucu - @Model.CocukAdi
+                    </h3>
+                    <div class="card-tools">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Geri Dön
+                        </a>
+                        <a href="@Url.Action("TestDuzenle", new { id = Model.Id })" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Düzenle
+                        </a>
+                        <a href="@Url.Action("PdfRapor", new { id = Model.Id })" class="btn btn-info btn-sm">
+                            <i class="fas fa-file-pdf"></i> PDF Rapor
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Test Bilgileri -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Test Bilgileri</h5>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-sm">
+                                        <tr>
+                                            <td><strong>Çocuk Adı:</strong></td>
+                                            <td>@Model.CocukAdi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Danışan:</strong></td>
+                                            <td>@Model.DanisanAdi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Terapist:</strong></td>
+                                            <td>@Model.TerapistAdi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Test Tarihi:</strong></td>
+                                            <td>@Model.TestTarihi.ToString("dd.MM.yyyy")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Yaş:</strong></td>
+                                            <td>@Model.CocukYasi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cinsiyet:</strong></td>
+                                            <td>@Model.Cinsiyet</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Anketi Uygulayan:</strong></td>
+                                            <td>@Model.AnketiUygulayan</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Risk Değerlendirmesi</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="text-center">
+                                        <h4 class="mb-3">
+                                            <span class="badge @(Model.GenelRiskSeviyesi.ToString() switch {
+                                                "Dusuk" => "bg-success",
+                                                "Orta" => "bg-warning", 
+                                                "Yuksek" => "bg-danger",
+                                                "Kritik" => "bg-dark",
+                                                _ => "bg-secondary"
+                                            }) fs-6">
+                                                @Model.GenelRiskSeviyesiAdi
+                                            </span>
+                                        </h4>
+                                        @if (!string.IsNullOrEmpty(Model.RiskAciklamasi))
+                                        {
+                                            <p class="text-muted">@Model.RiskAciklamasi</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alt Ölçek Sonuçları -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Alt Ölçek Sonuçları</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Alt Ölçek</th>
+                                                    <th>Ham Puan</th>
+                                                    <th>Norm Durumu</th>
+                                                    <th>Değerlendirme</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>A. Regülasyon Aktivite seviyesi ve dikkat</strong></td>
+                                                    <td>@Model.RegulasyonPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.RegulasyonNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.RegulasyonNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.RegulasyonNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>B. Dokunmanın duyusal olarak işlemlenmesi</strong></td>
+                                                    <td>@Model.DokunmaPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.DokunmaNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.DokunmaNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.DokunmaNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>C. Hareketin duyusal olarak işlemlenmesi - Hiporeaktif</strong></td>
+                                                    <td>@Model.HareketHiporeaktifPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.HareketHiporeaktifNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.HareketHiporeaktifNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.HareketHiporeaktifNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>C. Hareketin duyusal olarak işlemlenmesi - Hiperreaktif</strong></td>
+                                                    <td>@Model.HareketHiperreaktifPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.HareketHiperreaktifNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.HareketHiperreaktifNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.HareketHiperreaktifNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>D. Duygusal olgunluk</strong></td>
+                                                    <td>@Model.DuygusalOlgunlukPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.DuygusalOlgunlukNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.DuygusalOlgunlukNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.DuygusalOlgunlukNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>E. Hareket olgunluğu Motor planlama ve koordinasyon</strong></td>
+                                                    <td>@Model.MotorOlgunlukPuan</td>
+                                                    <td>
+                                                        <span class="badge @(Model.MotorOlgunlukNorm.ToString() == "Normal" ? "bg-success" : "bg-danger")">
+                                                            @Model.MotorOlgunlukNormAdi
+                                                        </span>
+                                                    </td>
+                                                    <td>@(Model.MotorOlgunlukNorm.ToString() == "Normal" ? "Normal gelişim" : "Risk altında")</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terapist Notları -->
+                    @if (!string.IsNullOrEmpty(Model.TerapistNotlari) || !string.IsNullOrEmpty(Model.Oneriler) || !string.IsNullOrEmpty(Model.GenelDegerlendirme))
+                    {
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Terapist Değerlendirmeleri</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (!string.IsNullOrEmpty(Model.TerapistNotlari))
+                                        {
+                                            <div class="mb-3">
+                                                <h6 class="text-primary">Terapist Notları</h6>
+                                                <p class="text-muted">@Model.TerapistNotlari</p>
+                                            </div>
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(Model.Oneriler))
+                                        {
+                                            <div class="mb-3">
+                                                <h6 class="text-success">Öneriler</h6>
+                                                <p class="text-muted">@Model.Oneriler</p>
+                                            </div>
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(Model.GenelDegerlendirme))
+                                        {
+                                            <div class="mb-3">
+                                                <h6 class="text-info">Genel Değerlendirme</h6>
+                                                <p class="text-muted">@Model.GenelDegerlendirme</p>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Skor Tablosu Referansı -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Skor Tablosu Referansı</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Alt Ölçek</th>
+                                                    <th>Normal Skor Aralığı</th>
+                                                    <th>Risk Altında Skor Aralığı</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>A. Regülasyon</td>
+                                                    <td class="text-success">0-2</td>
+                                                    <td class="text-danger">3-6</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>B. Dokunma</td>
+                                                    <td class="text-success">0-2</td>
+                                                    <td class="text-danger">3-9</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>C. Hareket (Hiporeaktif)</td>
+                                                    <td class="text-success">0-2</td>
+                                                    <td class="text-danger">3-4</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>C. Hareket (Hiperreaktif)</td>
+                                                    <td class="text-success">0</td>
+                                                    <td class="text-danger">1-7</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>D. Duygusal Olgunluk</td>
+                                                    <td class="text-success">0-2</td>
+                                                    <td class="text-danger">3-10</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>E. Motor Olgunluk</td>
+                                                    <td class="text-success">0-3</td>
+                                                    <td class="text-danger">4-15</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

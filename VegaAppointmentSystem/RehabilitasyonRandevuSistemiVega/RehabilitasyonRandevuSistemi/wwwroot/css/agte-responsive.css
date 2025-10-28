@@ -1,0 +1,432 @@
+/**
+ * 📱 AGTE Responsive Tasarım CSS
+ * AGTE sistemi için mobil ve tablet uyumluluk
+ */
+
+/* Mobile First Approach */
+@media (max-width: 768px) {
+    /* AGTE Test Ekleme Formu */
+    .agte-form .row {
+        margin: 0;
+    }
+    
+    .agte-form .col-md-6,
+    .agte-form .col-md-4,
+    .agte-form .col-lg-4 {
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+    
+    .agte-form .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .agte-form .form-control,
+    .agte-form .form-select {
+        font-size: 16px; /* iOS zoom önleme */
+        padding: 12px;
+    }
+    
+    /* AGTE Grafik Sayfası */
+    .agte-drawing-tools {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .agte-drawing-tools .btn-group {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .agte-drawing-tools .btn {
+        font-size: 12px;
+        padding: 8px 12px;
+        margin: 2px;
+    }
+    
+    /* Canvas Responsive */
+    #drawingCanvas {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+    }
+    
+    #agteTemplate {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* AGTE Analiz Sonucu */
+    .agte-analysis-card .card-body {
+        padding: 15px;
+    }
+    
+    .agte-analysis-card .table-responsive {
+        font-size: 14px;
+    }
+    
+    .agte-analysis-card .badge {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+    
+    /* AGTE İstatistik Raporu */
+    .agte-stats .info-box {
+        margin-bottom: 15px;
+    }
+    
+    .agte-stats .info-box-content {
+        padding: 10px;
+    }
+    
+    .agte-stats .info-box-number {
+        font-size: 18px;
+    }
+    
+    /* Chart Responsive */
+    .agte-chart-container {
+        overflow-x: auto;
+    }
+    
+    .agte-chart-container canvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Tablet Optimizasyonu */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .agte-drawing-tools {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .agte-drawing-tools .btn-group {
+        margin-bottom: 10px;
+    }
+    
+    #drawingCanvas {
+        max-width: 90%;
+        height: auto;
+    }
+    
+    .agte-form .col-md-6 {
+        margin-bottom: 20px;
+    }
+}
+
+/* Desktop Optimizasyonu */
+@media (min-width: 1025px) {
+    .agte-drawing-container {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .agte-drawing-tools {
+        flex: 0 0 300px;
+    }
+    
+    .agte-drawing-canvas {
+        flex: 1;
+    }
+    
+    #drawingCanvas {
+        width: 100%;
+        height: 600px;
+    }
+}
+
+/* Touch Device Optimizasyonu */
+@media (hover: none) and (pointer: coarse) {
+    .agte-drawing-tools .btn {
+        min-height: 44px; /* iOS touch target */
+        min-width: 44px;
+    }
+    
+    .agte-drawing-tools .btn-group .btn {
+        margin: 5px;
+    }
+    
+    #drawingCanvas {
+        touch-action: none; /* Scroll engelleme */
+    }
+}
+
+/* Print Styles */
+@media print {
+    .agte-drawing-tools,
+    .card-tools,
+    .btn {
+        display: none !important;
+    }
+    
+    .agte-analysis-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    #drawingCanvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    .agte-drawing-tools .btn {
+        transition: none;
+    }
+    
+    .agte-analysis-card .card {
+        transition: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .agte-drawing-tools .btn {
+        border: 2px solid;
+    }
+    
+    .agte-analysis-card .table {
+        border: 2px solid;
+    }
+    
+    .agte-analysis-card .badge {
+        border: 1px solid;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .agte-drawing-tools {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .agte-analysis-card {
+        background-color: #1a202c;
+        color: #e2e8f0;
+    }
+    
+    #drawingCanvas {
+        background-color: #ffffff;
+    }
+}
+
+/* AGTE Specific Mobile Optimizations */
+.agte-mobile-optimized {
+    /* Mobile form optimizations */
+    .form-control:focus {
+        transform: none;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    /* Mobile button optimizations */
+    .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Mobile table optimizations */
+    .table-responsive {
+        border: none;
+    }
+    
+    .table-responsive table {
+        margin-bottom: 0;
+    }
+    
+    /* Mobile card optimizations */
+    .card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .card-header {
+        padding: 15px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+}
+
+/* AGTE Drawing Canvas Mobile Fixes */
+.agte-canvas-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.agte-canvas-container img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.agte-canvas-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* AGTE Form Mobile Layout */
+@media (max-width: 576px) {
+    .agte-form .row {
+        margin: 0 -5px;
+    }
+    
+    .agte-form .col-12,
+    .agte-form .col-md-6,
+    .agte-form .col-md-4 {
+        padding: 0 5px;
+    }
+    
+    .agte-form .form-label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .agte-form .form-control,
+    .agte-form .form-select {
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    
+    .agte-form .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .agte-form .btn-group {
+        width: 100%;
+    }
+    
+    .agte-form .btn-group .btn {
+        flex: 1;
+    }
+}
+
+/* AGTE Analysis Mobile Cards */
+@media (max-width: 768px) {
+    .agte-analysis-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .agte-analysis-card {
+        margin-bottom: 15px;
+    }
+    
+    .agte-analysis-card .card-header {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .agte-analysis-card .card-body {
+        padding: 15px;
+    }
+    
+    .agte-analysis-card .table {
+        font-size: 12px;
+    }
+    
+    .agte-analysis-card .table th,
+    .agte-analysis-card .table td {
+        padding: 8px 4px;
+        vertical-align: middle;
+    }
+}
+
+/* AGTE Statistics Mobile Layout */
+@media (max-width: 768px) {
+    .agte-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .agte-stats .info-box {
+        padding: 10px;
+        text-align: center;
+    }
+    
+    .agte-stats .info-box-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .agte-stats .info-box-content {
+        padding: 5px;
+    }
+    
+    .agte-stats .info-box-text {
+        font-size: 12px;
+    }
+    
+    .agte-stats .info-box-number {
+        font-size: 16px;
+        font-weight: bold;
+    }
+}
+
+/* AGTE Drawing Tools Mobile */
+@media (max-width: 576px) {
+    .agte-drawing-tools {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: white;
+        border-bottom: 1px solid #dee2e6;
+        padding: 10px;
+        margin: -15px -15px 15px -15px;
+    }
+    
+    .agte-drawing-tools .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+    }
+    
+    .agte-drawing-tools .btn {
+        flex: 1;
+        min-width: 60px;
+        font-size: 11px;
+        padding: 8px 4px;
+    }
+    
+    .agte-drawing-tools .btn i {
+        display: block;
+        margin-bottom: 2px;
+    }
+}
+
+/* AGTE Canvas Mobile Optimization */
+@media (max-width: 768px) {
+    .agte-canvas-wrapper {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 75%; /* 4:3 aspect ratio */
+        overflow: hidden;
+    }
+    
+    .agte-canvas-wrapper img,
+    .agte-canvas-wrapper canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}

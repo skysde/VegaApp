@@ -1,0 +1,210 @@
+@using RehabilitasyonRandevuSistemi.Models.Common
+@using RehabilitasyonRandevuSistemi.Models.Enums
+@model PagedResult<object>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Tarih</th>
+                <th>Kişi</th>
+                <th>Tür</th>
+                <th>Mazeretli</th>
+                <th>Açıklama</th>
+                <th>Not</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.HasItems)
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-calendar text-muted me-2"></i>
+                                <div>
+                                    <div class="fw-semibold">@GetTarih(item)</div>
+                                    <small class="text-muted">@GetGunAdi(item)</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-user text-muted me-2"></i>
+                                <div>
+                                    <div class="fw-semibold">@GetEntityAdi(item)</div>
+                                    <small class="text-muted">@GetTipAdi(item)</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="@GetDevamsizlikTuruBadgeClass(item)">
+                                <i class="@GetDevamsizlikTuruIcon(item) me-1"></i>
+                                @GetDevamsizlikTuruAdi(item)
+                            </span>
+                        </td>
+                        <td>
+                            <span class="@GetMazeretBadgeClass(item)">
+                                @GetMazeretText(item)
+                            </span>
+                        </td>
+                        <td>
+                            <div class="text-truncate" style="max-width: 200px;" title="@GetAciklama(item)">
+                                @GetKisaAciklama(item)
+                            </div>
+                        </td>
+                        <td>
+                            <div class="text-truncate" style="max-width: 150px;" title="@GetNot(item)">
+                                @GetKisaNot(item)
+                            </div>
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="@Url.Action("Guncelle", new { tip = GetTip(item), id = GetId(item) })" 
+                                   class="btn btn-outline-primary btn-sm" title="Güncelle">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button type="button" class="btn btn-outline-danger btn-sm" 
+                                        onclick="deleteDevamsizlik('@GetTip(item)', @GetId(item))" title="Sil">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        <div class="text-muted">
+                            <i class="fas fa-inbox fa-2x mb-3"></i>
+                            <div>Devamsızlık kaydı bulunamadı</div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@functions {
+    string GetTarih(object item)
+    {
+        return item.GetType().GetProperty("Tarih")?.GetValue(item)?.ToString() ?? "";
+    }
+
+    string GetGunAdi(object item)
+    {
+        var tarih = item.GetType().GetProperty("Tarih")?.GetValue(item);
+        if (tarih is DateTime dt)
+        {
+            return dt.ToString("dddd", new System.Globalization.CultureInfo("tr-TR"));
+        }
+        return "";
+    }
+
+    string GetEntityAdi(object item)
+    {
+        return item.GetType().GetProperty("EntityAdi")?.GetValue(item)?.ToString() ?? "";
+    }
+
+    string GetTipAdi(object item)
+    {
+        var tip = item.GetType().GetProperty("Tip")?.GetValue(item)?.ToString();
+        return tip switch
+        {
+            "danisan" => "Danışan",
+            "terapist" => "Terapist",
+            "personel" => "Personel",
+            _ => ""
+        };
+    }
+
+    string GetDevamsizlikTuruAdi(object item)
+    {
+        var tur = item.GetType().GetProperty("DevamsizlikTuru")?.GetValue(item);
+        if (tur is DevamsizlikTuru dt)
+        {
+            return dt.ToDisplayString();
+        }
+        return "";
+    }
+
+    string GetDevamsizlikTuruBadgeClass(object item)
+    {
+        var tur = item.GetType().GetProperty("DevamsizlikTuru")?.GetValue(item);
+        if (tur is DevamsizlikTuru dt)
+        {
+            return dt.GetBadgeClass();
+        }
+        return "badge bg-light text-dark";
+    }
+
+    string GetDevamsizlikTuruIcon(object item)
+    {
+        var tur = item.GetType().GetProperty("DevamsizlikTuru")?.GetValue(item);
+        if (tur is DevamsizlikTuru dt)
+        {
+            return dt.GetIcon();
+        }
+        return "fas fa-question-circle";
+    }
+
+    string GetMazeretBadgeClass(object item)
+    {
+        var mazeretli = item.GetType().GetProperty("MazeretliMi")?.GetValue(item);
+        if (mazeretli is bool m)
+        {
+            return m ? "badge bg-success" : "badge bg-danger";
+        }
+        return "badge bg-light text-dark";
+    }
+
+    string GetMazeretText(object item)
+    {
+        var mazeretli = item.GetType().GetProperty("MazeretliMi")?.GetValue(item);
+        if (mazeretli is bool m)
+        {
+            return m ? "Mazeretli" : "Mazeretsiz";
+        }
+        return "";
+    }
+
+    string GetAciklama(object item)
+    {
+        return item.GetType().GetProperty("Aciklama")?.GetValue(item)?.ToString() ?? "";
+    }
+
+    string GetKisaAciklama(object item)
+    {
+        var aciklama = GetAciklama(item);
+        return string.IsNullOrEmpty(aciklama) ? "-" : 
+               aciklama.Length > 50 ? aciklama.Substring(0, 50) + "..." : aciklama;
+    }
+
+    string GetNot(object item)
+    {
+        return item.GetType().GetProperty("Not")?.GetValue(item)?.ToString() ?? "";
+    }
+
+    string GetKisaNot(object item)
+    {
+        var not = GetNot(item);
+        return string.IsNullOrEmpty(not) ? "-" : 
+               not.Length > 30 ? not.Substring(0, 30) + "..." : not;
+    }
+
+    string GetTip(object item)
+    {
+        return item.GetType().GetProperty("Tip")?.GetValue(item)?.ToString() ?? "";
+    }
+
+    int GetId(object item)
+    {
+        var id = item.GetType().GetProperty("Id")?.GetValue(item);
+        return id is int i ? i : 0;
+    }
+}

@@ -1,0 +1,252 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.RandevuAktarimLogDto>
+@{
+    ViewData["Title"] = "Aktarım Geçmişi";
+    var terapistId = ViewData["TerapistId"] as int?;
+    var baslangic = ViewData["Baslangic"] as DateTime?;
+    var bitis = ViewData["Bitis"] as DateTime?;
+    var terapistler = ViewData["Terapistler"] as List<dynamic>;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* İzin Aktarım Geçmişi sayfası özel stilleri */
+        .izin-aktarim-page {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: var(--space-8);
+        }
+        
+        .izin-aktarim-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .izin-aktarim-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .izin-aktarim-subtitle {
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+        }
+        
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .izin-aktarim-page {
+                padding: var(--space-4);
+            }
+            
+            .izin-aktarim-header {
+                padding: var(--space-4);
+            }
+            
+            .izin-aktarim-title {
+                font-size: var(--font-size-xl);
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid izin-aktarim-page">
+    <!-- 📊 Başlık -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="izin-aktarim-header">
+                <h1 class="izin-aktarim-title">
+                    <i class="fas fa-history"></i>
+                    Aktarım Geçmişi
+                </h1>
+                <p class="izin-aktarim-subtitle">Randevu aktarım işlemlerinin geçmişi</p>
+                <div>
+                    <a href="@Url.Action("Index", "Izin")" class="btn-professional btn-outline-primary">
+                        <i class="fas fa-arrow-left"></i>
+                        Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔍 Filtreleme Formu -->
+    <div class="professional-card">
+        <div class="professional-card-content">
+            <form method="get" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">
+                        <i class="fas fa-user-md me-1"></i>
+                        Terapist
+                    </label>
+                    <select name="terapistId" class="form-select">
+                        <option value="">Tüm Terapistler</option>
+                        @if (terapistler != null && terapistler.Any())
+                        {
+                            @foreach (var terapist in terapistler)
+                            {
+                                <option value="@terapist.Id" selected="@(terapistId == terapist.Id)">
+                                    @terapist.AdSoyad
+                                </option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="" disabled>Terapist bulunamadı</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        Başlangıç Tarihi
+                    </label>
+                    <input type="date" name="baslangic" class="form-control" 
+                           value="@(baslangic?.ToString("yyyy-MM-dd") ?? "")">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        Bitiş Tarihi
+                    </label>
+                    <input type="date" name="bitis" class="form-control" 
+                           value="@(bitis?.ToString("yyyy-MM-dd") ?? "")">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn-professional btn-primary d-block w-100">
+                        <i class="fas fa-search me-1"></i>
+                        Filtrele
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 📋 Aktarım Geçmişi Tablosu -->
+    <div class="professional-card">
+        <div class="professional-card-content">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="professional-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <i class="fas fa-hashtag me-1"></i>
+                                    Randevu ID
+                                </th>
+                                <th>
+                                    <i class="fas fa-user-md me-1"></i>
+                                    Eski Terapist
+                                </th>
+                                <th>
+                                    <i class="fas fa-user-md me-1"></i>
+                                    Yeni Terapist
+                                </th>
+                                <th>
+                                    <i class="fas fa-user me-1"></i>
+                                    Aktaran Kullanıcı
+                                </th>
+                                <th>
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Aktarım Tarihi
+                                </th>
+                                <th>
+                                    <i class="fas fa-clock me-1"></i>
+                                    Randevu Tarihi
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var log in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary">#@log.RandevuId</span>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-user-md text-warning me-1"></i>
+                                        @log.EskiTerapistAdi
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-user-md text-success me-1"></i>
+                                        @log.YeniTerapistAdi
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-user text-info me-1"></i>
+                                        @log.AktaranKullaniciAdi
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-calendar text-primary me-1"></i>
+                                        @log.AktarimTarihi.ToString("dd.MM.yyyy HH:mm")
+                                    </td>
+                                    <td>
+                                        @if (log.RandevuTarihi.HasValue)
+                                        {
+                                            <i class="fas fa-clock text-secondary me-1"></i>
+                                            @log.RandevuTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">N/A</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 📊 İstatistik -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="alert alert-info mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Toplam @Model.Count adet</strong> aktarım kaydı bulundu.
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fas fa-history"></i>
+                    <h5>Aktarım Geçmişi Bulunamadı</h5>
+                    <p>Seçilen kriterlere uygun aktarım kaydı bulunmuyor.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Form validasyonu
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const baslangic = document.querySelector('input[name="baslangic"]').value;
+                    const bitis = document.querySelector('input[name="bitis"]').value;
+                    
+                    if (baslangic && bitis) {
+                        const baslangicDate = new Date(baslangic);
+                        const bitisDate = new Date(bitis);
+                        
+                        if (baslangicDate > bitisDate) {
+                            e.preventDefault();
+                            alert('Başlangıç tarihi bitiş tarihinden sonra olamaz.');
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

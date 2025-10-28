@@ -1,0 +1,558 @@
+@model IEnumerable<RehabilitasyonRandevuSistemi.Models.EvOdevi>
+@using RehabilitasyonRandevuSistemi.Models.Enums
+
+@{
+    ViewData["Title"] = "Ev Ödevleri";
+    var tip = ViewData["Tip"] as string;
+    var terapistId = ViewData["TerapistId"] as int?;
+    var danisanId = ViewData["DanisanId"] as int?;
+    var durum = ViewData["Durum"] as OdevDurumu?;
+    var odevDurumlari = ViewData["OdevDurumlari"] as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* Ev Ödevi sayfası özel stilleri */
+        .ev-odevi-page {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: var(--space-8);
+        }
+        
+        .ev-odevi-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .ev-odevi-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .ev-odevi-subtitle {
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+        }
+        
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .ev-odevi-page {
+                padding: var(--space-4);
+            }
+            
+            .ev-odevi-header {
+                padding: var(--space-4);
+            }
+            
+            .ev-odevi-title {
+                font-size: var(--font-size-xl);
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Modern Başlık ve İstatistikler -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2.25rem;">
+                    <i class="fas fa-homework me-3"></i>
+                    Ev Ödevleri
+                </h1>
+                <p class="text-muted mb-0" style="font-size: 1.1rem; font-weight: 500;">
+                    Danışanlar için verilen ev ödevlerini yönetin
+                </p>
+            </div>
+            <div class="btn-group-modern">
+                <a href="@Url.Action("Ekle")" class="btn-modern btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Yeni Ödev Ekle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Modern İstatistik Kartları -->
+    <div class="dashboard-grid mb-5">
+        <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-1">
+            <div class="kpi-icon">
+                <i class="fas fa-homework"></i>
+            </div>
+            <div class="kpi-value">@Model.Count()</div>
+            <div class="kpi-label">Toplam Ödev</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +12%
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-2">
+            <div class="kpi-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="kpi-value">@Model.Count(o => o.Durum == OdevDurumu.Verildi)</div>
+            <div class="kpi-label">Verildi</div>
+            <div class="kpi-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    -5%
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi info animate-fade-in-up animate-stagger-3">
+            <div class="kpi-icon">
+                <i class="fas fa-upload"></i>
+            </div>
+            <div class="kpi-value">@Model.Count(o => o.Durum == OdevDurumu.TeslimEdildi)</div>
+            <div class="kpi-label">Teslim Edildi</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +8%
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi success animate-fade-in-up animate-stagger-4">
+            <div class="kpi-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="kpi-value">@Model.Count(o => o.Durum == OdevDurumu.Degerlendirildi)</div>
+            <div class="kpi-label">Değerlendirildi</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +15%
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔍 Modern Filtreleme Bölümü -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0" style="font-weight: 700; color: var(--gray-900);">
+                <i class="fas fa-filter me-2" style="color: var(--primary);"></i>
+                Filtreleme
+            </h5>
+        </div>
+        <form method="get" class="row g-4">
+            <div class="col-md-3">
+                <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Durum</label>
+                <select name="durum" class="form-select" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                    <option value="">Tüm Durumlar</option>
+                    @foreach (var d in odevDurumlari)
+                    {
+                        var isSelected = durum?.ToString() == d.Value;
+                        <option value="@d.Value" selected="@isSelected">@d.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Terapist</label>
+                <select name="terapistId" class="form-select">
+                    <option value="">Tüm Terapistler</option>
+                    @foreach (var t in Model.Where(o => o.Terapist != null).Select(o => o.Terapist!).DistinctBy(t => t.Id))
+                    {
+                        var isSelected = terapistId == t.Id;
+                        <option value="@t.Id" selected="@isSelected">@t.AdSoyad</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Danışan</label>
+                <select name="danisanId" class="form-select">
+                    <option value="">Tüm Danışanlar</option>
+                    @foreach (var d in Model.Where(o => o.Danisan != null).Select(o => o.Danisan!).DistinctBy(d => d.Id))
+                    {
+                        var isSelected = danisanId == d.Id;
+                        <option value="@d.Id" selected="@isSelected">@d.AdSoyad</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn-professional btn-primary">
+                        <i class="fas fa-search"></i>
+                        Filtrele
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn-professional btn-outline-primary">
+                        <i class="fas fa-times"></i>
+                        Temizle
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 📋 Ev Ödevleri Tablosu -->
+    <div class="table-container">
+        <div class="table-header">
+            <h5 class="table-title">
+                <i class="fas fa-list"></i>
+                Ev Ödevleri Listesi
+            </h5>
+            <div class="d-flex gap-2">
+                <a href="@Url.Action("Ekle")" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus me-1"></i>
+                    Yeni Ödev Ekle
+                </a>
+                <a href="@Url.Action("Istatistikler")" class="btn btn-outline-info btn-sm">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    İstatistikler
+                </a>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Ödev Başlığı</th>
+                        <th>Terapist</th>
+                        <th>Danışan</th>
+                        <th>Veriliş Tarihi</th>
+                        <th>Durum</th>
+                        <th>Dosya</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var odev in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">@odev.Baslik</div>
+                                    <small class="text-muted">@(odev.Aciklama.Length > 50 ? odev.Aciklama.Substring(0, 50) + "..." : odev.Aciklama)</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user-md text-primary me-2"></i>
+                                        @odev.TerapistAdi
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user text-info me-2"></i>
+                                        @odev.DanisanAdi
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="text-nowrap">
+                                        <i class="fas fa-calendar text-secondary me-1"></i>
+                                        @odev.VerilisTarihi.ToString("dd.MM.yyyy")
+                                    </div>
+                                    @if (odev.TeslimTarihi.HasValue)
+                                    {
+                                        <small class="text-muted d-block">
+                                            <i class="fas fa-check text-success me-1"></i>
+                                            Teslim: @odev.TeslimTarihi.Value.ToString("dd.MM.yyyy")
+                                        </small>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="status-badge status-@odev.Durum.ToString().ToLower().Replace("durumu", "")">
+                                        <i class="fas @odev.DurumIcon me-1"></i>
+                                        @odev.DurumAdi
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (odev.DosyalarVarMi)
+                                    {
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-files text-primary me-2"></i>
+                                            <div>
+                                                <div class="fw-bold">@odev.AktifDosyaSayisi dosya</div>
+                                                <small class="text-muted">Çoklu dosya</small>
+                                            </div>
+                                        </div>
+                                    }
+                                    else if (odev.DosyaVarMi)
+                                    {
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas @odev.DosyaIcon text-primary me-2"></i>
+                                            <div>
+                                                <div class="fw-bold">@odev.DosyaAdi</div>
+                                                <small class="text-muted">@odev.DosyaBoyutuFormatli</small>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            <i class="fas fa-file-slash me-1"></i>
+                                            Dosya Yok
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="@Url.Action("Detay", new { id = odev.Id })" class="btn btn-outline-primary" title="Detay">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Duzenle", new { id = odev.Id })" class="btn btn-outline-warning" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        @if (odev.DosyalarVarMi || odev.DosyaVarMi)
+                                        {
+                                            <a href="@Url.Action("DosyaIndir", new { id = odev.Id })" class="btn btn-outline-info" title="Dosya İndir">
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                        }
+                                        <button type="button" class="btn btn-outline-danger" onclick="silOdev(@odev.Id)" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <div class="text-muted">
+                                    <i class="fas fa-homework fa-3x mb-3"></i>
+                                    <h5>Henüz ev ödevi bulunmuyor</h5>
+                                    <p class="mb-3">İlk ev ödevinizi eklemek için aşağıdaki butonu kullanın.</p>
+                                    <a href="@Url.Action("Ekle")" class="btn btn-primary">
+                                        <i class="fas fa-plus me-1"></i>
+                                        İlk Ödevi Ekle
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🎯 Modern JavaScript with better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize animations
+            initializeAnimations();
+            
+            // Initialize keyboard navigation
+            initializeKeyboardNavigation();
+            
+            // Initialize loading states
+            initializeLoadingStates();
+        });
+
+        // 🎨 Animation Initialization
+        function initializeAnimations() {
+            // Animate dashboard cards on load
+            const cards = document.querySelectorAll('.dashboard-kpi');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Animate table rows
+            const tableRows = document.querySelectorAll('.table tbody tr');
+            tableRows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    row.style.transition = 'all 0.4s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateX(0)';
+                }, index * 50);
+            });
+        }
+
+        // ⌨️ Keyboard Navigation
+        function initializeKeyboardNavigation() {
+            document.addEventListener('keydown', function(e) {
+                // Escape key to close modals
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+                
+                // Enter key on buttons
+                if (e.key === 'Enter' && e.target.classList.contains('btn')) {
+                    e.target.click();
+                }
+                
+                // Arrow keys for table navigation
+                if (e.target.tagName === 'TD') {
+                    const table = e.target.closest('table');
+                    const rows = Array.from(table.querySelectorAll('tbody tr'));
+                    const currentRow = e.target.closest('tr');
+                    const currentIndex = rows.indexOf(currentRow);
+                    
+                    if (e.key === 'ArrowDown' && currentIndex < rows.length - 1) {
+                        rows[currentIndex + 1].focus();
+                    } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+                        rows[currentIndex - 1].focus();
+                    }
+                }
+            });
+        }
+
+        // 🔄 Loading States
+        function initializeLoadingStates() {
+            // Add loading state to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.type === 'submit' || this.classList.contains('btn-primary')) {
+                        showLoading(this);
+                    }
+                });
+            });
+        }
+
+        // 📤 Show Loading State
+        function showLoading(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Yükleniyor...';
+            button.disabled = true;
+            
+            // Re-enable after 3 seconds (fallback)
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 3000);
+        }
+
+        // 🎨 Show Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Show toast
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // 🗑️ Delete Homework with Confirmation
+        function silOdev(id) {
+            // Create modern confirmation modal
+            const modal = document.createElement('div');
+            modal.className = 'modal fade show';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Ödev Silme Onayı
+                            </h5>
+                            <button type="button" class="btn-close" onclick="this.closest('.modal').remove()"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Bu ev ödevini kalıcı olarak silmek istediğinizden emin misiniz?</p>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Bu işlem geri alınamaz!
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" onclick="this.closest('.modal').remove()">
+                                <i class="fas fa-times me-1"></i>
+                                İptal
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="confirmDelete(${id}, this.closest('.modal'))">
+                                <i class="fas fa-trash me-1"></i>
+                                Sil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            document.body.classList.add('modal-open');
+        }
+
+        // ✅ Confirm Delete
+        function confirmDelete(id, modal) {
+            showLoading(modal.querySelector('.btn-danger'));
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("Sil")';
+            
+            const token = document.createElement('input');
+            token.type = 'hidden';
+            token.name = '__RequestVerificationToken';
+            token.value = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            
+            const idInput = document.createElement('input');
+            idInput.type = 'hidden';
+            idInput.name = 'id';
+            idInput.value = id;
+            
+            form.appendChild(token);
+            form.appendChild(idInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // 🔄 Close All Modals
+        function closeAllModals() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => modal.remove());
+            document.body.classList.remove('modal-open');
+        }
+
+        // 📱 Mobile Optimizations
+        if (window.innerWidth <= 768) {
+            // Add mobile-specific optimizations
+            document.body.classList.add('mobile-view');
+        }
+
+        // 🎯 Performance Optimizations
+        // Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+}

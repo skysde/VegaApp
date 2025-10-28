@@ -1,0 +1,186 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanRaporViewModel
+
+@{
+    ViewData["Title"] = "Danışan Raporu";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid">
+    <!-- 🎨 Modern Page Header -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2.25rem;">
+                    <i class="fas fa-users me-3"></i>
+                    Danışan Raporu
+                </h1>
+                <p class="mb-0" style="color: var(--gray-600); font-size: 1.1rem; font-weight: 500;">
+                    @Model.BaslangicTarihi.ToString("dd.MM.yyyy") - @Model.BitisTarihi.ToString("dd.MM.yyyy")
+                </p>
+            </div>
+            <div class="btn-group-modern">
+                <a href="@Url.Action("ExportDanisanExcel", new { 
+                    baslangicTarihi = Model.BaslangicTarihi, 
+                    bitisTarihi = Model.BitisTarihi,
+                    aktifMi = ViewContext.HttpContext.Request.Query["aktifMi"]
+                })" class="btn-modern btn-success">
+                    <i class="fas fa-file-excel"></i>
+                    Excel Export
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎨 Modern Filter Section -->
+    <div class="card-modern mb-4 animate-fade-in-up animate-stagger-1">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                <i class="fas fa-filter"></i>
+            </div>
+            <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Filtreler</h3>
+        </div>
+        <form method="get">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Başlangıç Tarihi</label>
+                    <input type="date" name="baslangicTarihi" class="form-control" value="@Model.BaslangicTarihi.ToString("yyyy-MM-dd")" 
+                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Bitiş Tarihi</label>
+                    <input type="date" name="bitisTarihi" class="form-control" value="@Model.BitisTarihi.ToString("yyyy-MM-dd")" 
+                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">Durum</label>
+                    <select name="aktifMi" class="form-select" 
+                            style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <option value="">Tümü</option>
+            <option value="true" selected="@(ViewContext.HttpContext.Request.Query["aktifMi"].ToString() == "true")">Aktif</option>
+            <option value="false" selected="@(ViewContext.HttpContext.Request.Query["aktifMi"].ToString() == "false")">Pasif</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="btn-group-modern">
+                        <button type="submit" class="btn-modern btn-primary">
+                            <i class="fas fa-filter"></i>
+                            Filtrele
+                        </button>
+                        <a href="@Url.Action("DanisanRaporu")" class="btn-modern btn-outline-secondary">
+                            <i class="fas fa-refresh"></i>
+                            Temizle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 🎨 Modern Summary Cards -->
+    <div class="dashboard-grid mb-4">
+        <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-2">
+            <div class="kpi-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-value">@Model.ToplamDanisan</div>
+                <div class="kpi-label">Toplam Danışan</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi success animate-fade-in-up animate-stagger-3">
+            <div class="kpi-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-value">@Model.AktifDanisan</div>
+                <div class="kpi-label">Aktif Danışan</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-4">
+            <div class="kpi-icon">
+                <i class="fas fa-user-times"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-value">@(Model.ToplamDanisan - Model.AktifDanisan)</div>
+                <div class="kpi-label">Pasif Danışan</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎨 Modern Client List -->
+    <div class="card-modern animate-fade-in-up animate-stagger-5">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="kpi-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                <i class="fas fa-list"></i>
+            </div>
+            <h3 class="mb-0" style="font-weight: 700; color: var(--gray-900);">Danışan Listesi</h3>
+        </div>
+        @if (Model.Danisanlar.Any())
+        {
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Telefon</th>
+                            <th>E-posta</th>
+                            <th>Doğum Tarihi</th>
+                            <th>Durum</th>
+                            <th>Kayıt Tarihi</th>
+                            <th>Son Randevu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var danisan in Model.Danisanlar)
+                        {
+                            <tr>
+                                <td>
+                                    <div>
+                                        <strong style="color: var(--gray-900);">@danisan.AdSoyad</strong>
+                                        @if (!string.IsNullOrEmpty(danisan.TcKimlikNo))
+                                        {
+                                            <br><small style="color: var(--gray-500);">TC: @danisan.TcKimlikNo</small>
+                                        }
+                                    </div>
+                                </td>
+                                <td>@danisan.Telefon</td>
+                                <td>@danisan.Email</td>
+                                <td>@danisan.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                                <td>
+                                    @if (danisan.AktifMi)
+                                    {
+                                        <span class="status-modern success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-modern secondary">Pasif</span>
+                                    }
+                                </td>
+                                <td>@danisan.OlusturmaTarihi.ToString("dd.MM.yyyy")</td>
+                                <td>
+                                    <span style="color: var(--gray-400);">-</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-user-times" style="font-size: 3rem; color: var(--gray-300); margin-bottom: 1rem;"></i>
+                <h4 style="color: var(--gray-600); margin-bottom: 0.5rem;">Danışan bulunamadı</h4>
+                <p style="color: var(--gray-500);">Seçilen kriterlere uygun danışan bulunmamaktadır.</p>
+            </div>
+        }
+    </div>
+</div>
+

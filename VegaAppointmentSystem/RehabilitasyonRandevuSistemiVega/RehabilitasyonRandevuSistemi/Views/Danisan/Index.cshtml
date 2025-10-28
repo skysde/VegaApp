@@ -1,0 +1,470 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.DanisanViewModel>
+
+@{
+    ViewData["Title"] = "Danışanlar";
+    var aktifDanisanlar = Model.Where(d => d.AktifMi && !d.KurumdanAyrildiMi).Count();
+    var pasifDanisanlar = Model.Where(d => !d.AktifMi).Count();
+    var yeniDanisanlar = Model.Where(d => d.OlusturmaTarihi >= DateTime.Today.AddDays(-30)).Count();
+}
+
+@Html.AntiForgeryToken()
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-value">@Model.Count</div>
+                <div class="kpi-label">Toplam Danışan</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +5%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="kpi-value">@aktifDanisanlar</div>
+                <div class="kpi-label">Aktif Danışan</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +8%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div class="kpi-value">@pasifDanisanlar</div>
+                <div class="kpi-label">Pasif Danışan</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    -2%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi info">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="kpi-value">@yeniDanisanlar</div>
+                <div class="kpi-label">Son 30 Gün</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +12%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Modern Başlık ve Butonlar -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="display-6 fw-bold text-gradient-primary mb-2">👥 Danışanlar</h1>
+                <p class="text-muted mb-0">Tüm danışanlarınızı görüntüleyin ve yönetin</p>
+            </div>
+            <div class="btn-group-modern">
+                <a asp-action="Ekle" class="btn-modern btn-primary">
+                    <i class="fas fa-plus me-2"></i>Yeni Danışan
+                </a>
+                <a asp-controller="KurumdanAyrilanlar" asp-action="Index" class="btn-modern btn-danger">
+                    <i class="fas fa-user-times me-2"></i>Kurumdan Ayrılanlar
+                </a>
+            </div>
+        </div>
+
+        <!-- 🏷️ Modern Randevu Türü Sekmeleri -->
+        <div class="mb-4">
+            <div class="btn-group w-100" role="group" aria-label="Randevu türü filtreleri">
+                <button type="button" class="btn btn-outline-primary @(ViewData["RandevuTuru"] == null ? "active" : "")" 
+                        onclick="filterByRandevuTuru('')">
+                    <i class="fas fa-users me-2"></i>
+                    Tümü (@Model.Count)
+                </button>
+                <button type="button" class="btn btn-outline-primary @(ViewData["RandevuTuru"]?.ToString() == "1" ? "active" : "")" 
+                        onclick="filterByRandevuTuru('1')">
+                    <i class="fas fa-clipboard-list me-2"></i>
+                    Değerlendirme (@Model.Count(d => d.VarsayilanRandevuTuru == RehabilitasyonRandevuSistemi.Models.Enums.RandevuTuru.Degerlendirme))
+                </button>
+                <button type="button" class="btn btn-outline-primary @(ViewData["RandevuTuru"]?.ToString() == "2" ? "active" : "")" 
+                        onclick="filterByRandevuTuru('2')">
+                    <i class="fas fa-user-check me-2"></i>
+                    Devamlı Takip (@Model.Count(d => d.VarsayilanRandevuTuru == RehabilitasyonRandevuSistemi.Models.Enums.RandevuTuru.DevamliTakip))
+                </button>
+            </div>
+        </div>
+
+        <!-- 🔍 Modern Arama ve Filtreler -->
+        <div class="card-modern mb-4 animate-fade-in-up">
+            <div class="card-header d-flex align-items-center">
+                <i class="kpi-icon me-3">
+                    <i class="fas fa-search"></i>
+                </i>
+                <h5 class="mb-0 fw-bold">Arama ve Filtreler</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <input type="hidden" name="randevuTuru" id="randevuTuruFilter" value="@ViewData["RandevuTuru"]" />
+                    <div class="col-lg-6 col-md-6">
+                        <label for="arama" class="form-label fw-bold">🔍 Arama</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input name="arama" type="text" class="form-control" id="arama" 
+                                   placeholder="Ad Soyad, telefon veya adres ara..." 
+                                   value="@Context.Request.Query["arama"]" 
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <label for="aktifMi" class="form-label fw-bold">📊 Durum</label>
+                        <select class="form-select" id="aktifMi" name="aktifMi" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            <option value="true" selected="@(Context.Request.Query["aktifMi"] == "true")">Aktif</option>
+                            <option value="false" selected="@(Context.Request.Query["aktifMi"] == "false")">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <label for="cinsiyet" class="form-label fw-bold">👤 Cinsiyet</label>
+                        <select class="form-select" id="cinsiyet" name="cinsiyet" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            <option value="0" selected="@(Context.Request.Query["cinsiyet"] == "0")">Erkek</option>
+                            <option value="1" selected="@(Context.Request.Query["cinsiyet"] == "1")">Kadın</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="btn-group-modern">
+                            <button class="btn-modern btn-primary" type="submit">
+                                <i class="fas fa-search me-2"></i>Ara
+                            </button>
+                            <a href="@Url.Action("Index", "Danisan")" class="btn-modern btn-secondary">
+                                <i class="fas fa-eraser me-2"></i>Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- 📊 Modern Filtre Özeti -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="status-modern status-primary">
+                    <span class="status-dot"></span>
+                    📊 Toplam: <strong>@Model.Count</strong>
+                </span>
+                <span class="status-modern status-success">
+                    <span class="status-dot"></span>
+                    ✅ Aktif: <strong>@aktifDanisanlar</strong>
+                </span>
+                <span class="status-modern status-warning">
+                    <span class="status-dot"></span>
+                    ❌ Pasif: <strong>@pasifDanisanlar</strong>
+                </span>
+                @if (!string.IsNullOrEmpty(Context.Request.Query["arama"]))
+                {
+                    <span class="status-modern status-info">
+                        <span class="status-dot"></span>
+                        🔍 Arama: <strong>"@Context.Request.Query["arama"]"</strong>
+                    </span>
+                }
+                @if (ViewData["RandevuTuru"] != null)
+                {
+                    <span class="status-modern status-secondary">
+                        <span class="status-dot"></span>
+                        🏷️ Tür: <strong>@((ViewData["RandevuTuru"]?.ToString() ?? "") == "1" ? "Değerlendirme" : "Devamlı Takip")</strong>
+                    </span>
+                }
+                @if (ViewData["AktifMi"] != null)
+                {
+                    <span class="status-modern status-info">
+                        <span class="status-dot"></span>
+                        📊 Durum: <strong>@((ViewData["AktifMi"]?.ToString() ?? "") == "True" ? "Aktif" : "Pasif")</strong>
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- 📋 Modern Danışan Tablosu -->
+        @if (Model.Any())
+        {
+            <div class="card-modern animate-fade-in-up">
+                <div class="card-header d-flex align-items-center">
+                    <i class="kpi-icon me-3">
+                        <i class="fas fa-users"></i>
+                    </i>
+                    <h5 class="mb-0 fw-bold">Danışan Listesi</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="data-table" id="danisanTable">
+                            <thead>
+                                <tr>
+                                    <th>👤 Ad Soyad</th>
+                                    <th>📞 Telefon</th>
+                                    <th>📊 Durum</th>
+                                    <th>⚙️ İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var d in Model)
+                                {
+                                    var yas = DateTime.Today.Year - d.DogumTarihi.Year;
+                                    if (d.DogumTarihi > DateTime.Today.AddYears(-yas)) yas--;
+                                    
+                                    <tr class="@(d.DegerlendirmeDanisaniMi ? "evaluation-client-row" : "")">
+                                        <!-- 👤 Ad Soyad -->
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <div class="fw-bold">@d.AdSoyad</div>
+                                                    <small class="text-muted">@yas yaşında</small>
+                                                    <br>
+                                                    <span class="@d.RandevuTuruBadge">
+                                                        <i class="@d.RandevuTuruIcon me-1"></i>
+                                                        @d.RandevuTuruText
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        
+                                        <!-- 📞 Telefon -->
+                                        <td>
+                                            <div class="fw-bold">@d.Telefon</div>
+                                            @if (!string.IsNullOrEmpty(d.Email))
+                                            {
+                                                <small class="text-muted">@d.Email</small>
+                                            }
+                                        </td>
+                                        
+                                        <!-- 📊 Durum -->
+                                        <td>
+                                            @if (d.AktifMi)
+                                            {
+                                                <span class="status-modern status-success">
+                                                    <span class="status-dot"></span>✅ Aktif
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-modern status-warning">
+                                                    <span class="status-dot"></span>❌ Pasif
+                                                </span>
+                                            }
+                                            @if (d.KurumdanAyrildiMi)
+                                            {
+                                                <br><span class="badge bg-danger">Kurumdan Ayrıldı</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="@Url.Action("Detay", "Danisan", new { id = d.Id })" 
+                                                   class="btn-modern btn-outline-primary" title="Detay">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="@Url.Action("Duzenle", "Danisan", new { id = d.Id })" 
+                                                   class="btn-modern btn-outline-warning" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                
+                                                <!-- 🆕 Devamlı Danışan Yap Butonu -->
+                                                @if (d.DegerlendirmeDanisaniMi)
+                                                {
+                                                    <button type="button" 
+                                                            class="btn-modern btn-success" 
+                                                            onclick="devamliDanisanYap(@d.Id, '@d.AdSoyad')"
+                                                            title="Devamlı Danışan Yap">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                }
+                                                
+                                                <button type="button" class="btn-modern btn-outline-danger" 
+                                                        onclick="danisanSil(@d.Id, '@d.AdSoyad')" title="Sil">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Modern Boş Durum -->
+            <div class="card-modern text-center animate-fade-in-up">
+                <div class="card-body py-5">
+                    <i class="fas fa-users display-1 text-muted mb-4"></i>
+                    <h4 class="fw-bold mb-3">Henüz kayıtlı danışan bulunmamaktadır</h4>
+                    <p class="text-muted mb-4">Yeni danışan eklemek için yukarıdaki "Yeni Danışan" butonunu kullanın.</p>
+                    <div class="btn-group-modern">
+                        <a asp-action="Ekle" class="btn-modern btn-primary">
+                            <i class="fas fa-plus me-2"></i>İlk Danışanı Ekle
+                        </a>
+                        <a asp-controller="KurumdanAyrilanlar" asp-action="Index" class="btn-modern btn-danger">
+                            <i class="fas fa-user-times me-2"></i>Kurumdan Ayrılanlar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🔍 Arama kutusuna otomatik odaklanma
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('arama');
+            if (searchInput && !searchInput.value) {
+                searchInput.focus();
+            }
+
+            // Tablo satırlarına hover efekti
+            const tableRows = document.querySelectorAll('#danisanTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+
+        // 🗑️ Danışan silme fonksiyonu
+        function danisanSil(id, adSoyad) {
+            if (confirm(`"${adSoyad}" adlı danışanı silmek istediğinizden emin misiniz?`)) {
+                fetch(`/Danisan/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Danışan silinirken bir hata oluştu: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+
+        // 🔍 Randevu türü filtreleme
+        function filterByRandevuTuru(tip) {
+            const url = new URL(window.location);
+            
+            if (tip) {
+                url.searchParams.set('randevuTuru', tip);
+            } else {
+                url.searchParams.delete('randevuTuru');
+            }
+            
+            url.searchParams.set('page', '1'); // İlk sayfaya dön
+            window.location = url;
+        }
+        
+        // 🔄 Devamlı danışana dönüştürme
+        function devamliDanisanYap(id, adSoyad) {
+            if (!confirm(`"${adSoyad}" adlı danışanı devamlı danışana dönüştürmek istediğinizden emin misiniz?`)) {
+                return;
+            }
+            
+            const tokenElement = document.querySelector('[name="__RequestVerificationToken"]');
+            if (!tokenElement) {
+                alert('❌ CSRF Token bulunamadı. Sayfayı yenileyin.');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('__RequestVerificationToken', tokenElement.value);
+            
+            console.log('Danışan ID:', id);
+            
+            fetch(`/Danisan/DevamliDanisanYap/${id}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data.success) {
+                    // ✅ Başarılı mesajı
+                    alert('✅ ' + data.message);
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    // ❌ Hata mesajı
+                    alert('❌ ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Hata:', error);
+                // 🔍 Detaylı hata mesajı
+                if (error.message.includes('400')) {
+                    alert('❌ Geçersiz istek. Lütfen sayfayı yenileyin.');
+                } else if (error.message.includes('401')) {
+                    alert('❌ Yetkiniz yok. Lütfen giriş yapın.');
+                } else if (error.message.includes('403')) {
+                    alert('❌ Bu işlem için yetkiniz yok.');
+                } else if (error.message.includes('500')) {
+                    alert('❌ Sunucu hatası. Lütfen daha sonra tekrar deneyin.');
+                } else {
+                    alert('❌ Bir hata oluştu: ' + error.message);
+                }
+            });
+        }
+
+        // 🏷️ Randevu türü filtreleme fonksiyonu
+        function filterByRandevuTuru(tip) {
+            const url = new URL(window.location);
+            
+            if (tip) {
+                url.searchParams.set('randevuTuru', tip);
+            } else {
+                url.searchParams.delete('randevuTuru');
+            }
+            
+            // Sayfa numarasını sıfırla
+            url.searchParams.set('page', '1');
+            
+            // Yönlendir
+            window.location = url;
+        }
+    </script>
+}

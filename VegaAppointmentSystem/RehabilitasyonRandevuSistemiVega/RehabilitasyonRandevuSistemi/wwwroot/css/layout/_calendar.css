@@ -1,0 +1,250 @@
+/* 📅 Calendar Layout */
+.takvim-container {
+  min-height: calc(100vh - 200px);
+  padding: var(--spacing-lg);
+}
+
+.takvim-tablosu {
+  font-size: var(--font-size-sm);
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* takvim-hucre - KALDIRILDI: calendar-views.css'de zaten var */
+
+/* 🎯 Calendar Navigation */
+.hafta-navigation {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.hafta-navigation .btn {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--white);
+  background-color: transparent;
+}
+
+.hafta-navigation .btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 📅 Appointment Cards */
+.randevu-kart {
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+  min-height: 32px;
+  margin-bottom: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background-color: var(--primary-color);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.randevu-kart:hover {
+  transform: scale(1.02);
+  z-index: var(--z-dropdown);
+  box-shadow: var(--shadow-lg);
+}
+
+.randevu-kart:active {
+  cursor: grabbing;
+}
+
+/* 🎨 Appointment Variants */
+.randevu-kart.grup-seansi {
+  border-left: var(--border-width-normal) solid var(--warning-color);
+  background-color: var(--warning-color);
+  color: var(--gray-800);
+}
+
+.randevu-kart.iptal-edildi {
+  opacity: 0.6;
+  text-decoration: line-through;
+  background-color: var(--gray-500);
+}
+
+.randevu-kart.tamamlandi {
+  border-left: var(--border-width-normal) solid var(--success-color);
+  background-color: var(--success-color);
+}
+
+/* 🔄 Drag & Drop States */
+.randevu-kart.sortable-chosen {
+  opacity: 0.8;
+  transform: scale(1.02);
+  z-index: var(--z-modal);
+  box-shadow: var(--shadow-xl);
+}
+
+.randevu-kart.sortable-ghost {
+  opacity: 0.4;
+  background: var(--gray-100) !important;
+  border: var(--border-width-normal) dashed var(--gray-500);
+}
+
+.takvim-hucre.drop-zone-active {
+  background-color: rgba(40, 167, 69, 0.1) !important;
+  border: var(--border-width-normal) dashed var(--success-color) !important;
+  animation: pulse-green 1s infinite;
+}
+
+.takvim-hucre.drop-zone-invalid {
+  background-color: rgba(220, 53, 69, 0.1) !important;
+  border: var(--border-width-normal) dashed var(--danger-color) !important;
+  animation: pulse-red 1s infinite;
+}
+
+@keyframes pulse-green {
+  0% { background-color: rgba(40, 167, 69, 0.1); }
+  50% { background-color: rgba(40, 167, 69, 0.2); }
+  100% { background-color: rgba(40, 167, 69, 0.1); }
+}
+
+@keyframes pulse-red {
+  0% { background-color: rgba(220, 53, 69, 0.1); }
+  50% { background-color: rgba(220, 53, 69, 0.2); }
+  100% { background-color: rgba(220, 53, 69, 0.1); }
+}
+
+/* 🔧 Appointment Controls */
+.randevu-resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  cursor: ns-resize;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--gray-600);
+}
+
+.randevu-kart:hover .randevu-resize-handle {
+  opacity: 1;
+}
+
+.randevu-resize-handle:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.2);
+}
+
+/* ⚠️ Conflict Warnings */
+.cakisma-uyarisi {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: var(--border-width-normal) solid var(--danger-color);
+  border-radius: var(--border-radius-sm);
+  background: rgba(220, 53, 69, 0.1);
+  animation: flash-warning 2s infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes flash-warning {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.conflict-warning {
+  animation: conflict-flash 2s ease-in-out;
+  border: var(--border-width-normal) solid var(--danger-color) !important;
+  background: rgba(220, 53, 69, 0.1) !important;
+}
+
+@keyframes conflict-flash {
+  0%, 100% { 
+    border-color: var(--danger-color); 
+    background: rgba(220, 53, 69, 0.1);
+  }
+  25% { 
+    border-color: #ff6b8a; 
+    background: rgba(220, 53, 69, 0.2);
+  }
+  50% { 
+    border-color: var(--danger-color); 
+    background: rgba(220, 53, 69, 0.3);
+  }
+  75% { 
+    border-color: #ff6b8a; 
+    background: rgba(220, 53, 69, 0.2);
+  }
+}
+
+/* 📱 Responsive Calendar */
+@media (max-width: 768px) {
+  .takvim-container {
+    padding: var(--spacing-sm);
+  }
+  
+  .takvim-tablosu {
+    font-size: var(--font-size-xs);
+  }
+  
+  .randevu-kart {
+    font-size: var(--font-size-xs);
+    min-height: 24px;
+    padding: var(--spacing-xs);
+  }
+  
+  /* takvim-hucre - KALDIRILDI: calendar-views.css'de zaten var */
+  
+  .randevu-resize-handle {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .takvim-tablosu {
+    font-size: var(--font-size-xs);
+  }
+  
+  .randevu-kart {
+    font-size: var(--font-size-xs);
+    min-height: 20px;
+  }
+  
+  /* takvim-hucre - KALDIRILDI: calendar-views.css'de zaten var */
+}
+
+/* 🌙 Dark Mode Calendar */
+[data-bs-theme="dark"] .takvim-tablosu {
+  background-color: var(--gray-800);
+}
+
+/* Dark mode takvim-hucre - KALDIRILDI: calendar-views.css'de zaten var */
+
+[data-bs-theme="dark"] .randevu-kart {
+  background-color: var(--gray-700);
+  color: var(--gray-100);
+}
+
+[data-bs-theme="dark"] .randevu-kart.sortable-ghost {
+  background: var(--gray-700) !important;
+  border-color: var(--gray-500);
+} 

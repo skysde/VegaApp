@@ -1,0 +1,675 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DoktorRaporuDetayViewModel
+@using RehabilitasyonRandevuSistemi.Models.Enums
+@{
+    ViewData["Title"] = "Doktor Raporu Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        /* 🎨 Professional Corporate Color Palette */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .content-section .section-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .content-section .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #495057;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-section .section-title i {
+            margin-right: 0.5rem;
+            color: #6c757d;
+        }
+        
+        .content-section .section-body {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .border {
+            border: 1px solid #dee2e6 !important;
+        }
+        
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        .bg-success.bg-opacity-10 {
+            background-color: rgba(40, 167, 69, 0.1) !important;
+        }
+        
+        .bg-warning.bg-opacity-10 {
+            background-color: rgba(255, 193, 7, 0.1) !important;
+        }
+        
+        .bg-primary.bg-opacity-10 {
+            background-color: rgba(74, 144, 226, 0.1) !important;
+        }
+        
+        .bg-info.bg-opacity-10 {
+            background-color: rgba(23, 162, 184, 0.1) !important;
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📋 Başlık ve İşlemler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-file-medical-alt"></i>
+                        Doktor Raporu Detayı
+                    </div>
+                    <div>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Geri Dön
+                        </a>
+                        
+                        @if (Model.RaporDuzenlenebilirMi)
+                        {
+                            <a href="@Url.Action("Duzenle", new { id = Model.Id })" class="btn btn-warning ms-2">
+                                <i class="fas fa-edit me-1"></i>
+                                Düzenle
+                            </a>
+                        }
+                        
+                        
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="text-muted mb-0">@Model.RaporNumarasi - @Model.DanisanAdi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📄 Rapor İçeriği -->
+    <div id="rapor-icerik">
+        <!-- 📊 Rapor Durumu ve Bilgileri -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Rapor Bilgileri
+                    </div>
+                </div>
+                <div class="section-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Rapor Numarası:</strong><br>
+                            <span class="text-primary">@Model.RaporNumarasi</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Rapor Tarihi:</strong><br>
+                            <span>@Model.RaporTarihi.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Rapor Türü:</strong><br>
+                            <span>@Model.RaporTuru</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Durum:</strong><br>
+                            <span class="badge bg-@Model.RaporDurumuRenk fs-6">
+                                <i class="fas fa-@Model.RaporDurumuIcon me-1"></i>
+                                @Model.RaporDurumuAdi
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- 👤 Danışan Bilgileri -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-user me-2"></i>
+                        Danışan Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <strong>Ad Soyad:</strong><br>
+                            <span class="text-primary fs-5">@Model.DanisanAdi</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Doğum Tarihi:</strong><br>
+                            <span>@(Model.DanisanDogumTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Cinsiyet:</strong><br>
+                            <span>@(Model.DanisanCinsiyet ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>TC Kimlik No:</strong><br>
+                            <span>@(Model.DanisanTcKimlikNo ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Yaş:</strong><br>
+                            <span>@Model.DanisanYasi yaşında</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Anne Adı:</strong><br>
+                            <span>@(Model.DanisanAnneAdi ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Baba Adı:</strong><br>
+                            <span>@(Model.DanisanBabaAdi ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Veli Adı:</strong><br>
+                            <span>@(Model.DanisanVeliAdi ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Veli Telefonu:</strong><br>
+                            <span>@(Model.DanisanTelefon ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Adres:</strong><br>
+                            <span>@(Model.DanisanAdres ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👨‍⚕️ Terapist Bilgileri -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-user-md me-2"></i>
+                        Terapist Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <strong>Ad Soyad:</strong><br>
+                            <span class="text-success fs-5">@Model.TerapistAdi</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Uzmanlık Alanı:</strong><br>
+                            <span>@(Model.TerapistUzmanlikAlani ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Telefon:</strong><br>
+                            <span>@(Model.TerapistTelefon ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>E-posta:</strong><br>
+                            <span>@(Model.TerapistEmail ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👨‍⚕️ Doktor Bilgileri -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-user-md me-2"></i>
+                        Doktor Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <strong>Doktor Adı:</strong><br>
+                            <span class="text-info fs-5">@(Model.DoktorAdi ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Sicil No:</strong><br>
+                            <span>@(Model.DoktorSicilNo ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Uzmanlık Alanı:</strong><br>
+                            <span>@(Model.DoktorUzmanlik ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Hastane/Kurum:</strong><br>
+                            <span>@(Model.DoktorKurum ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>İmza Tarihi:</strong><br>
+                            <span>@(Model.DoktorImzaTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏥 Tıbbi Bilgiler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-stethoscope me-2"></i>
+                        Tıbbi Bilgiler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Ana Tanı:</strong><br>
+                            <span class="text-primary">@Model.AnaTani</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Tanı Tarihi:</strong><br>
+                            <span>@(Model.TaniTarihi?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Engel Oranı:</strong><br>
+                            <span>@(Model.EngelOrani?.ToString() + "%" ?? "Belirtilmemiş")</span>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <strong>Tanı Detayları:</strong><br>
+                            <div class="border rounded p-3 bg-light">
+                                @(Model.TaniDetaylari ?? "Belirtilmemiş")
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <strong>Engel Türü:</strong><br>
+                            <span>@(Model.EngelTuru ?? "Belirtilmemiş")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏥 Rehabilitasyon Süreci -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-heartbeat me-2"></i>
+                        Rehabilitasyon Süreci
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Başlangıç Tarihi:</strong><br>
+                            <span>@Model.RehabilitasyonBaslangicTarihi.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Bitiş Tarihi:</strong><br>
+                            <span>@(Model.RehabilitasyonBitisTarihi?.ToString("dd.MM.yyyy") ?? "Devam ediyor")</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Süre:</strong><br>
+                            <span class="text-info">@Model.RehabilitasyonSuresi</span>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <strong>Uygulanan Terapiler:</strong><br>
+                            <div class="border rounded p-3 bg-light">
+                                @(Model.UygulananTerapiler ?? "Belirtilmemiş")
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <strong>Seans Sayısı ve Sıklığı:</strong><br>
+                            <div class="border rounded p-3 bg-light">
+                                @(Model.SeansSayisiVeSikligi ?? "Belirtilmemiş")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Mevcut Durum -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Mevcut Durum Değerlendirmesi
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-3 bg-light">
+                        @Model.MevcutDurumDegerlendirmesi
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.GelisimAlanlari))
+                    {
+                        <div class="mt-3">
+                            <strong>Gelişim Alanları:</strong><br>
+                            <div class="border rounded p-3 bg-success bg-opacity-10">
+                                @Model.GelisimAlanlari
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(Model.ZorlukAlanlari))
+                    {
+                        <div class="mt-3">
+                            <strong>Zorluk Alanları:</strong><br>
+                            <div class="border rounded p-3 bg-warning bg-opacity-10">
+                                @Model.ZorlukAlanlari
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 💊 İlaç ve Tedavi Bilgileri -->
+    @if (!string.IsNullOrEmpty(Model.KullandigiIlaclar) || !string.IsNullOrEmpty(Model.DigerTedaviler))
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-pills me-2"></i>
+                            İlaç ve Tedavi Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(Model.KullandigiIlaclar))
+                        {
+                            <div class="mb-3">
+                                <strong>Kullandığı İlaçlar:</strong><br>
+                                <div class="border rounded p-3 bg-light">
+                                    @Model.KullandigiIlaclar
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!string.IsNullOrEmpty(Model.IlacDozlari))
+                        {
+                            <div class="mb-3">
+                                <strong>İlaç Dozları:</strong><br>
+                                <div class="border rounded p-3 bg-light">
+                                    @Model.IlacDozlari
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!string.IsNullOrEmpty(Model.DigerTedaviler))
+                        {
+                            <div class="mb-3">
+                                <strong>Diğer Tedaviler:</strong><br>
+                                <div class="border rounded p-3 bg-light">
+                                    @Model.DigerTedaviler
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- 🎯 Öneriler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Öneriler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Genel Öneriler:</strong><br>
+                        <div class="border rounded p-3 bg-primary bg-opacity-10">
+                            @Model.Oneriler
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.TakipOnerileri))
+                    {
+                        <div class="mb-3">
+                            <strong>Takip Önerileri:</strong><br>
+                            <div class="border rounded p-3 bg-info bg-opacity-10">
+                                @Model.TakipOnerileri
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(Model.AileOnerileri))
+                    {
+                        <div class="mb-3">
+                            <strong>Aile Önerileri:</strong><br>
+                            <div class="border rounded p-3 bg-warning bg-opacity-10">
+                                @Model.AileOnerileri
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📝 Notlar -->
+    @if (!string.IsNullOrEmpty(Model.Notlar))
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Notlar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="border rounded p-3 bg-light">
+                            @Model.Notlar
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- 📅 Sistem Bilgileri -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info me-2"></i>
+                        Sistem Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Oluşturma Tarihi:</strong><br>
+                            <span>@Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Oluşturan:</strong><br>
+                            <span>@Model.OlusturanKullaniciAdi</span>
+                        </div>
+                        @if (Model.GuncellenmeTarihi.HasValue)
+                        {
+                            <div class="col-md-3">
+                                <strong>Güncelleme Tarihi:</strong><br>
+                                <span>@Model.GuncellenmeTarihi.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Güncelleyen:</strong><br>
+                                <span>@(Model.GuncelleyenKullaniciAdi ?? "Belirtilmemiş")</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔧 Admin İşlemleri -->
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning bg-opacity-10">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-cogs me-2"></i>
+                            Admin İşlemleri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @if (Model.RaporDurumu == RaporDurumu.OnayBekliyor)
+                            {
+                                <div class="col-md-6">
+                                    <form method="post" action="@Url.Action("Onayla", new { id = Model.Id })" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-success w-100" 
+                                                onclick="return confirm('Bu raporu onaylamak istediğinizden emin misiniz?')">
+                                            <i class="fas fa-check me-1"></i>
+                                            Onayla
+                                        </button>
+                                    </form>
+                                </div>
+                                <div class="col-md-6">
+                                    <button type="button" class="btn btn-danger w-100" data-bs-toggle="modal" data-bs-target="#rejectModal">
+                                        <i class="fas fa-times me-1"></i>
+                                        Reddet
+                                    </button>
+                                </div>
+                            }
+                            else if (Model.RaporDurumu == RaporDurumu.Onaylandi)
+                            {
+                                <div class="col-md-6">
+                                    <form method="post" action="@Url.Action("Yayinla", new { id = Model.Id })" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-primary w-100" 
+                                                onclick="return confirm('Bu raporu yayınlamak istediğinizden emin misiniz?')">
+                                            <i class="fas fa-upload me-1"></i>
+                                            Yayınla
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Reddetme Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel">Raporu Reddet</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="@Url.Action("Reddet", new { id = Model.Id })">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Red Nedeni</label>
+                        <textarea class="form-control" id="reason" name="reason" rows="3" required 
+                                  placeholder="Raporun neden reddedildiğini açıklayın..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-danger">Reddet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div> <!-- Rapor İçeriği Kapanış -->
+</div>
+
+@section Scripts {
+    <script>
+        // Scripts here
+    </script>
+}

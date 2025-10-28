@@ -1,0 +1,437 @@
+@{
+    ViewData["Title"] = "📊 Devamsızlık Grafikleri";
+}
+
+@section Styles {
+    <style>
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chart-title i {
+            margin-right: 0.5rem;
+            color: #6c757d;
+        }
+        
+        .filter-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-bottom: 1rem;
+        }
+        
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            color: #6c757d;
+        }
+        
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            padding: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Başlık ve Filtreler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="filter-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h2 class="mb-1">
+                            <i class="fas fa-chart-line text-primary"></i>
+                            📊 Devamsızlık Grafikleri
+                        </h2>
+                        <p class="text-muted mb-0">Devamsızlık verilerini görsel olarak analiz edin</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-info" onclick="showPrintPreview('grafik-icerik', 'Devamsızlık Grafikleri')">
+                            <i class="fas fa-eye"></i> Önizleme
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="printReport('grafik-icerik', 'Devamsızlık Grafikleri')">
+                            <i class="fas fa-print"></i> Yazdır
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="exportToPDF('grafik-icerik', 'devamsizlik_grafikleri.pdf')">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="tipSelect" class="form-label">Tip</label>
+                        <select id="tipSelect" class="form-select">
+                            <option value="danisan">Danışan</option>
+                            <option value="terapist">Terapist</option>
+                            <option value="personel">Personel</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="baslangicTarihi" class="form-label">Başlangıç Tarihi</label>
+                        <input type="date" id="baslangicTarihi" class="form-control" value="@DateTime.Today.AddMonths(-6).ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="bitisTarihi" class="form-label">Bitiş Tarihi</label>
+                        <input type="date" id="bitisTarihi" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="button" class="btn btn-primary w-100" onclick="loadGrafikler()">
+                            <i class="fas fa-sync"></i> Grafikleri Yükle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📄 Grafik İçeriği -->
+    <div id="grafik-icerik" data-print="true" data-print-title="Devamsızlık Grafikleri">
+        <!-- 📈 İstatistik Kartları -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="stats-grid" id="istatistikKartlari">
+                    <div class="stat-card">
+                        <div class="stat-number" id="toplamDevamsizlik">-</div>
+                        <div class="stat-label">Toplam Devamsızlık</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="mazeretliOrani">-</div>
+                        <div class="stat-label">Mazeretli Oranı</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="enCokDevamsizlik">-</div>
+                        <div class="stat-label">En Çok Devamsızlık</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="ortalamaDevamsizlik">-</div>
+                        <div class="stat-label">Ortalama Devamsızlık</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Grafikler -->
+        <div class="row">
+            <!-- Aylık Trend Grafiği -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-line"></i>
+                        Aylık Devamsızlık Trendi
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="aylikTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devamsızlık Türü Dağılımı -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Devamsızlık Türü Dağılımı
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="turDagilimChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kişi Bazlı Karşılaştırma -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Kişi Bazlı Devamsızlık Karşılaştırması
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="kisiBazliChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mazeret Oranı -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-doughnut"></i>
+                        Mazeretli/Mazeretsiz Oranı
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="mazeretOraniChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/print-helper.js"></script>
+    <script>
+        let charts = {};
+
+        // Sayfa yüklendiğinde grafikleri yükle
+        $(document).ready(function() {
+            loadGrafikler();
+        });
+
+        // Grafikleri yükle
+        function loadGrafikler() {
+            const tip = $('#tipSelect').val();
+            const baslangic = $('#baslangicTarihi').val();
+            const bitis = $('#bitisTarihi').val();
+
+            // Loading göster
+            showLoading('Grafikler yükleniyor...');
+
+            $.get('@Url.Action("GetDevamsizlikGrafikData", "Devamsizlik")', {
+                tip: tip,
+                baslangic: baslangic,
+                bitis: bitis
+            })
+            .done(function(data) {
+                // Mevcut grafikleri temizle
+                Object.values(charts).forEach(chart => chart.destroy());
+                charts = {};
+
+                // İstatistikleri güncelle
+                updateIstatistikler(data);
+
+                // Grafikleri oluştur
+                createAylikTrendChart(data.AylikTrend);
+                createTurDagilimChart(data.TurDagilimi);
+                createKisiBazliChart(data.KisiBazliKarsilastirma);
+                createMazeretOraniChart(data.MazeretOrani);
+
+                hideLoading();
+            })
+            .fail(function() {
+                hideLoading();
+                showError('Grafikler yüklenirken bir hata oluştu.');
+            });
+        }
+
+        // İstatistikleri güncelle
+        function updateIstatistikler(data) {
+            const aylikTrend = data.AylikTrend;
+            const mazeretOrani = data.MazeretOrani;
+            
+            const toplamDevamsizlik = aylikTrend.devamsizlikSayilari.reduce((a, b) => a + b, 0);
+            const mazeretliToplam = mazeretOrani.mazeretli;
+            const mazeretsizToplam = mazeretOrani.mazeretsiz;
+            const mazeretliOrani = toplamDevamsizlik > 0 ? ((mazeretliToplam / toplamDevamsizlik) * 100).toFixed(1) : 0;
+            
+            $('#toplamDevamsizlik').text(toplamDevamsizlik);
+            $('#mazeretliOrani').text(mazeretliOrani + '%');
+            $('#enCokDevamsizlik').text(Math.max(...aylikTrend.devamsizlikSayilari));
+            $('#ortalamaDevamsizlik').text(toplamDevamsizlik > 0 ? (toplamDevamsizlik / aylikTrend.aylar.length).toFixed(1) : 0);
+        }
+
+        // Aylık trend grafiği
+        function createAylikTrendChart(data) {
+            const ctx = document.getElementById('aylikTrendChart').getContext('2d');
+            charts.aylikTrend = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.aylar,
+                    datasets: [{
+                        label: 'Devamsızlık Sayısı',
+                        data: data.devamsizlikSayilari,
+                        borderColor: '#4A90E2',
+                        backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Tür dağılım grafiği
+        function createTurDagilimChart(data) {
+            const ctx = document.getElementById('turDagilimChart').getContext('2d');
+            charts.turDagilim = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.turler,
+                    datasets: [{
+                        data: data.sayilar,
+                        backgroundColor: [
+                            '#4A90E2',
+                            '#7B68EE',
+                            '#FF6B6B',
+                            '#4ECDC4',
+                            '#45B7D1',
+                            '#96CEB4',
+                            '#FFEAA7',
+                            '#DDA0DD'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Kişi bazlı grafik
+        function createKisiBazliChart(data) {
+            const ctx = document.getElementById('kisiBazliChart').getContext('2d');
+            charts.kisiBazli = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.kisiler,
+                    datasets: [{
+                        label: 'Devamsızlık Sayısı',
+                        data: data.devamsizlikSayilari,
+                        backgroundColor: '#4A90E2',
+                        borderColor: '#357ABD',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Mazeret oranı grafiği
+        function createMazeretOraniChart(data) {
+            const ctx = document.getElementById('mazeretOraniChart').getContext('2d');
+            charts.mazeretOrani = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Mazeretli', 'Mazeretsiz'],
+                    datasets: [{
+                        data: [data.mazeretli, data.mazeretsiz],
+                        backgroundColor: ['#4ECDC4', '#FF6B6B'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Loading göster
+        function showLoading(message = 'Yükleniyor...') {
+            $('.chart-wrapper').html(`
+                <div class="loading-spinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">${message}</span>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Loading gizle
+        function hideLoading() {
+            // Loading spinner'ları kaldır
+        }
+
+        // Başarı mesajı göster
+        function showSuccess(message) {
+            // Toast notification veya alert
+            console.log('Success:', message);
+        }
+
+        // Hata mesajı göster
+        function showError(message) {
+            alert('Hata: ' + message);
+        }
+    </script>
+}

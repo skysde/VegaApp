@@ -1,0 +1,412 @@
+@model List<RehabilitasyonRandevuSistemi.Models.UzmanlikAlaniKategorisi>
+
+@{
+    ViewData["Title"] = "Uzmanlık Alanı Kategorileri";
+}
+
+@section Styles {
+    <style>
+        /* 🎨 Professional Corporate Color Palette */
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--card-gradient, #4A90E2) 0%, var(--card-gradient-end, #7B68EE) 100%);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-card .card-body {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .dashboard-card .card-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            background: linear-gradient(135deg, var(--card-gradient, #4A90E2) 0%, var(--card-gradient-end, #7B68EE) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+            color: #2C3E50;
+        }
+        
+        .dashboard-card .card-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6C7B7F;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 🎨 Corporate Pastel Color Variations */
+        .card-primary { --card-gradient: #4A90E2; --card-gradient-end: #7B68EE; }
+        .card-success { --card-gradient: #66BB6A; --card-gradient-end: #81C784; }
+        
+        /* 📊 Section Styling */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #F8F9FA;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin: 0;
+        }
+        
+        .section-subtitle {
+            color: #6C7B7F;
+            font-size: 0.8rem;
+            margin: 0.25rem 0 0 0;
+        }
+        
+        /* 🏷️ Badge Styling */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-primary { background: rgba(74, 144, 226, 0.1); color: #4A90E2; }
+        .badge-success { background: rgba(102, 187, 106, 0.1); color: #66BB6A; }
+        
+        /* 📋 Table Styling */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        
+        .table {
+            margin: 0;
+            font-size: 0.85rem;
+        }
+        
+        .table th {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E8EAF6 100%);
+            border: none;
+            padding: 0.75rem;
+            font-weight: 600;
+            color: #2C3E50;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .table td {
+            border: none;
+            border-bottom: 1px solid #F8F9FA;
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background: rgba(74, 144, 226, 0.02);
+        }
+        
+        /* 🎯 Button Styling */
+        .btn {
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 100%);
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            box-shadow: 0 4px 15px rgba(102, 187, 106, 0.3);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 187, 106, 0.4);
+        }
+        
+        /* 📭 Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6C7B7F;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #E8EAF6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .empty-state h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state p {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Kategori renk göstergesi */
+        .color-indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 2px solid #dee2e6;
+        }
+        
+        .icon-preview {
+            width: 35px;
+            height: 35px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-6 col-md-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>@Model.Count</h3>
+                    <div class="card-label">Toplam Kategori</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>@Model.Count(u => u.AktifMi)</h3>
+                    <div class="card-label">Aktif Kategori</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık ve Butonlar -->
+    <div class="content-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">🧠 Uzmanlık Alanı Kategorileri</h2>
+                <p class="section-subtitle">Terapist uzmanlık alanlarını yönetin</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Ekle" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>Yeni Kategori
+                </a>
+            </div>
+        </div>
+
+        <!-- 📊 Filtre Özeti -->
+        <div class="mb-4">
+            <span class="status-badge badge-primary">
+                📊 Toplam: <strong>@Model.Count</strong>
+            </span>
+            <span class="status-badge badge-success">
+                ✅ Aktif: <strong>@Model.Count(u => u.AktifMi)</strong>
+            </span>
+        </div>
+
+        <!-- 📋 Kategori Tablosu -->
+        @if (Model.Any())
+        {
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="table" id="uzmanlikAlaniTable">
+                        <thead>
+                            <tr>
+                                <th>📝 Kategori Adı</th>
+                                <th>📄 Açıklama</th>
+                                <th>🔢 Sıralama</th>
+                                <th>👥 Terapist Sayısı</th>
+                                <th>📊 Durum</th>
+                                <th>⚙️ İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var kategori in Model.OrderBy(u => u.Siralama))
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@kategori.Ad</div>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@(string.IsNullOrEmpty(kategori.Aciklama) ? "-" : kategori.Aciklama)</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">@kategori.Siralama</span>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@kategori.Terapistler.Count(t => t.AktifMi)</span>
+                                    </td>
+                                    <td>
+                                        @if (kategori.AktifMi)
+                                        {
+                                            <span class="status-badge badge-success">✅ Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge badge-secondary">❌ Pasif</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Duzenle", "UzmanlikAlaniKategorisi", new { id = kategori.Id })" 
+                                               class="btn btn-sm btn-outline-warning" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            @if (kategori.Terapistler.Count(t => t.AktifMi) == 0)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                        onclick="kategoriSil(@kategori.Id, '@kategori.Ad')" title="Sil">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                                        title="Bu kategori @kategori.Terapistler.Count(t => t.AktifMi) terapist tarafından kullanılıyor" disabled>
+                                                    <i class="fas fa-lock"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="empty-state">
+                <i class="fas fa-brain"></i>
+                <h4>Henüz kayıtlı uzmanlık alanı kategorisi bulunmamaktadır</h4>
+                <p>Terapistleriniz için uzmanlık alanı kategorileri ekleyerek başlayın.<br>
+                Örnek: Fizyoterapi, Konuşma Terapisi, Ergoterapi, vb.</p>
+                <a asp-action="Ekle" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>İlk Kategoriyi Ekle
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🗑️ Kategori silme fonksiyonu
+        function kategoriSil(id, ad) {
+            if (confirm(`"${ad}" kategorisini silmek istediğinizden emin misiniz?\n\nBu kategoriyi kullanan terapist bulunmadığı için silinebilir.`)) {
+                const formData = new FormData();
+                formData.append('id', id);
+                
+                fetch(`/UzmanlikAlaniKategorisi/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                    },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Hata: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+
+        // Tablo satırlarına hover efekti
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('#uzmanlikAlaniTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+    </script>
+}
+
+@Html.AntiForgeryToken()
+

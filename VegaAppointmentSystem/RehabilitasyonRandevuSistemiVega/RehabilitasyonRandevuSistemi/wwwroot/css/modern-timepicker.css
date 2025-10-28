@@ -1,0 +1,248 @@
+/* Modern Time Picker Styles */
+.modern-timepicker {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.modern-timepicker-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.modern-timepicker-input:hover {
+    border-color: #4f46e5;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+.modern-timepicker-input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.modern-timepicker-input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.modern-timepicker-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 2px solid #e1e5e9;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    z-index: 1000;
+    margin-top: 8px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.modern-timepicker-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Header kaldırıldı - gereksiz */
+
+.modern-timepicker-body {
+    padding: 16px;
+}
+
+/* Time display kaldırıldı - gereksiz tekrar */
+
+.modern-timepicker-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.modern-timepicker-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.modern-timepicker-control-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modern-timepicker-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.modern-timepicker-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modern-timepicker-btn:hover {
+    background: #4f46e5;
+    color: white;
+    transform: scale(1.1);
+}
+
+.modern-timepicker-btn:active {
+    transform: scale(0.95);
+}
+
+.modern-timepicker-input-number {
+    background: #4f46e5 !important;
+    color: white !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    border: none !important;
+    width: 60px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    outline: none !important;
+}
+
+.modern-timepicker-input-number:focus {
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3) !important;
+}
+
+.modern-timepicker-input-number::-webkit-outer-spin-button,
+.modern-timepicker-input-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.modern-timepicker-input-number[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Presets kaldırıldı - daha kompakt tasarım için */
+
+.modern-timepicker-footer {
+    padding: 12px 16px;
+    background: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modern-timepicker-footer-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modern-timepicker-footer-btn.cancel {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.modern-timepicker-footer-btn.cancel:hover {
+    background: #e5e7eb;
+}
+
+.modern-timepicker-footer-btn.apply {
+    background: #4f46e5;
+    color: white;
+}
+
+.modern-timepicker-footer-btn.apply:hover {
+    background: #4338ca;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .modern-timepicker-input {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f9fafb;
+    }
+    
+    .modern-timepicker-dropdown {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .modern-timepicker-time-display {
+        color: #f9fafb;
+    }
+    
+    .modern-timepicker-preset {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+    
+    .modern-timepicker-footer {
+        background: #111827;
+        border-color: #374151;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .modern-timepicker-controls {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .modern-timepicker-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .modern-timepicker-presets {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .modern-timepicker-time-display {
+        font-size: 28px;
+    }
+}
+
+/* Animation for time change */
+@keyframes timeChange {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.modern-timepicker-time-display.changing {
+    animation: timeChange 0.3s ease;
+}

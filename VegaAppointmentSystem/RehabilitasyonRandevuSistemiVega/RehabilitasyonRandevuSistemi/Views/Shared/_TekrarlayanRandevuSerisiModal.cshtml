@@ -1,0 +1,195 @@
+<!-- 🔁 Tekrarlayan Randevu Serisi Modal -->
+<div class="modal fade" id="tekrarlayanRandevuSerisiModal" tabindex="-1" aria-labelledby="tekrarlayanRandevuSerisiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="tekrarlayanRandevuSerisiModalLabel">
+                    <i class="fas fa-repeat me-2"></i>🔄 Tekrarlayan Randevu Serisi
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Seri Bilgileri -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>Seri Bilgileri
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <strong>Periyod:</strong> <span id="seriPeriyodu">-</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Toplam:</strong> <span id="seriToplam">-</span> randevu
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Tamamlanan:</strong> <span id="seriTamamlanan">-</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Durum:</strong> <span id="seriDurum" class="badge">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Randevu Listesi -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-list me-2"></i>Randevu Listesi
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="tekrarlayanRandevuListesi">
+                                    <!-- Tekrarlayan randevular burada listelenecek -->
+                                    <div class="text-center py-4">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Yükleniyor...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Randevular yükleniyor...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İşlem Butonları -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary" onclick="refreshTekrarlayanRandevuListesi()">
+                                    <i class="fas fa-sync-alt me-1"></i>Yenile
+                                </button>
+                                <button type="button" class="btn btn-outline-info" onclick="showTekrarlayanRandevuIstatistikleri()">
+                                    <i class="fas fa-chart-bar me-1"></i>İstatistikler
+                                </button>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-warning" onclick="updateTekrarlayanSerisi()">
+                                    <i class="fas fa-edit me-1"></i>Seriyi Güncelle
+                                </button>
+                                <button type="button" class="btn btn-danger" onclick="deleteTekrarlayanSerisi()">
+                                    <i class="fas fa-trash me-1"></i>Tüm Seriyi Sil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🔄 Tekrarlayan Randevu Güncelleme Modal -->
+<div class="modal fade" id="tekrarlayanRandevuGuncellemeModal" tabindex="-1" aria-labelledby="tekrarlayanRandevuGuncellemeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="tekrarlayanRandevuGuncellemeModalLabel">
+                    <i class="fas fa-edit me-2"></i>🔄 Tekrarlayan Randevu Serisini Güncelle
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="tekrarlayanRandevuGuncellemeForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-user-md text-primary me-2"></i>Terapist
+                            </label>
+                            <select id="guncellemeTerapistId" class="form-select" required>
+                                <option value="">Terapist Seçiniz</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-tag text-success me-2"></i>Uzmanlık Alanı
+                            </label>
+                            <select id="guncellemeUzmanlikAlaniId" class="form-select" required>
+                                <option value="">Uzmanlık Alanı Seçiniz</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-lira-sign text-warning me-2"></i>Ücret
+                            </label>
+                            <input type="number" id="guncellemeUcret" class="form-control" step="0.01" min="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-sticky-note text-info me-2"></i>Not
+                            </label>
+                            <textarea id="guncellemeNot" class="form-control" rows="3" placeholder="Randevu notu..."></textarea>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="sadeceGelecektekiRandevular">
+                                <label class="form-check-label" for="sadeceGelecektekiRandevular">
+                                    <i class="fas fa-calendar-check text-primary me-1"></i>
+                                    Sadece gelecekteki randevuları güncelle (geçmiş randevuları etkileme)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>İptal
+                </button>
+                <button type="button" class="btn btn-warning" onclick="saveTekrarlayanRandevuGuncelleme()">
+                    <i class="fas fa-save me-1"></i>Güncelle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 📊 Tekrarlayan Randevu İstatistikleri Modal -->
+<div class="modal fade" id="tekrarlayanRandevuIstatistikleriModal" tabindex="-1" aria-labelledby="tekrarlayanRandevuIstatistikleriModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="tekrarlayanRandevuIstatistikleriModalLabel">
+                    <i class="fas fa-chart-bar me-2"></i>📊 Tekrarlayan Randevu İstatistikleri
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="tekrarlayanRandevuIstatistikleri">
+                    <!-- İstatistikler burada gösterilecek -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Yükleniyor...</span>
+                        </div>
+                        <p class="mt-2 text-muted">İstatistikler yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

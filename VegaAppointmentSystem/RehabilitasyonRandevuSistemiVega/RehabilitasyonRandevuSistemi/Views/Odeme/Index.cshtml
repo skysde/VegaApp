@@ -1,0 +1,307 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.OdemeViewModel>
+
+@{
+    ViewData["Title"] = "Ödemeler";
+    var toplamOdeme = Model?.Sum(o => o.Tutar) ?? 0;
+    var aktifOdemeler = Model?.Where(o => o.AktifMi).Sum(o => o.Tutar) ?? 0;
+    var pasifOdemeler = Model?.Where(o => !o.AktifMi).Sum(o => o.Tutar) ?? 0;
+    var buAyOdemeler = Model?.Where(o => o.Tarih.Month == DateTime.Now.Month && o.Tarih.Year == DateTime.Now.Year).Sum(o => o.Tutar) ?? 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="kpi-value">@toplamOdeme.ToString("C0")</div>
+                <div class="kpi-label">Toplam Ödeme</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-chart-line"></i>
+                    +@buAyOdemeler.ToString("C0") bu ay
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="kpi-value">@aktifOdemeler.ToString("C0")</div>
+                <div class="kpi-label">Aktif Ödemeler</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-check"></i>
+                    Onaylı
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="kpi-value">@pasifOdemeler.ToString("C0")</div>
+                <div class="kpi-label">Pasif Ödemeler</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    İptal
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi info">
+                <div class="kpi-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="kpi-value">@buAyOdemeler.ToString("C0")</div>
+                <div class="kpi-label">Bu Ay</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    Aylık
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık ve Butonlar -->
+    <div class="card-modern">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title" style="background: linear-gradient(135deg, var(--primary) 0%, var(--info) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0;">💰 Ödemeler</h2>
+                <p class="section-subtitle">Tüm ödeme işlemlerini görüntüleyin ve yönetin</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="@Url.Action("OdemeGecmisi")" class="btn-modern btn-info">
+                    <i class="fas fa-history me-1"></i> Ödeme Geçmişi
+                </a>
+                <a href="@Url.Action("BorcluDanisanlar")" class="btn-modern btn-warning">
+                    <i class="fas fa-exclamation-triangle me-1"></i> Borçlu Danışanlar
+                </a>
+                <a asp-action="Ekle" class="btn-modern btn-success">
+                    <i class="fas fa-plus me-2"></i>Yeni Ödeme
+                </a>
+            </div>
+        </div>
+
+        <!-- 🔍 Arama ve Filtreler -->
+        <div class="card-modern">
+            <div class="card-header">
+                <h6 class="card-title">
+                    <i class="fas fa-search kpi-icon me-2"></i>Arama ve Filtreler
+                </h6>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <div class="col-lg-4 col-md-6">
+                        <label for="arama" class="form-label">🔍 Arama</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input name="arama" type="text" class="form-control" id="arama" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                                   placeholder="Danışan adı veya açıklama ara..." 
+                                   value="@Context.Request.Query["arama"]" />
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="baslangic" class="form-label">📅 Başlangıç</label>
+                        <input type="date" class="form-control" id="baslangic" name="baslangic" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                               value="@Context.Request.Query["baslangic"]" />
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="bitis" class="form-label">📅 Bitiş</label>
+                        <input type="date" class="form-control" id="bitis" name="bitis" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                               value="@Context.Request.Query["bitis"]" />
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <label for="durum" class="form-label">📊 Durum</label>
+                        <select class="form-select" id="durum" name="durum" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            <option value="aktif" selected="@(Context.Request.Query["durum"] == "aktif")">Aktif</option>
+                            <option value="pasif" selected="@(Context.Request.Query["durum"] == "pasif")">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn-modern btn-primary" type="submit">
+                                <i class="fas fa-search me-2"></i>Ara
+                            </button>
+                            <a href="@Url.Action("Index", "Odeme")" class="btn-modern btn-secondary">
+                                <i class="fas fa-eraser me-2"></i>Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 📊 Filtre Özeti -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="status-modern status-primary">
+                    📊 Toplam: <strong>@Model?.Count ?? 0</strong>
+                </span>
+                <span class="status-modern status-success">
+                    ✅ Aktif: <strong>@Model?.Where(o => o.AktifMi).Count() ?? 0</strong>
+                </span>
+                <span class="status-modern status-warning">
+                    ❌ Pasif: <strong>@Model?.Where(o => !o.AktifMi).Count() ?? 0</strong>
+                </span>
+                @if (!string.IsNullOrEmpty(Context.Request.Query["arama"]))
+                {
+                    <span class="status-modern status-info">
+                        🔍 Arama: <strong>"@Context.Request.Query["arama"]"</strong>
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Context.Request.Query["baslangic"]) || !string.IsNullOrEmpty(Context.Request.Query["bitis"]))
+                {
+                    <span class="status-modern status-secondary">
+                        📅 Tarih Filtresi Aktif
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- 📋 Ödeme Tablosu -->
+        @if (Model?.Any() == true)
+        {
+            <div class="card-modern">
+                <div class="table-responsive">
+                    <table class="data-table" id="odemeTable">
+                        <thead>
+                            <tr>
+                                <th>👤 Danışan</th>
+                                <th>💰 Tutar</th>
+                                <th>📅 Tarih</th>
+                                <th>📝 Açıklama</th>
+                                <th>📊 Durum</th>
+                                <th>⚙️ İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var o in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@o.DanisanAdSoyad</div>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold money-positive">@o.Tutar.ToString("C2")</span>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@o.Tarih.ToString("dd.MM.yyyy")</span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(o.Aciklama))
+                                        {
+                                            <span class="text-muted" title="@o.Aciklama">@(o.Aciklama.Length > 30 ? o.Aciklama.Substring(0, 30) + "..." : o.Aciklama)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (o.AktifMi)
+                                        {
+                                            <span class="status-indicator status-success">
+                                                <span class="status-dot"></span>✅ Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-indicator status-warning">
+                                                <span class="status-dot"></span>❌ Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Duzenle", "Odeme", new { id = o.Id })" 
+                                               class="btn-modern btn-warning" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn-modern btn-danger" 
+                                                    onclick="odemeSil(@o.Id, '@o.DanisanAdSoyad')" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="professional-card text-center">
+                <i class="fas fa-money-bill-wave" style="font-size: 4rem; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+                <h4>Henüz kayıtlı ödeme bulunmamaktadır</h4>
+                <p>Yeni ödeme eklemek için yukarıdaki "Yeni Ödeme" butonunu kullanın.</p>
+                <a asp-action="Ekle" class="btn-modern btn-success">
+                    <i class="fas fa-plus me-2"></i>İlk Ödemeyi Ekle
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🔍 Arama kutusuna otomatik odaklanma
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('arama');
+            if (searchInput && !searchInput.value) {
+                searchInput.focus();
+            }
+
+            // Tablo satırlarına hover efekti
+            const tableRows = document.querySelectorAll('#odemeTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+
+        // 🗑️ Ödeme silme fonksiyonu
+        function odemeSil(id, danisanAdi) {
+            if (confirm(`"${danisanAdi}" adlı danışanın ödemesini silmek istediğinizden emin misiniz?`)) {
+                fetch(`/Odeme/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Ödeme silinirken bir hata oluştu: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+    </script>
+}

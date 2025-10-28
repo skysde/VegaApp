@@ -1,0 +1,479 @@
+@model RehabilitasyonRandevuSistemi.Controllers.DuyusalIslemTestAnalizi
+
+@{
+    ViewData["Title"] = "Duyusal İşlem Test Analizi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-chart-line text-success me-2"></i>
+                        📊 Duyusal İşlem Test Analizi
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Test Bilgileri -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user fa-2x mb-2"></i>
+                                    <h6>Danışan</h6>
+                                    <p class="mb-0">@Model.Test.Danisan.AdSoyad</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user-md fa-2x mb-2"></i>
+                                    <h6>Terapist</h6>
+                                    <p class="mb-0">@Model.Test.Terapist.AdSoyad</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar fa-2x mb-2"></i>
+                                    <h6>Test Tarihi</h6>
+                                    <p class="mb-0">@Model.Test.TestTarihi.ToString("dd.MM.yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-dark">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-birthday-cake fa-2x mb-2"></i>
+                                    <h6>Yaş</h6>
+                                    <p class="mb-0">@Model.Test.YasYil yaş</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODÜLASYON Analizi -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0">
+                                <i class="fas fa-cogs me-2"></i>
+                                📊 MODÜLASYON ANALİZİ (9 Faktör)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Duyusal Girdi Arama</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuyusalGirdiArama</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["DuyusalGirdiArama"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["DuyusalGirdiArama"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Duygusal Tepki</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuygusalTepki</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["DuygusalTepki"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["DuygusalTepki"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Düşük Endurans/Tonus</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DusukEnduransTonus</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["DusukEnduransTonus"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["DusukEnduransTonus"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Oral Duyusal Hassasiyet</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.OralDuyusalHassasiyet</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["OralDuyusalHassasiyet"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["OralDuyusalHassasiyet"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Dikkatsizlik/Dikkat Dağınıklığı</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DikkatsizlikDagınıklık</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["DikkatsizlikDagınıklık"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["DikkatsizlikDagınıklık"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Zayıf Kayıt</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.ZayifKayit</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["ZayifKayit"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["ZayifKayit"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Duyu Hassasiyeti</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuyuHassasiyeti</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["DuyuHassasiyeti"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["DuyuHassasiyeti"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Hareketsiz</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.Hareketsiz</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["Hareketsiz"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["Hareketsiz"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Algısal İnce Motor</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.AlgisalInceMotor</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.ModulasyonAnalizi["AlgisalInceMotor"])">
+                                                @GetCategoryName(Model.ModulasyonAnalizi["AlgisalInceMotor"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DAVRANIŞSAL VE DUYGUSAL CEVAPLAR Analizi -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-heart me-2"></i>
+                                🎭 DAVRANIŞSAL VE DUYGUSAL CEVAPLAR ANALİZİ (4 Çeyrek)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Kayıt</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.Kayit</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DavranissalAnaliz["Kayit"])">
+                                                @GetCategoryName(Model.DavranissalAnaliz["Kayit"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Arayış</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.Arayis</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DavranissalAnaliz["Arayis"])">
+                                                @GetCategoryName(Model.DavranissalAnaliz["Arayis"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Hassasiyet</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.Hassasiyet</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DavranissalAnaliz["Hassasiyet"])">
+                                                @GetCategoryName(Model.DavranissalAnaliz["Hassasiyet"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Kaçınma</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.Kacinma</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DavranissalAnaliz["Kacinma"])">
+                                                @GetCategoryName(Model.DavranissalAnaliz["Kacinma"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DUYUSAL İŞLEM Analizi -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-brain me-2"></i>
+                                🧠 DUYUSAL İŞLEM ANALİZİ (14 Kategori A-N)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">A. Duyma İşlemi</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuymaIslemi</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["DuymaIslemi"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["DuymaIslemi"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">B. Görme İşlemi</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.GormeIslemi</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["GormeIslemi"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["GormeIslemi"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">C. Vestibüler İşlem</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.VestibulerIslem</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["VestibulerIslem"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["VestibulerIslem"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">D. Dokunma İşlem</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DokunmaIslem</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["DokunmaIslem"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["DokunmaIslem"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">E. Çoklu Duyusal İşlem</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.CokluDuyusalIslem</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["CokluDuyusalIslem"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["CokluDuyusalIslem"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">F. Oral Duyusal İşlem</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.OralDuyusalIslem</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["OralDuyusalIslem"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["OralDuyusalIslem"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">G. Endurans ve Tonus</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.EnduransTonus</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["EnduransTonus"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["EnduransTonus"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">H. Hareket ve Vücut Pozisyonu</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.HareketVucutPozisyonu</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["HareketVucutPozisyonu"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["HareketVucutPozisyonu"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">I. Aktivite Seviyesi</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.AktiviteSeviyesi</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["AktiviteSeviyesi"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["AktiviteSeviyesi"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">J. Duyusal Girdi Düzenleme</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuyusalGirdiDuzenleme</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["DuyusalGirdiDuzenleme"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["DuyusalGirdiDuzenleme"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">K. Görsel Girdi Düzenleme</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.GorselGirdiDuzenleme</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["GorselGirdiDuzenleme"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["GorselGirdiDuzenleme"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">L. Duygusal ve Sosyal Cevaplar</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuygusalSosyalCevaplar</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["DuygusalSosyalCevaplar"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["DuygusalSosyalCevaplar"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">M. Duyusal İşlem Davranışsal Sonuçları</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.DuyusalIslemDavranissalSonuclar</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["DuyusalIslemDavranissalSonuclar"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["DuyusalIslemDavranissalSonuclar"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">N. Tepki Verme Eşiği</h6>
+                                            <p class="card-text">Skor: <strong>@Model.Test.TepkiVermeEsigi</strong></p>
+                                            <span class="badge bg-@GetCategoryColor(Model.DuyusalIslemAnalizi["TepkiVermeEsigi"])">
+                                                @GetCategoryName(Model.DuyusalIslemAnalizi["TepkiVermeEsigi"])
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notlar ve Değerlendirmeler -->
+                    @if (!string.IsNullOrEmpty(Model.Test.Notlar) || !string.IsNullOrEmpty(Model.Test.Degerlendirmeler))
+                    {
+                        <div class="card mb-4">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-sticky-note me-2"></i>
+                                    📝 Notlar ve Değerlendirmeler
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @if (!string.IsNullOrEmpty(Model.Test.Notlar))
+                                {
+                                    <div class="mb-3">
+                                        <h6>Notlar:</h6>
+                                        <p class="text-muted">@Model.Test.Notlar</p>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(Model.Test.Degerlendirmeler))
+                                {
+                                    <div>
+                                        <h6>Değerlendirmeler:</h6>
+                                        <p class="text-muted">@Model.Test.Degerlendirmeler</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <div class="text-end">
+                        <a asp-action="Index" class="btn btn-secondary me-2">
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Geri Dön
+                        </a>
+                        <a asp-action="TestDuzenle" asp-route-id="@Model.Test.Id" class="btn btn-warning">
+                            <i class="fas fa-edit me-1"></i>
+                            Düzenle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetCategoryColor(RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori kategori)
+    {
+        return kategori switch
+        {
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.KesinFarkAz => "danger",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.MuhtemelFarkAz => "warning",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.TipikPerformans => "success",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.MuhtemelFarkFazla => "info",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.KesinFarkFazla => "primary",
+            _ => "secondary"
+        };
+    }
+
+    string GetCategoryName(RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori kategori)
+    {
+        return kategori switch
+        {
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.KesinFarkAz => "Kesin Fark (Az)",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.MuhtemelFarkAz => "Muhtemel Fark (Az)",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.TipikPerformans => "Tipik Performans",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.MuhtemelFarkFazla => "Muhtemel Fark (Fazla)",
+            RehabilitasyonRandevuSistemi.Models.Enums.DuyusalIslemKategori.KesinFarkFazla => "Kesin Fark (Fazla)",
+            _ => "Belirsiz"
+        };
+    }
+}

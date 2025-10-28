@@ -1,0 +1,340 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DoktorRaporuViewModel
+@{
+    ViewData["Title"] = "Doktor Raporu Düzenle";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-edit me-2"></i>
+                        Doktor Raporu Düzenle
+                    </div>
+                    <div class="section-actions">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Geri Dön
+                        </a>
+                        <a href="@Url.Action("Detay", new { id = Model.Id })" class="btn btn-info ms-2">
+                            <i class="fas fa-eye me-1"></i>
+                            Detay
+                        </a>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="text-muted mb-4">Doktor raporu bilgilerini düzenleyin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Duzenle" method="post" id="doktorRaporuForm">
+        <input asp-for="Id" type="hidden" />
+        <div class="row">
+            <!-- Temel Bilgiler -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Temel Bilgiler
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DanisanId" class="form-label">Danışan <span class="text-danger">*</span></label>
+                                    <select asp-for="DanisanId" class="form-select" required id="danisanSelect">
+                                        <option value="">Danışan Seçiniz</option>
+                                        @foreach (var danisan in ViewBag.Danisanlar as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>())
+                                        {
+                                            <option value="@danisan.Value" selected="@(danisan.Selected ? "selected" : null)">@danisan.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="DanisanId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TerapistId" class="form-label">Terapist <span class="text-danger">*</span></label>
+                                    <select asp-for="TerapistId" class="form-select" required id="terapistSelect">
+                                        <option value="">Terapist Seçiniz</option>
+                                        @foreach (var terapist in ViewBag.Terapistler as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>())
+                                        {
+                                            <option value="@terapist.Value" selected="@(terapist.Selected ? "selected" : null)">@terapist.Text</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="TerapistId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="RaporNumarasi" class="form-label">Rapor Numarası</label>
+                                    <div class="input-group">
+                                        <input asp-for="RaporNumarasi" class="form-control" readonly />
+                                        <button type="button" class="btn btn-outline-secondary" id="generateRaporNo">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="RaporNumarasi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="RaporTarihi" class="form-label">Rapor Tarihi <span class="text-danger">*</span></label>
+                                    <input asp-for="RaporTarihi" type="date" class="form-control" required />
+                                    <span asp-validation-for="RaporTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapor İçeriği -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Rapor İçeriği
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="RaporIcerigi" class="form-label">Rapor İçeriği <span class="text-danger">*</span></label>
+                            <textarea asp-for="RaporIcerigi" class="form-control" rows="10" required 
+                                      placeholder="Danışanın mevcut durumu, gelişim alanları, öneriler ve değerlendirmeleri buraya yazın..."></textarea>
+                            <span asp-validation-for="RaporIcerigi" class="text-danger"></span>
+                            <div class="form-text">Maksimum 5000 karakter</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kullanılan İlaçlar -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-pills me-2"></i>
+                            Kullanılan İlaçlar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="KullanilanIlaclar" class="form-label">Kullanılan İlaçlar</label>
+                            <textarea asp-for="KullanilanIlaclar" class="form-control" rows="3" 
+                                      placeholder="Kullanılan ilaçları buraya yazın..."></textarea>
+                            <span asp-validation-for="KullanilanIlaclar" class="text-danger"></span>
+                            <div class="form-text">Maksimum 1000 karakter</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seans Katılım İstatistikleri -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Seans Katılım İstatistikleri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="ToplamSeansSayisi" class="form-label">Toplam Seans Sayısı</label>
+                                    <input asp-for="ToplamSeansSayisi" class="form-control" readonly />
+                                    <span asp-validation-for="ToplamSeansSayisi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="KatilimSaglananSeansSayisi" class="form-label">Katılım Sağlanan Seans Sayısı</label>
+                                    <input asp-for="KatilimSaglananSeansSayisi" class="form-control" readonly />
+                                    <span asp-validation-for="KatilimSaglananSeansSayisi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="KatilimOrani" class="form-label">Katılım Oranı (%)</label>
+                                    <div class="input-group">
+                                        <input asp-for="KatilimOrani" class="form-control" readonly />
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <span asp-validation-for="KatilimOrani" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Bu istatistikler danışan seçildiğinde otomatik olarak hesaplanır.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notlar -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Notlar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="Notlar" class="form-label">Notlar</label>
+                            <textarea asp-for="Notlar" class="form-control" rows="3" 
+                                      placeholder="Ek notlar ve açıklamalar..."></textarea>
+                            <span asp-validation-for="Notlar" class="text-danger"></span>
+                            <div class="form-text">Maksimum 1000 karakter</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👨‍⚕️ Doktor Bilgileri -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-user-md me-2"></i>
+                            Doktor Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DoktorAdi" class="form-label">Doktor Adı Soyadı <span class="text-danger">*</span></label>
+                                    <input asp-for="DoktorAdi" class="form-control" required />
+                                    <span asp-validation-for="DoktorAdi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label asp-for="DoktorSicilNo" class="form-label">Doktor Sicil No</label>
+                                    <input asp-for="DoktorSicilNo" class="form-control" />
+                                    <span asp-validation-for="DoktorSicilNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label asp-for="DoktorUzmanlik" class="form-label">Uzmanlık Alanı</label>
+                                    <input asp-for="DoktorUzmanlik" class="form-control" />
+                                    <span asp-validation-for="DoktorUzmanlik" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DoktorKurum" class="form-label">Hastane/Kurum</label>
+                                    <input asp-for="DoktorKurum" class="form-control" />
+                                    <span asp-validation-for="DoktorKurum" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DoktorImzaTarihi" class="form-label">İmza Tarihi</label>
+                                    <input asp-for="DoktorImzaTarihi" type="date" class="form-control" />
+                                    <span asp-validation-for="DoktorImzaTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Butonları -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                        <i class="fas fa-times me-1"></i>
+                        İptal
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>
+                        Güncelle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Rapor numarası oluştur
+            $('#generateRaporNo').click(function() {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+                const raporNo = `DR${year}${month}${day}${random}`;
+                $('#RaporNumarasi').val(raporNo);
+            });
+
+            // Danışan seçildiğinde otomatik doldur
+            $('#danisanSelect').change(function() {
+                const danisanId = $(this).val();
+                if (danisanId) {
+                    loadDanisanData(danisanId);
+                } else {
+                    clearAutoFields();
+                }
+            });
+
+            function loadDanisanData(danisanId) {
+                // AJAX ile danışan verilerini yükle
+                $.ajax({
+                    url: '@Url.Action("GetDanisanData", "DoktorRaporu")',
+                    type: 'GET',
+                    data: { danisanId: danisanId },
+                    success: function(data) {
+                        if (data.success) {
+                            // İlaçları doldur (sadece boşsa)
+                            if (data.kullanilanIlaclar && !$('#KullanilanIlaclar').val()) {
+                                $('#KullanilanIlaclar').val(data.kullanilanIlaclar);
+                            }
+                            
+                            // Seans istatistiklerini güncelle
+                            if (data.seansIstatistikleri) {
+                                $('#ToplamSeansSayisi').val(data.seansIstatistikleri.toplamSeans);
+                                $('#KatilimSaglananSeansSayisi').val(data.seansIstatistikleri.katilimSaglananSeans);
+                                $('#KatilimOrani').val(data.seansIstatistikleri.katilimOrani);
+                            }
+                        }
+                    },
+                    error: function() {
+                        console.log('Danışan verileri yüklenirken hata oluştu');
+                    }
+                });
+            }
+
+            function clearAutoFields() {
+                $('#ToplamSeansSayisi').val('0');
+                $('#KatilimSaglananSeansSayisi').val('0');
+                $('#KatilimOrani').val('0');
+            }
+
+            // Sayfa yüklendiğinde mevcut danışan için verileri yükle
+            const currentDanisanId = $('#danisanSelect').val();
+            if (currentDanisanId) {
+                loadDanisanData(currentDanisanId);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,680 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DuyusalIslemTestViewModel
+
+@{
+    ViewData["Title"] = "Duyusal İşlem Testi Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-edit text-warning me-2"></i>
+                        🧠 Duyusal İşlem Testi Düzenle (3-10 Yaş)
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="TestDuzenle" method="post" id="testForm">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="Id" type="hidden" />
+                        
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                @TempData["ErrorMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        <!-- Normatif Tablo Butonu -->
+                        <div class="text-center mb-3">
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#normatifTabloModal">
+                                <i class="fas fa-table me-2"></i>
+                                📊 Normatif Değerler Tablosunu Görüntüle
+                            </button>
+                        </div>
+
+                        <!-- Temel Bilgiler -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Temel Bilgiler
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label asp-for="DanisanId" class="form-label">Danışan *</label>
+                                        <select asp-for="DanisanId" class="form-select" asp-items="ViewBag.Danisanlar" required>
+                                            <option value="">Seçiniz</option>
+                                        </select>
+                                        <span asp-validation-for="DanisanId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label asp-for="TerapistId" class="form-label">Terapist *</label>
+                                        <select asp-for="TerapistId" class="form-select" asp-items="ViewBag.Terapistler" required>
+                                            <option value="">Seçiniz</option>
+                                        </select>
+                                        <span asp-validation-for="TerapistId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label asp-for="TestTarihi" class="form-label">Test Tarihi *</label>
+                                        <input asp-for="TestTarihi" type="date" class="form-control" required />
+                                        <span asp-validation-for="TestTarihi" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label asp-for="YasYil" class="form-label">Yaş (Yıl) *</label>
+                                        <input asp-for="YasYil" type="number" min="3" max="10" class="form-control" required />
+                                        <span asp-validation-for="YasYil" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Notlar" class="form-label">Notlar</label>
+                                        <textarea asp-for="Notlar" class="form-control" rows="3" placeholder="Test ile ilgili notlar..."></textarea>
+                                        <span asp-validation-for="Notlar" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Degerlendirmeler" class="form-label">Değerlendirmeler</label>
+                                        <textarea asp-for="Degerlendirmeler" class="form-control" rows="3" placeholder="Test değerlendirmeleri..."></textarea>
+                                        <span asp-validation-for="Degerlendirmeler" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODÜLASYON Bölümü -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-cogs me-2"></i>
+                                    📊 MODÜLASYON (9 Faktör)
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Duyusal Girdi Arama (0-85)</label>
+                                        <input asp-for="DuyusalGirdiArama" type="number" min="0" max="85" class="form-control score-input" data-category="DuyusalGirdiArama" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duyusal-girdi-arama-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuyusalGirdiArama" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Duygusal Tepki (0-80)</label>
+                                        <input asp-for="DuygusalTepki" type="number" min="0" max="80" class="form-control score-input" data-category="DuygusalTepki" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duygusal-tepki-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuygusalTepki" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Düşük Endurans/Tonus (0-45)</label>
+                                        <input asp-for="DusukEnduransTonus" type="number" min="0" max="45" class="form-control score-input" data-category="DusukEnduransTonus" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="dusuk-endurans-tonus-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DusukEnduransTonus" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Oral Duyusal Hassasiyet (0-45)</label>
+                                        <input asp-for="OralDuyusalHassasiyet" type="number" min="0" max="45" class="form-control score-input" data-category="OralDuyusalHassasiyet" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="oral-duyusal-hassasiyet-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="OralDuyusalHassasiyet" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Dikkatsizlik/Dikkat Dağınıklığı (0-35)</label>
+                                        <input asp-for="DikkatsizlikDagınıklık" type="number" min="0" max="35" class="form-control score-input" data-category="DikkatsizlikDagınıklık" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="dikkatsizlik-dagınıklık-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DikkatsizlikDagınıklık" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Zayıf Kayıt (0-40)</label>
+                                        <input asp-for="ZayifKayit" type="number" min="0" max="40" class="form-control score-input" data-category="ZayifKayit" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="zayif-kayit-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="ZayifKayit" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Duyu Hassasiyeti (0-20)</label>
+                                        <input asp-for="DuyuHassasiyeti" type="number" min="0" max="20" class="form-control score-input" data-category="DuyuHassasiyeti" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duyu-hassasiyeti-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuyuHassasiyeti" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Hareketsiz (0-20)</label>
+                                        <input asp-for="Hareketsiz" type="number" min="0" max="20" class="form-control score-input" data-category="Hareketsiz" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="hareketsiz-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="Hareketsiz" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Algısal İnce Motor (0-15)</label>
+                                        <input asp-for="AlgisalInceMotor" type="number" min="0" max="15" class="form-control score-input" data-category="AlgisalInceMotor" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="algisal-ince-motor-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="AlgisalInceMotor" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DAVRANIŞSAL VE DUYGUSAL CEVAPLAR Bölümü -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-heart me-2"></i>
+                                    🎭 DAVRANIŞSAL VE DUYGUSAL CEVAPLAR (4 Çeyrek)
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Kayıt (0-75)</label>
+                                        <input asp-for="Kayit" type="number" min="0" max="75" class="form-control score-input" data-category="Kayit" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="kayit-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="Kayit" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Arayış (0-130)</label>
+                                        <input asp-for="Arayis" type="number" min="0" max="130" class="form-control score-input" data-category="Arayis" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="arayis-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="Arayis" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Hassasiyet (0-100)</label>
+                                        <input asp-for="Hassasiyet" type="number" min="0" max="100" class="form-control score-input" data-category="Hassasiyet" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="hassasiyet-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="Hassasiyet" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Kaçınma (0-145)</label>
+                                        <input asp-for="Kacinma" type="number" min="0" max="145" class="form-control score-input" data-category="Kacinma" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="kacinma-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="Kacinma" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DUYUSAL İŞLEM Bölümü -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-brain me-2"></i>
+                                    🧠 DUYUSAL İŞLEM (14 Kategori A-N)
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">A. Duyma İşlemi (0-40)</label>
+                                        <input asp-for="DuymaIslemi" type="number" min="0" max="40" class="form-control score-input" data-category="DuymaIslemi" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duyma-islemi-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuymaIslemi" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">B. Görme İşlemi (0-45)</label>
+                                        <input asp-for="GormeIslemi" type="number" min="0" max="45" class="form-control score-input" data-category="GormeIslemi" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="gorme-islemi-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="GormeIslemi" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">C. Vestibüler İşlem (0-55)</label>
+                                        <input asp-for="VestibulerIslem" type="number" min="0" max="55" class="form-control score-input" data-category="VestibulerIslem" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="vestibuler-islem-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="VestibulerIslem" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">D. Dokunma İşlem (0-90)</label>
+                                        <input asp-for="DokunmaIslem" type="number" min="0" max="90" class="form-control score-input" data-category="DokunmaIslem" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="dokunma-islem-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DokunmaIslem" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">E. Çoklu Duyusal İşlem (0-35)</label>
+                                        <input asp-for="CokluDuyusalIslem" type="number" min="0" max="35" class="form-control score-input" data-category="CokluDuyusalIslem" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="coklu-duyusal-islem-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="CokluDuyusalIslem" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">F. Oral Duyusal İşlem (0-60)</label>
+                                        <input asp-for="OralDuyusalIslem" type="number" min="0" max="60" class="form-control score-input" data-category="OralDuyusalIslem" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="oral-duyusal-islem-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="OralDuyusalIslem" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">G. Endurans ve Tonus (0-45)</label>
+                                        <input asp-for="EnduransTonus" type="number" min="0" max="45" class="form-control score-input" data-category="EnduransTonus" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="endurans-tonus-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="EnduransTonus" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">H. Hareket ve Vücut Pozisyonu (0-50)</label>
+                                        <input asp-for="HareketVucutPozisyonu" type="number" min="0" max="50" class="form-control score-input" data-category="HareketVucutPozisyonu" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="hareket-vucut-pozisyonu-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="HareketVucutPozisyonu" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">I. Aktivite Seviyesi (0-35)</label>
+                                        <input asp-for="AktiviteSeviyesi" type="number" min="0" max="35" class="form-control score-input" data-category="AktiviteSeviyesi" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="aktivite-seviyesi-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="AktiviteSeviyesi" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">J. Duyusal Girdi Düzenleme (0-20)</label>
+                                        <input asp-for="DuyusalGirdiDuzenleme" type="number" min="0" max="20" class="form-control score-input" data-category="DuyusalGirdiDuzenleme" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duyusal-girdi-duzenleme-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuyusalGirdiDuzenleme" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">K. Görsel Girdi Düzenleme (0-20)</label>
+                                        <input asp-for="GorselGirdiDuzenleme" type="number" min="0" max="20" class="form-control score-input" data-category="GorselGirdiDuzenleme" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="gorsel-girdi-duzenleme-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="GorselGirdiDuzenleme" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">L. Duygusal ve Sosyal Cevaplar (0-85)</label>
+                                        <input asp-for="DuygusalSosyalCevaplar" type="number" min="0" max="85" class="form-control score-input" data-category="DuygusalSosyalCevaplar" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duygusal-sosyal-cevaplar-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuygusalSosyalCevaplar" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">M. Duyusal İşlem Davranışsal Sonuçları (0-30)</label>
+                                        <input asp-for="DuyusalIslemDavranissalSonuclar" type="number" min="0" max="30" class="form-control score-input" data-category="DuyusalIslemDavranissalSonuclar" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="duyusal-islem-davranissal-sonuclar-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="DuyusalIslemDavranissalSonuclar" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">N. Tepki Verme Eşiği (0-15)</label>
+                                        <input asp-for="TepkiVermeEsigi" type="number" min="0" max="15" class="form-control score-input" data-category="TepkiVermeEsigi" />
+                                        <div class="score-feedback mt-1">
+                                            <span class="badge" id="tepki-verme-esigi-badge">Skor giriniz</span>
+                                        </div>
+                                        <span asp-validation-for="TepkiVermeEsigi" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <a asp-action="Index" class="btn btn-secondary me-2">
+                                <i class="fas fa-arrow-left me-1"></i>
+                                Geri Dön
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save me-1"></i>
+                                Testi Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Normatif Tablo Modal -->
+<div class="modal fade" id="normatifTabloModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-table me-2"></i>
+                    📊 Duyusal İşlem Testi - Normatif Değerler Tablosu
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- MODÜLASYON Tablosu -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h6 class="mb-0">📊 MODÜLASYON (9 Faktör)</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover normatif-tablo">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Faktörler</th>
+                                        <th>Ham Puan</th>
+                                        <th class="text-center bg-light-blue">Diğerlerine göre daha az</th>
+                                        <th class="text-center bg-success text-white">Tipik Performans</th>
+                                        <th class="text-center bg-light-yellow">Diğerlerinden daha fazla</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th class="text-center">
+                                            <small>Kesin Fark</small><br>
+                                            <small>Muhtemel Fark</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Normal Aralık</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Muhtemel Fark</small><br>
+                                            <small>Kesin Fark</small>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modulasyonTablo">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAVRANIŞSAL VE DUYGUSAL CEVAPLAR Tablosu -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0">🎭 DAVRANIŞSAL VE DUYGUSAL CEVAPLAR (4 Çeyrek)</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover normatif-tablo">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Çeyrek</th>
+                                        <th>Ham Puan</th>
+                                        <th class="text-center bg-light-blue">Diğerlerine göre daha az</th>
+                                        <th class="text-center bg-success text-white">Tipik Performans</th>
+                                        <th class="text-center bg-light-yellow">Diğerlerinden daha fazla</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th class="text-center">
+                                            <small>Kesin Fark</small><br>
+                                            <small>Muhtemel Fark</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Normal Aralık</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Muhtemel Fark</small><br>
+                                            <small>Kesin Fark</small>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="davranissalTablo">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DUYUSAL İŞLEM Tablosu -->
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0">🧠 DUYUSAL İŞLEM (14 Kategori A-N)</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover normatif-tablo">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Kategori</th>
+                                        <th>Ham Puan</th>
+                                        <th class="text-center bg-light-blue">Diğerlerine göre daha az</th>
+                                        <th class="text-center bg-success text-white">Tipik Performans</th>
+                                        <th class="text-center bg-light-yellow">Diğerlerinden daha fazla</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th class="text-center">
+                                            <small>Kesin Fark</small><br>
+                                            <small>Muhtemel Fark</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Normal Aralık</small>
+                                        </th>
+                                        <th class="text-center">
+                                            <small>Muhtemel Fark</small><br>
+                                            <small>Kesin Fark</small>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="duyusalIslemTablo">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Normatif tablo verileri
+const normatifVeriler = {
+    modulasyon: [
+        { faktor: "Duyusal Girdi Arama", max: 85, kesinAz: "**", muhtemelAz: "85-82", tipik: "81-63", muhtemelFazla: "62-55", kesinFazla: "54-17" },
+        { faktor: "Duygusal Tepki", max: 80, kesinAz: "**", muhtemelAz: "80-75", tipik: "74-57", muhtemelFazla: "56-48", kesinFazla: "47-16" },
+        { faktor: "Düşük Endurans/Tonus", max: 45, kesinAz: "**", muhtemelAz: "**", tipik: "45-39", muhtemelFazla: "38-36", kesinFazla: "35-9" },
+        { faktor: "Oral Duyusal Hassasiyet", max: 45, kesinAz: "**", muhtemelAz: "45", tipik: "44-33", muhtemelFazla: "32-27", kesinFazla: "26-9" },
+        { faktor: "Dikkatsizlik/Dikkat Dağınıklığı", max: 35, kesinAz: "**", muhtemelAz: "35-33", tipik: "32-25", muhtemelFazla: "24-22", kesinFazla: "21-7" },
+        { faktor: "Zayıf Kayıt", max: 40, kesinAz: "**", muhtemelAz: "**", tipik: "40-33", muhtemelFazla: "32-30", kesinFazla: "29-8" },
+        { faktor: "Duyu Hassasiyeti", max: 20, kesinAz: "**", muhtemelAz: "**", tipik: "20-16", muhtemelFazla: "15-14", kesinFazla: "13-4" },
+        { faktor: "Hareketsiz", max: 20, kesinAz: "**", muhtemelAz: "20-18", tipik: "17-12", muhtemelFazla: "11-10", kesinFazla: "9-4" },
+        { faktor: "Algısal İnce Motor", max: 15, kesinAz: "**", muhtemelAz: "**", tipik: "15-10", muhtemelFazla: "9-8", kesinFazla: "7-3" }
+    ],
+    davranissal: [
+        { ceyrek: "Kayıt", max: 75, kesinAz: "**", muhtemelAz: "75-73", tipik: "72-64", muhtemelFazla: "63-59", kesinFazla: "58-15" },
+        { ceyrek: "Arayış", max: 130, kesinAz: "**", muhtemelAz: "130-124", tipik: "123-103", muhtemelFazla: "102-92", kesinFazla: "91-26" },
+        { ceyrek: "Hassasiyet", max: 100, kesinAz: "**", muhtemelAz: "100-95", tipik: "94-81", muhtemelFazla: "80-73", kesinFazla: "72-20" },
+        { ceyrek: "Kaçınma", max: 145, kesinAz: "145-141", muhtemelAz: "140-134", tipik: "133-113", muhtemelFazla: "112-103", kesinFazla: "102-29" }
+    ],
+    duyusalIslem: [
+        { kategori: "A. Duyma İşlemi", max: 40, kesinAz: "**", muhtemelAz: "40-39", tipik: "38-30", muhtemelFazla: "29-26", kesinFazla: "25-8" },
+        { kategori: "B. Görme İşlemi", max: 45, kesinAz: "**", muhtemelAz: "45-44", tipik: "43-34", muhtemelFazla: "33-29", kesinFazla: "28-9" },
+        { kategori: "C. Vestibüler İşlem", max: 55, kesinAz: "**", muhtemelAz: "55-54", tipik: "53-42", muhtemelFazla: "41-36", kesinFazla: "35-11" },
+        { kategori: "D. Dokunma İşlem", max: 90, kesinAz: "**", muhtemelAz: "90-89", tipik: "88-69", muhtemelFazla: "68-59", kesinFazla: "58-18" },
+        { kategori: "E. Çoklu Duyusal İşlem", max: 35, kesinAz: "**", muhtemelAz: "35-34", tipik: "33-26", muhtemelFazla: "25-22", kesinFazla: "21-7" },
+        { kategori: "F. Oral Duyusal İşlem", max: 60, kesinAz: "**", muhtemelAz: "60-59", tipik: "58-45", muhtemelFazla: "44-38", kesinFazla: "37-12" },
+        { kategori: "G. Endurans ve Tonus", max: 45, kesinAz: "**", muhtemelAz: "45-44", tipik: "43-34", muhtemelFazla: "33-29", kesinFazla: "28-9" },
+        { kategori: "H. Hareket ve Vücut Pozisyonu", max: 50, kesinAz: "**", muhtemelAz: "50-49", tipik: "48-38", muhtemelFazla: "37-32", kesinFazla: "31-10" },
+        { kategori: "I. Aktivite Seviyesi", max: 35, kesinAz: "**", muhtemelAz: "35-34", tipik: "33-26", muhtemelFazla: "25-22", kesinFazla: "21-7" },
+        { kategori: "J. Duyusal Girdi Düzenleme", max: 20, kesinAz: "**", muhtemelAz: "20-19", tipik: "18-15", muhtemelFazla: "14-13", kesinFazla: "12-4" },
+        { kategori: "K. Görsel Girdi Düzenleme", max: 20, kesinAz: "**", muhtemelAz: "20-19", tipik: "18-15", muhtemelFazla: "14-13", kesinFazla: "12-4" },
+        { kategori: "L. Duygusal ve Sosyal Cevaplar", max: 85, kesinAz: "**", muhtemelAz: "85-84", tipik: "83-65", muhtemelFazla: "64-55", kesinFazla: "54-17" },
+        { kategori: "M. Duyusal İşlem Davranışsal Sonuçları", max: 30, kesinAz: "**", muhtemelAz: "30-29", tipik: "28-22", muhtemelFazla: "21-19", kesinFazla: "18-6" },
+        { kategori: "N. Tepki Verme Eşiği", max: 15, kesinAz: "**", muhtemelAz: "15-14", tipik: "13-11", muhtemelFazla: "10-9", kesinFazla: "8-3" }
+    ]
+};
+
+// Tabloları oluştur
+function createNormatifTablolar() {
+    createModulasyonTablo();
+    createDavranissalTablo();
+    createDuyusalIslemTablo();
+}
+
+function createModulasyonTablo() {
+    const tbody = document.getElementById('modulasyonTablo');
+    tbody.innerHTML = '';
+    
+    normatifVeriler.modulasyon.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong>${item.faktor}</strong></td>
+            <td class="text-center"><strong>/${item.max}</strong></td>
+            <td class="text-center">
+                <div class="skor-range">${item.kesinAz}</div>
+                <div class="skor-range">${item.muhtemelAz}</div>
+            </td>
+            <td class="text-center bg-success text-white">
+                <div class="skor-range">${item.tipik}</div>
+            </td>
+            <td class="text-center">
+                <div class="skor-range">${item.muhtemelFazla}</div>
+                <div class="skor-range">${item.kesinFazla}</div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function createDavranissalTablo() {
+    const tbody = document.getElementById('davranissalTablo');
+    tbody.innerHTML = '';
+    
+    normatifVeriler.davranissal.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong>${item.ceyrek}</strong></td>
+            <td class="text-center"><strong>/${item.max}</strong></td>
+            <td class="text-center">
+                <div class="skor-range">${item.kesinAz}</div>
+                <div class="skor-range">${item.muhtemelAz}</div>
+            </td>
+            <td class="text-center bg-success text-white">
+                <div class="skor-range">${item.tipik}</div>
+            </td>
+            <td class="text-center">
+                <div class="skor-range">${item.muhtemelFazla}</div>
+                <div class="skor-range">${item.kesinFazla}</div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function createDuyusalIslemTablo() {
+    const tbody = document.getElementById('duyusalIslemTablo');
+    tbody.innerHTML = '';
+    
+    normatifVeriler.duyusalIslem.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong>${item.kategori}</strong></td>
+            <td class="text-center"><strong>/${item.max}</strong></td>
+            <td class="text-center">
+                <div class="skor-range">${item.kesinAz}</div>
+                <div class="skor-range">${item.muhtemelAz}</div>
+            </td>
+            <td class="text-center bg-success text-white">
+                <div class="skor-range">${item.tipik}</div>
+            </td>
+            <td class="text-center">
+                <div class="skor-range">${item.muhtemelFazla}</div>
+                <div class="skor-range">${item.kesinFazla}</div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+// Modal açıldığında tabloları oluştur
+document.getElementById('normatifTabloModal').addEventListener('show.bs.modal', function () {
+    createNormatifTablolar();
+});
+
+// Anlık skor hesaplama
+document.querySelectorAll('.score-input').forEach(input => {
+    input.addEventListener('input', function() {
+        const score = parseInt(this.value);
+        const fieldName = this.name;
+        
+        if (!isNaN(score)) {
+            // AJAX ile kategori hesaplama
+            fetch('@Url.Action("CalculateCategory")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ fieldName, score })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    console.error('Kategori hesaplama hatası:', data.error);
+                    return;
+                }
+                updateCategoryBadge(this, data.category, data.color);
+            })
+            .catch(error => {
+                console.error('AJAX hatası:', error);
+            });
+        } else {
+            // Skor girilmediğinde varsayılan badge
+            const badge = this.parentElement.querySelector('.score-feedback .badge');
+            badge.textContent = 'Skor giriniz';
+            badge.className = 'badge bg-secondary';
+        }
+    });
+});
+
+function updateCategoryBadge(input, category, color) {
+    const badge = input.parentElement.querySelector('.score-feedback .badge');
+    badge.textContent = category;
+    badge.className = `badge bg-${color}`;
+}
+</script>

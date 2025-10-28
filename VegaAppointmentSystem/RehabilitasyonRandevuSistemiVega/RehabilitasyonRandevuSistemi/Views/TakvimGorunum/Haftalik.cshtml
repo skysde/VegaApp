@@ -1,0 +1,281 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.HaftalikTakvimViewModel
+@{
+    ViewData["Title"] = "📅 Haftalık Takvim";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <link rel="stylesheet" href="~/css/calendar-views.css" />
+}
+
+<!-- 📊 Haftalık İstatistikler -->
+<div class="row mb-4">
+    <div class="col-lg-2 col-md-6 mb-3">
+        <div class="dashboard-kpi primary">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="kpi-value">@Model.ToplamRandevuSayisi</div>
+            <div class="kpi-label">Toplam Randevu</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-chart-line"></i>
+                Ortalama: @Model.OrtalamaGunlukRandevu/gün
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-6 mb-3">
+        <div class="dashboard-kpi success">
+            <div class="kpi-icon">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="kpi-value">@Model.ToplamGelir.ToString("C0")</div>
+            <div class="kpi-label">Toplam Gelir</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-chart-line"></i>
+                Ortalama: @Model.OrtalamaGunlukGelir.ToString("C0")/gün
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-6 mb-3">
+        <div class="dashboard-kpi info">
+            <div class="kpi-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="kpi-value">@Model.HaftalikGunler.Sum(g => g.TerapistProgramlari.Sum(tp => tp.Randevular.Count(r => r.GrupSeansiMi)))</div>
+            <div class="kpi-label">Grup Seansları</div>
+            <div class="kpi-change">
+                <i class="fas fa-calendar-week"></i>
+                Bu hafta
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-6 mb-3">
+        <div class="dashboard-kpi warning">
+            <div class="kpi-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="kpi-value">@Model.HaftalikGunler.Sum(g => g.TerapistProgramlari.Sum(tp => tp.Randevular.Count(r => !r.GrupSeansiMi)))</div>
+            <div class="kpi-label">Bireysel Seanslar</div>
+            <div class="kpi-change">
+                <i class="fas fa-calendar-week"></i>
+                Bu hafta
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-6 mb-3">
+        <div class="dashboard-kpi danger">
+            <div class="kpi-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="kpi-value">@Model.EnYogunGun</div>
+            <div class="kpi-label">En Yoğun Gün</div>
+            <div class="kpi-change">
+                <i class="fas fa-info-circle"></i>
+                En az: @Model.EnAzYogunGun randevu
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- 📅 Haftalık Takvim Grid -->
+<div class="weekly-calendar-grid">
+    <div class="weekly-calendar-table">
+        <table class="table table-bordered mb-0">
+            <thead>
+                <tr>
+                    <th class="time-header">Saat</th>
+                    @foreach (var gun in Model.HaftalikGunler)
+                    {
+                        <th class="day-header @(gun.SecilenTarih.Date == DateTime.Today.Date ? "today" : "")">
+                            <div class="day-info">
+                                <div class="day-name">@gun.SecilenTarih.ToString("ddd")</div>
+                                <div class="day-date">@gun.SecilenTarih.ToString("dd")</div>
+                                <div class="day-stats">
+                                    <span class="appointment-count">@gun.TerapistProgramlari.Sum(tp => tp.ToplamRandevuSayisi)</span>
+                                </div>
+                            </div>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var saatSlotlari = new[] { "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00" };
+                }
+                @foreach (var saat in saatSlotlari)
+                {
+                    <tr>
+                        <td class="time-header">@saat</td>
+                        @foreach (var gun in Model.HaftalikGunler)
+                        {
+                            var saatTimeSpan = TimeSpan.Parse(saat);
+                            var slottakiRandevular = gun.TerapistProgramlari
+                                .SelectMany(tp => tp.Randevular)
+                                .Where(r => r.Baslangic.TimeOfDay <= saatTimeSpan && r.Bitis.TimeOfDay > saatTimeSpan)
+                                .ToList();
+                            
+                            <td class="weekly-cell @(gun.SecilenTarih.Date == DateTime.Today.Date ? "today" : "")" 
+                                data-tarih="@gun.SecilenTarih.ToString("yyyy-MM-dd")" 
+                                data-saat="@saat">
+                                
+                                @if (slottakiRandevular.Any())
+                                {
+                                    @foreach (var randevu in slottakiRandevular.Take(3))
+                                    {
+                                        <div class="appointment-card @(randevu.GrupSeansiMi ? "group-session" : "")" 
+                                             data-randevu-id="@randevu.Id"
+                                             data-randevu-durum="@((int)randevu.RandevuDurumu)"
+                                             data-randevu-tur="@randevu.RandevuTuru"
+                                             onclick="randevuDetay(@randevu.Id)"
+                                             title="@randevu.DanisanAdi - @randevu.UzmanlikAlani">
+                                            
+                                            <div class="appointment-info">
+                                                <div class="appointment-patient">
+                                                    @if (randevu.GrupSeansiMi)
+                                                    {
+                                                        <i class="fas fa-users me-1"></i>
+                                                        @if (randevu.GrupKatilimciIsimleri != null && randevu.GrupKatilimciIsimleri.Any())
+                                                        {
+                                                            <span>@randevu.GrupKatilimciIsimleriText</span>
+                                                        }
+                                                        else if (!string.IsNullOrEmpty(randevu.DanisanAdi))
+                                                        {
+                                                            <span>@randevu.DanisanAdi</span>
+                                                            @if (randevu.GrupKatilimciSayisi > 1)
+                                                            {
+                                                                <small class="text-muted">+@(randevu.GrupKatilimciSayisi - 1) kişi</small>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Grup Seansı (@randevu.GrupKatilimciSayisi kişi)</span>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="fas fa-user me-1"></i>
+                                                        @randevu.DanisanAdi
+                                                    }
+                                                </div>
+                                                <div class="appointment-time">
+                                                    🕐 @randevu.SaatAraligi
+                                                </div>
+                                                <div class="appointment-type">
+                                                    🧠 @randevu.UzmanlikAlani
+                                                    @if (randevu.GrupSeansiMi)
+                                                    {
+                                                        <span class="group-indicator">👥</span>
+                                                    }
+                                                </div>
+                                                @if (randevu.Ucret > 0)
+                                                {
+                                                    <div class="appointment-price">
+                                                        💰 @randevu.UcretText
+                                                        @if (randevu.GrupSeansiMi && randevu.GrupKatilimciSayisi > 1)
+                                                        {
+                                                            <small class="text-muted">(@randevu.GrupKatilimciSayisi kişi)</small>
+                                                        }
+                                                    </div>
+                                                }
+                                                
+                                                <!-- Sadece değerlendirme için etiket -->
+                                                @if (randevu.RandevuTuru == RehabilitasyonRandevuSistemi.Models.Enums.RandevuTuru.Degerlendirme)
+                                                {
+                                                    <div class="degerlendirme-etiket">
+                                                        <i class="fas fa-clipboard-check me-1"></i>
+                                                        <span class="fw-semibold">Değerlendirme</span>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (slottakiRandevular.Count > 3)
+                                    {
+                                        <div class="more-appointments">
+                                            +@(slottakiRandevular.Count - 3) daha
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="empty-slot" 
+                                         onclick="yeniRandevuEkle('@gun.SecilenTarih.ToString("yyyy-MM-dd")', '@saat', 0)">
+                                        <i class="fas fa-plus"></i>
+                                    </div>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 📊 Günlük Özetler -->
+<div class="weekly-summary">
+    <h5 class="mb-3">📊 Haftalık Günlük Özetler</h5>
+    <div class="row">
+        @foreach (var gun in Model.HaftalikGunler)
+        {
+            <div class="col-md-6 col-lg-3 mb-3">
+                <div class="day-summary @(gun.SecilenTarih.Date == DateTime.Today.Date ? "today" : "")">
+                    <div class="day-name">@gun.SecilenTarih.ToString("dddd")</div>
+                    <div class="day-date">@gun.SecilenTarih.ToString("dd MMMM")</div>
+                    <div class="day-appointments">@gun.TerapistProgramlari.Sum(tp => tp.ToplamRandevuSayisi) randevu</div>
+                    <div class="day-revenue">@gun.TerapistProgramlari.Sum(tp => tp.ToplamGelir).ToString("C0")</div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 📅 Haftalık takvim navigasyonu
+        function navigateToWeek(tarih) {
+            window.location.href = `/TakvimGorunum/Haftalik?baslangicTarihi=${tarih}`;
+        }
+
+        // 🔄 Haftalık takvimi yenile
+        function refreshWeeklyCalendar() {
+            location.reload();
+        }
+
+        // 🎯 Randevu detayı göster
+        function randevuDetay(randevuId) {
+            window.open(`/Randevu/Detay/${randevuId}`, '_blank');
+        }
+
+        // ➕ Yeni randevu ekle
+        function yeniRandevuEkle(tarih, saat, grupSeansiMi) {
+            window.open(`/Randevu/Ekle?tarih=${tarih}&saat=${saat}&grupSeansiMi=${grupSeansiMi}`, '_blank');
+        }
+
+        // 📊 Haftalık takvim animasyonları
+        document.addEventListener('DOMContentLoaded', function() {
+            // Günlük özet kartlarına hover efekti
+            document.querySelectorAll('.day-summary').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Bugünün hücresini vurgula
+            const todayCells = document.querySelectorAll('.today');
+            todayCells.forEach(cell => {
+                cell.style.borderColor = 'var(--primary-color)';
+                cell.style.borderWidth = '2px';
+            });
+        });
+    </script>
+} 

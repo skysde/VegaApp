@@ -1,0 +1,242 @@
+@{
+    ViewData["Title"] = ViewData["Tip"]?.ToString() == "terapist" ? "Yeni Terapist İzni Ekle" : "Yeni Personel İzni Ekle";
+    var tip = ViewData["Tip"]?.ToString() ?? "terapist";
+    var id = ViewData["Id"]?.ToString();
+    var terapist = ViewData["Terapist"] as RehabilitasyonRandevuSistemi.Models.Terapist;
+    var personel = ViewData["Personel"] as RehabilitasyonRandevuSistemi.Models.Personel;
+    
+    // Kişi listeleri
+    var terapistler = ViewData["Terapistler"] as List<RehabilitasyonRandevuSistemi.Models.Terapist> ?? new List<RehabilitasyonRandevuSistemi.Models.Terapist>();
+    var personeller = ViewData["Personeller"] as List<RehabilitasyonRandevuSistemi.Models.Personel> ?? new List<RehabilitasyonRandevuSistemi.Models.Personel>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 📋 İzin Ekleme Formu -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="card-title gradient-text mb-0">
+                        <i class="fas fa-calendar-plus kpi-icon me-2"></i>
+                        @(tip == "terapist" ? "Yeni Terapist İzni Ekle" : "Yeni Personel İzni Ekle")
+                    </h1>
+                </div>
+                <div class="btn-group-modern">
+                    <a href="@Url.Action("Index", new { tip = tip })" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>
+                        Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <form method="post" action="@Url.Action("Ekle")" id="izinForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="tip" value="@tip" />
+                
+                <!-- 👤 Kişi Seçimi -->
+                <div class="person-selection">
+                    <label class="form-label" for="kisiId">
+                        <i class="fas fa-user me-1"></i>
+                        @(tip == "terapist" ? "Terapist Seçin" : "Personel Seçin") <span class="required">*</span>
+                    </label>
+                    <select class="form-select" id="kisiId" name="id" required 
+                            style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <option value="0">@(tip == "terapist" ? "Terapist seçin..." : "Personel seçin...")</option>
+                        
+                        @if (tip == "terapist")
+                        {
+                            @foreach (var t in terapistler)
+                            {
+                                var isSelected = terapist?.Id == t.Id ? "selected" : "";
+                                <option value="@t.Id" selected="@isSelected">@t.AdSoyad</option>
+                            }
+                        }
+                        else if (tip == "personel")
+                        {
+                            @foreach (var p in personeller)
+                            {
+                                var isSelected = personel?.Id == p.Id ? "selected" : "";
+                                <option value="@p.Id" selected="@isSelected">@p.Ad @p.Soyad</option>
+                            }
+                        }
+                    </select>
+                    <div class="form-text">
+                        @if (tip == "terapist")
+                        {
+                            <span>İzin eklenecek terapisti seçin. Sadece aktif terapistler listelenmektedir.</span>
+                        }
+                        else
+                        {
+                            <span>İzin eklenecek personeli seçin. Sadece aktif personel listelenmektedir.</span>
+                        }
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="baslangicTarihi">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                Başlangıç Tarihi <span class="required">*</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                                   id="baslangicTarihi" 
+                                   name="baslangicTarihi" 
+                                   required 
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <div class="form-text">İzin başlangıç tarihini seçin</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="bitisTarihi">
+                                <i class="fas fa-calendar-check me-1"></i>
+                                Bitiş Tarihi <span class="required">*</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                                   id="bitisTarihi" 
+                                   name="bitisTarihi" 
+                                   required 
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <div class="form-text">İzin bitiş tarihini seçin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="izinTuru">
+                                <i class="fas fa-tag me-1"></i>
+                                İzin Türü <span class="required">*</span>
+                            </label>
+                            <select class="form-select" id="izinTuru" name="izinTuru" required 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">İzin türünü seçin</option>
+                                <option value="YillikIzin">Yıllık İzin</option>
+                                <option value="HastalikIznı">Hastalık İzni</option>
+                                <option value="DogumIznı">Doğum İzni</option>
+                                <option value="OlumIznı">Ölüm İzni</option>
+                                <option value="EgitimIznı">Eğitim İzni</option>
+                                <option value="SaglikIznı">Sağlık İzni</option>
+                                <option value="ResmiIznı">Resmi İzin</option>
+                                <option value="OzelIznı">Özel İzin</option>
+                            </select>
+                            <div class="form-text">İzin türünü seçin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="aciklama">
+                        <i class="fas fa-comment me-1"></i>
+                        Açıklama
+                    </label>
+                    <textarea class="form-control" 
+                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                              id="aciklama" 
+                              name="aciklama" 
+                              rows="4" 
+                              placeholder="İzin ile ilgili açıklama yazın..."></textarea>
+                    <div class="form-text">İzin hakkında detaylı açıklama (isteğe bağlı)</div>
+                </div>
+
+                <div class="btn-group-modern">
+                    <button type="submit" class="btn-modern btn-primary">
+                        <i class="fas fa-save me-1"></i>
+                        İzni Kaydet
+                    </button>
+                    
+                    <a href="@Url.Action("Index", new { tip = tip })" class="btn-modern btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>
+                        İptal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Başlangıç tarihi değiştiğinde bitiş tarihini güncelle
+        document.getElementById('baslangicTarihi').addEventListener('change', function() {
+            const baslangicTarihi = this.value;
+            const bitisTarihiInput = document.getElementById('bitisTarihi');
+            
+            // Bitiş tarihi başlangıç tarihinden önceyse, bitiş tarihini başlangıç tarihine eşitle
+            if (bitisTarihiInput.value < baslangicTarihi) {
+                bitisTarihiInput.value = baslangicTarihi;
+            }
+            
+            // Bitiş tarihinin minimum değerini başlangıç tarihi yap
+            bitisTarihiInput.min = baslangicTarihi;
+        });
+
+        // Form gönderilmeden önce kontroller
+        document.getElementById('izinForm').addEventListener('submit', function(e) {
+            const kisiId = document.getElementById('kisiId').value;
+            const baslangicTarihi = document.getElementById('baslangicTarihi').value;
+            const bitisTarihi = document.getElementById('bitisTarihi').value;
+            const izinTuru = document.getElementById('izinTuru').value;
+            
+            console.log('Form validasyonu:', { kisiId, baslangicTarihi, bitisTarihi, izinTuru });
+            
+            // Kişi seçimi kontrolü
+            if (!kisiId || kisiId === '0') {
+                e.preventDefault();
+                alert('Lütfen bir kişi seçin!');
+                return false;
+            }
+            
+            // İzin türü kontrolü
+            if (!izinTuru) {
+                e.preventDefault();
+                alert('Lütfen bir izin türü seçin!');
+                return false;
+            }
+            
+            // Tarih kontrolü
+            if (!baslangicTarihi || !bitisTarihi) {
+                e.preventDefault();
+                alert('Lütfen başlangıç ve bitiş tarihlerini seçin!');
+                return false;
+            }
+            
+            if (bitisTarihi < baslangicTarihi) {
+                e.preventDefault();
+                alert('Bitiş tarihi başlangıç tarihinden önce olamaz!');
+                return false;
+            }
+            
+            // Bugünün tarihini al (YYYY-MM-DD formatında)
+            const bugun = new Date();
+            const bugunString = bugun.getFullYear() + '-' + 
+                String(bugun.getMonth() + 1).padStart(2, '0') + '-' + 
+                String(bugun.getDate()).padStart(2, '0');
+            
+            console.log('Tarih karşılaştırması:', { baslangicTarihi, bugunString });
+            
+            // Sadece gerçekten geçmiş tarihler için uyarı ver
+            if (baslangicTarihi < bugunString) {
+                if (!confirm('Geçmiş bir tarih seçtiniz. Devam etmek istediğinizden emin misiniz?')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+            
+            console.log('Form validasyonu başarılı, submit ediliyor...');
+        });
+    </script>
+}

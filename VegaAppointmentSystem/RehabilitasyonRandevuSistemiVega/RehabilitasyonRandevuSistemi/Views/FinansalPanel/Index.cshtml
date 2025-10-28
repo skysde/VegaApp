@@ -1,0 +1,585 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.FinansalPanelViewModel
+
+@{
+    ViewData["Title"] = "Finansal Panel";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 🎯 Sayfa Başlığı -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="card-title gradient-text mb-0">
+                                <i class="fas fa-chart-pie kpi-icon me-2"></i>
+                                Finansal Panel
+                            </h1>
+                            <p class="text-muted mb-0">Kapsamlı finansal yönetim ve analiz dashboard'u</p>
+                        </div>
+                        <div class="btn-group-modern">
+                            <button type="button" class="btn-modern btn-outline-primary" id="refreshDashboard">
+                                <i class="fas fa-sync-alt"></i>Yenile
+                            </button>
+                            <div class="dropdown">
+                                <button class="btn-modern btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-download me-1"></i>Export
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" id="exportCariExcel"><i class="fas fa-file-excel me-2"></i>Cari Hesaplar</a></li>
+                                    <li><a class="dropdown-item" href="#" id="exportOdemeExcel"><i class="fas fa-file-excel me-2"></i>Ödemeler</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4" id="ozetKartlari">
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="kpi-value">@Model.OzetKartlari.ToplamBakiye.ToString("C")</div>
+                <div class="kpi-label">Toplam Bakiye</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +5%
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi danger">
+                <div class="kpi-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-value">@Model.OzetKartlari.ToplamBorc.ToString("C")</div>
+                <div class="kpi-label">Toplam Borç</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    -3%
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="kpi-value">@Model.OzetKartlari.ToplamOdeme.ToString("C")</div>
+                <div class="kpi-label">Toplam Ödeme</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +8%
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="kpi-value">@Model.OzetKartlari.BuAyGelir.ToString("C")</div>
+                <div class="kpi-label">Bu Ay Gelir</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    @Model.OzetKartlari.GelirDegisimi.ToString("+0.0;-0.0;0")%
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="kpi-value">@Model.OzetKartlari.BuAyGider.ToString("C")</div>
+                <div class="kpi-label">Bu Ay Gider</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    @Model.OzetKartlari.GiderDegisimi.ToString("+0.0;-0.0;0")%
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <div class="dashboard-kpi info">
+                <div class="kpi-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="kpi-value @(Model.OzetKartlari.NetKar >= 0 ? "text-success" : "text-danger")">@((Model.OzetKartlari.BuAyGelir - Model.OzetKartlari.BuAyGider).ToString("C"))</div>
+                <div class="kpi-label">Net Kar</div>
+                <div class="kpi-change @(Model.OzetKartlari.NetKar >= 0 ? "positive" : "negative")">
+                    <i class="fas fa-arrow-@(Model.OzetKartlari.NetKar >= 0 ? "up" : "down")"></i>
+                    @(Model.OzetKartlari.NetKar >= 0 ? "+" : "")@((Model.OzetKartlari.BuAyGelir - Model.OzetKartlari.BuAyGider).ToString("C"))
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Tab Navigation -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="finansalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.AktifTab == "genel" ? "active" : "")" id="genel-tab" data-bs-toggle="tab" data-bs-target="#genel" type="button" role="tab">
+                        <i class="fas fa-tachometer-alt me-2"></i>Genel Bakış
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.AktifTab == "cari" ? "active" : "")" id="cari-tab" data-bs-toggle="tab" data-bs-target="#cari" type="button" role="tab">
+                        <i class="fas fa-users me-2"></i>Cari Hesaplar
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.AktifTab == "odeme" ? "active" : "")" id="odeme-tab" data-bs-toggle="tab" data-bs-target="#odeme" type="button" role="tab">
+                        <i class="fas fa-money-bill-wave me-2"></i>Ödeme İşlemleri
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.AktifTab == "gider-gelir" ? "active" : "")" id="gider-gelir-tab" data-bs-toggle="tab" data-bs-target="#gider-gelir" type="button" role="tab">
+                        <i class="fas fa-chart-pie me-2"></i>Gider-Gelir Analizi
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 📊 Tab Content -->
+    <div class="tab-content" id="finansalTabContent">
+        <!-- 🏠 Genel Bakış Tab -->
+        <div class="tab-pane fade @(Model.AktifTab == "genel" ? "show active" : "")" id="genel" role="tabpanel">
+            <div class="row">
+                <!-- 📈 Trend Grafik -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-line text-primary me-2"></i>Son 7 Gün Trend
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="trendChart" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 📊 Kategori Dağılımı -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-pie text-success me-2"></i>Kategori Dağılımı
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="kategoriChart" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 📋 Son İşlemler -->
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-money-bill-wave text-success me-2"></i>Son Ödemeler
+                            </h5>
+                            <button class="btn btn-sm btn-outline-primary" id="hizliOdemeBtn">
+                                <i class="fas fa-plus me-1"></i>Hızlı Ödeme
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Danışan</th>
+                                            <th>Tutar</th>
+                                            <th>Tarih</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var odeme in Model.SonOdemeler.Take(5))
+                                        {
+                                            <tr>
+                                                <td>@odeme.DanisanAdSoyad</td>
+                                                <td class="text-success fw-bold">@odeme.Tutar.ToString("C")</td>
+                                                <td>@odeme.Tarih.ToString("dd.MM.yyyy")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-receipt text-warning me-2"></i>Son Giderler
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Açıklama</th>
+                                            <th>Tutar</th>
+                                            <th>Tarih</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var gider in Model.SonGiderler.Take(5))
+                                        {
+                                            <tr>
+                                                <td>@gider.Aciklama</td>
+                                                <td class="text-danger fw-bold">@gider.Tutar.ToString("C")</td>
+                                                <td>@gider.Tarih.ToString("dd.MM.yyyy")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👥 Cari Hesaplar Tab -->
+        <div class="tab-pane fade @(Model.AktifTab == "cari" ? "show active" : "")" id="cari" role="tabpanel">
+            <!-- 🔍 Gelişmiş Filtreleme Formu -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-filter me-2"></i>Gelişmiş Filtreleme
+                        <button class="btn btn-sm btn-outline-secondary float-end" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </h6>
+                </div>
+                <div class="collapse" id="filterCollapse">
+                    <div class="card-body">
+                        <form id="advancedFilterForm">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-label">Arama Terimi</label>
+                                    <input type="text" class="form-control" id="cariSearch" placeholder="Danışan ara...">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Bakiye Durumu</label>
+                                    <select class="form-select" id="cariBakiyeFilter">
+                                        <option value="">Tüm Durumlar</option>
+                                        <option value="Borclu">Borçlu</option>
+                                        <option value="Alacakli">Alacaklı</option>
+                                        <option value="Sifir">Sıfır</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Min Tutar</label>
+                                    <input type="number" class="form-control" id="minTutar" placeholder="0.00" step="0.01">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Max Tutar</label>
+                                    <input type="number" class="form-control" id="maxTutar" placeholder="999999.99" step="0.01">
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Terapist</label>
+                                    <select class="form-select" id="terapistFilter">
+                                        <option value="">Tüm Terapistler</option>
+                                        <!-- Terapistler AJAX ile yüklenecek -->
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Uzmanlık Alanı</label>
+                                    <select class="form-select" id="uzmanlikFilter">
+                                        <option value="">Tüm Alanlar</option>
+                                        <!-- Uzmanlık alanları AJAX ile yüklenecek -->
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Sıralama</label>
+                                    <select class="form-select" id="sortBy">
+                                        <option value="AdSoyad">Danışan Adı</option>
+                                        <option value="Bakiye">Bakiye</option>
+                                        <option value="ToplamBorc">Toplam Borç</option>
+                                        <option value="ToplamOdeme">Toplam Ödeme</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Yön</label>
+                                    <select class="form-select" id="sortDirection">
+                                        <option value="asc">Artan</option>
+                                        <option value="desc">Azalan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary" id="applyFilters">
+                                        <i class="fas fa-search me-1"></i>Filtrele
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" id="clearFilters">
+                                        <i class="fas fa-times me-1"></i>Temizle
+                                    </button>
+                                    <div class="btn-group">
+                                        <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                            <i class="fas fa-file-excel me-1"></i>Export
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#" id="exportCariBtn">
+                                                <i class="fas fa-users me-2"></i>Cari Hesaplar
+                                            </a></li>
+                                            <li><a class="dropdown-item" href="#" id="exportOdemelerBtn">
+                                                <i class="fas fa-money-bill-wave me-2"></i>Ödeme Geçmişi
+                                            </a></li>
+                                            <li><a class="dropdown-item" href="#" id="exportFinansalOzetBtn">
+                                                <i class="fas fa-chart-bar me-2"></i>Finansal Özet
+                                            </a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🔄 Toplu İşlemler Toolbar -->
+            <div class="row mb-3" id="bulkActionsToolbar" style="display: none;">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body py-2">
+                            <div class="d-flex align-items-center">
+                                <span class="me-3">
+                                    <strong id="selectedCount">0</strong> öğe seçildi
+                                </span>
+                                <div class="btn-group me-2">
+                                    <button class="btn btn-sm btn-outline-primary" id="selectAllBtn">
+                                        <i class="fas fa-check-square me-1"></i>Tümünü Seç
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" id="deselectAllBtn">
+                                        <i class="fas fa-square me-1"></i>Seçimi Kaldır
+                                    </button>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-success" id="bulkPaymentBtn">
+                                        <i class="fas fa-money-bill-wave me-1"></i>Toplu Ödeme
+                                    </button>
+                                    <button class="btn btn-sm btn-warning" id="bulkReminderBtn">
+                                        <i class="fas fa-bell me-1"></i>Hatırlatma Gönder
+                                    </button>
+                                    <button class="btn btn-sm btn-info" id="bulkExportBtn">
+                                        <i class="fas fa-file-excel me-1"></i>Seçilenleri Export
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped" id="cariTable">
+                    <thead>
+                        <tr>
+                            <th width="50">
+                                <input type="checkbox" id="selectAllCheckbox" class="form-check-input">
+                            </th>
+                            <th>Danışan</th>
+                            <th>Terapist</th>
+                            <th>Toplam Borç</th>
+                            <th>Toplam Ödeme</th>
+                            <th>Bakiye</th>
+                            <th>Durum</th>
+                            <th width="100">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cari in Model.CariOzetleri)
+                        {
+                            <tr data-danisan-id="@cari.DanisanId">
+                                <td>
+                                    <input type="checkbox" class="form-check-input row-checkbox" value="@cari.DanisanId">
+                                </td>
+                                <td>@cari.AdSoyad</td>
+                                <td>@cari.TerapistAdi</td>
+                                <td class="text-danger">@cari.ToplamBorc.ToString("C")</td>
+                                <td class="text-success">@cari.ToplamOdeme.ToString("C")</td>
+                                <td class="@(cari.Bakiye < 0 ? "text-danger" : cari.Bakiye > 0 ? "text-success" : "text-muted") fw-bold">@cari.Bakiye.ToString("C")</td>
+                                <td>
+                                    @if (cari.Bakiye < 0)
+                                    {
+                                        <span class="badge bg-danger">Borçlu</span>
+                                    }
+                                    else if (cari.Bakiye > 0)
+                                    {
+                                        <span class="badge bg-success">Alacaklı</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Sıfır</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary btn-sm" onclick="viewDanisanDetail(@cari.DanisanId)" title="Detay">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline-success btn-sm" onclick="addPayment(@cari.DanisanId)" title="Ödeme Ekle">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 💰 Ödeme İşlemleri Tab -->
+        <div class="tab-pane fade @(Model.AktifTab == "odeme" ? "show active" : "")" id="odeme" role="tabpanel">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="date" class="form-control" id="odemeBaslangic" placeholder="Başlangıç Tarihi">
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" id="odemeBitis" placeholder="Bitiş Tarihi">
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" id="odemeDurumuFilter">
+                        <option value="">Tüm Durumlar</option>
+                        <option value="Odendi">Ödendi</option>
+                        <option value="Odenmedi">Ödenmedi</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100" id="odemeFilterBtn">
+                        <i class="fas fa-filter me-1"></i>Filtrele
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-striped" id="odemeTable">
+                    <thead>
+                        <tr>
+                            <th>Danışan</th>
+                            <th>Tutar</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th>Açıklama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var odeme in Model.SonOdemeler)
+                        {
+                            <tr>
+                                <td>@odeme.DanisanAdSoyad</td>
+                                <td class="fw-bold">@odeme.Tutar.ToString("C")</td>
+                                <td>@odeme.Tarih.ToString("dd.MM.yyyy")</td>
+                                <td>
+                                    @if (odeme.OdemeAlindi)
+                                    {
+                                        <span class="badge bg-success">Ödendi</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">Ödenmedi</span>
+                                    }
+                                </td>
+                                <td>@odeme.Aciklama</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 📊 Gider-Gelir Analizi Tab -->
+        <div class="tab-pane fade @(Model.AktifTab == "gider-gelir" ? "show active" : "")" id="gider-gelir" role="tabpanel">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-pie text-success me-2"></i>Gelir Kategorileri
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="gelirKategoriChart" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-pie text-danger me-2"></i>Gider Kategorileri
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="giderKategoriChart" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 💰 Hızlı Ödeme Modal -->
+<div class="modal fade" id="hizliOdemeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus-circle text-primary me-2"></i>Hızlı Ödeme Ekle
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="hizliOdemeModalBody">
+                <!-- AJAX ile yüklenecek -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🔄 Loading Spinner -->
+<div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Yükleniyor...</span>
+    </div>
+    <p class="mt-2">Veriler yükleniyor...</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/finansal-panel.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // JavaScript fonksiyonları finansal-panel.js dosyasında yönetiliyor
+        // Duplicate yükleme önlendi
+    </script>
+}

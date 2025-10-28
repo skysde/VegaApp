@@ -1,0 +1,140 @@
+@model RehabilitasyonRandevuSistemi.Models.Doktor
+@{
+    ViewData["Title"] = "Doktor Detayları - " + Model.AdSoyad;
+}
+
+<div class="container-fluid py-4">
+    <!-- Başlık ve İşlemler -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="card-title gradient-text mb-0">
+                        <i class="fas fa-user-md kpi-icon me-2"></i>
+                        @Model.AdSoyad
+                    </h2>
+                    <p class="text-muted mb-0">Doktor detay bilgileri</p>
+                </div>
+                <div class="btn-group-modern">
+                    <a href="@Url.Action("Index")" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Geri Dön
+                    </a>
+                    <a href="@Url.Action("Duzenle", new { id = Model.Id })" class="btn-modern btn-warning">
+                        <i class="fas fa-edit"></i> Düzenle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sol Kolon - Doktor Bilgileri -->
+        <div class="col-lg-8">
+            <!-- Temel Bilgiler -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-user kpi-icon me-2"></i> Temel Bilgiler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Ad Soyad</label>
+                                <p class="form-control-plaintext">@Model.AdSoyad</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Uzmanlık Alanı</label>
+                                <p class="form-control-plaintext">
+                                    @if (!string.IsNullOrEmpty(Model.UzmanlikAlani))
+                                    {
+                                        <span class="badge bg-info">@Model.UzmanlikAlani</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Belirtilmemiş</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Hastane/Kurum</label>
+                                <p class="form-control-plaintext">
+                                    @if (!string.IsNullOrEmpty(Model.HastaneKurum))
+                                    {
+                                        @Model.HastaneKurum
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Belirtilmemiş</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Durum Bilgileri -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle kpi-icon me-2"></i> Durum Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Durum</label>
+                                <p class="form-control-plaintext">
+                                    @if (Model.AktifMi)
+                                    {
+                                        <span class="badge bg-success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Pasif</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Oluşturulma Tarihi</label>
+                                <p class="form-control-plaintext">@Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ Kolon - İstatistikler -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-chart-bar"></i> İstatistikler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-primary">@Model.DanisanDoktorlar.Count</h4>
+                        <p class="text-muted">Takip Edilen Danışan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

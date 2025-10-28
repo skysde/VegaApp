@@ -1,0 +1,249 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.DuyuMotorTestViewModel
+@{
+    ViewData["Title"] = "Yeni Duyu Motor Testi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-brain text-primary"></i>
+                        Yeni Duyu Motor Testi Ekle
+                    </h3>
+                    <div class="card-tools">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Geri Dön
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="TestEkle" method="post" id="duyuMotorForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row">
+                            <!-- Sol Kolon - Temel Bilgiler -->
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Temel Bilgiler</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="DanisanId" class="form-label">Danışan *</label>
+                                            <select asp-for="DanisanId" class="form-select" asp-items="ViewBag.Danisanlar">
+                                                <option value="">Danışan Seçiniz</option>
+                                            </select>
+                                            <span asp-validation-for="DanisanId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="TerapistId" class="form-label">Terapist *</label>
+                                            <select asp-for="TerapistId" class="form-select" asp-items="ViewBag.Terapistler">
+                                                <option value="">Terapist Seçiniz</option>
+                                            </select>
+                                            <span asp-validation-for="TerapistId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="TestTarihi" class="form-label">Test Tarihi *</label>
+                                            <input asp-for="TestTarihi" type="date" class="form-control" />
+                                            <span asp-validation-for="TestTarihi" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="CocukAdi" class="form-label">Çocuğun Adı *</label>
+                                            <input asp-for="CocukAdi" class="form-control" placeholder="Çocuğun adını giriniz" />
+                                            <span asp-validation-for="CocukAdi" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Cinsiyet" class="form-label">Cinsiyet *</label>
+                                            <select asp-for="Cinsiyet" class="form-select" asp-items="ViewBag.Cinsiyetler">
+                                                <option value="">Cinsiyet Seçiniz</option>
+                                            </select>
+                                            <span asp-validation-for="Cinsiyet" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="DogumTarihi" class="form-label">Doğum Tarihi *</label>
+                                            <input asp-for="DogumTarihi" type="date" class="form-control" />
+                                            <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="AnketiUygulayan" class="form-label">Anketi Uygulayan *</label>
+                                            <input asp-for="AnketiUygulayan" class="form-control" placeholder="Anketi uygulayan kişinin adı" />
+                                            <span asp-validation-for="AnketiUygulayan" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sağ Kolon - Alt Ölçek Puanları -->
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Alt Ölçek Puanları</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="RegulasyonPuan" class="form-label">A. Regülasyon Aktivite seviyesi ve dikkat (0-6) *</label>
+                                            <input asp-for="RegulasyonPuan" type="number" min="0" max="6" class="form-control" />
+                                            <span asp-validation-for="RegulasyonPuan" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="DokunmaPuan" class="form-label">B. Dokunmanın duyusal olarak işlemlenmesi (0-9) *</label>
+                                            <input asp-for="DokunmaPuan" type="number" min="0" max="9" class="form-control" />
+                                            <span asp-validation-for="DokunmaPuan" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="HareketHiporeaktifPuan" class="form-label">C. Hareketin duyusal olarak işlemlenmesi - Hiporeaktif (0-4) *</label>
+                                            <input asp-for="HareketHiporeaktifPuan" type="number" min="0" max="4" class="form-control" />
+                                            <span asp-validation-for="HareketHiporeaktifPuan" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="HareketHiperreaktifPuan" class="form-label">C. Hareketin duyusal olarak işlemlenmesi - Hiperreaktif (0-7) *</label>
+                                            <input asp-for="HareketHiperreaktifPuan" type="number" min="0" max="7" class="form-control" />
+                                            <span asp-validation-for="HareketHiperreaktifPuan" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="DuygusalOlgunlukPuan" class="form-label">D. Duygusal olgunluk (0-10) *</label>
+                                            <input asp-for="DuygusalOlgunlukPuan" type="number" min="0" max="10" class="form-control" />
+                                            <span asp-validation-for="DuygusalOlgunlukPuan" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="MotorOlgunlukPuan" class="form-label">E. Hareket olgunluğu Motor planlama ve koordinasyon (0-15) *</label>
+                                            <input asp-for="MotorOlgunlukPuan" type="number" min="0" max="15" class="form-control" />
+                                            <span asp-validation-for="MotorOlgunlukPuan" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alt Ölçek Puanları Özet -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Puan Özeti</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p><strong>Toplam Ham Puan:</strong> <span id="toplamPuan">0</span></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p><strong>Yaş (Ay):</strong> <span id="yasAy">0</span> ay</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terapist Notları -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Terapist Notları ve Değerlendirmeler</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="TerapistNotlari" class="form-label">Terapist Notları</label>
+                                            <textarea asp-for="TerapistNotlari" class="form-control" rows="3" placeholder="Test sırasında gözlemlediğiniz önemli noktalar..."></textarea>
+                                            <span asp-validation-for="TerapistNotlari" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Oneriler" class="form-label">Öneriler</label>
+                                            <textarea asp-for="Oneriler" class="form-control" rows="3" placeholder="Aile ve çocuk için öneriler..."></textarea>
+                                            <span asp-validation-for="Oneriler" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="GenelDegerlendirme" class="form-label">Genel Değerlendirme</label>
+                                            <textarea asp-for="GenelDegerlendirme" class="form-control" rows="3" placeholder="Genel değerlendirme ve sonuç..."></textarea>
+                                            <span asp-validation-for="GenelDegerlendirme" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Butonları -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary me-2">
+                                        <i class="fas fa-times"></i> İptal
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Testi Kaydet ve Analiz Et
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Puan hesaplama
+        function hesaplaPuanlar() {
+            const regulasyon = parseInt(document.getElementById('RegulasyonPuan').value) || 0;
+            const dokunma = parseInt(document.getElementById('DokunmaPuan').value) || 0;
+            const hareketHipo = parseInt(document.getElementById('HareketHiporeaktifPuan').value) || 0;
+            const hareketHiper = parseInt(document.getElementById('HareketHiperreaktifPuan').value) || 0;
+            const duygusal = parseInt(document.getElementById('DuygusalOlgunlukPuan').value) || 0;
+            const motor = parseInt(document.getElementById('MotorOlgunlukPuan').value) || 0;
+            
+            const toplam = regulasyon + dokunma + hareketHipo + hareketHiper + duygusal + motor;
+            document.getElementById('toplamPuan').textContent = toplam;
+        }
+
+        // Yaş hesaplama
+        function hesaplaYas() {
+            const dogumTarihi = document.getElementById('DogumTarihi').value;
+            if (dogumTarihi) {
+                const dogum = new Date(dogumTarihi);
+                const bugun = new Date();
+                const yasMs = bugun - dogum;
+                const yasAy = Math.floor(yasMs / (1000 * 60 * 60 * 24 * 30.44));
+                document.getElementById('yasAy').textContent = yasAy;
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const puanInputs = document.querySelectorAll('input[type="number"]');
+            puanInputs.forEach(input => {
+                input.addEventListener('input', hesaplaPuanlar);
+            });
+
+            document.getElementById('DogumTarihi').addEventListener('change', hesaplaYas);
+        });
+    </script>
+}

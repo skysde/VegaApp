@@ -1,0 +1,329 @@
+@{
+    ViewData["Title"] = "Yeni Devamsızlık Ekle";
+    var tip = ViewData["Tip"] as RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi? ?? RehabilitasyonRandevuSistemi.Models.Enums.DevamsizlikTipi.Danisan;
+    var tipString = tip.ToString().ToLower();
+    var id = ViewData["Id"]?.ToString();
+    var danisan = ViewData["Danisan"] as RehabilitasyonRandevuSistemi.Models.Danisan;
+    var terapist = ViewData["Terapist"] as RehabilitasyonRandevuSistemi.Models.Terapist;
+    var personel = ViewData["Personel"] as RehabilitasyonRandevuSistemi.Models.Personel;
+    
+    // Kişi listesi - ViewData["KisiListesi"] kullan
+    var kisiListesi = ViewData["KisiListesi"];
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 📋 Dinamik Devamsızlık Ekleme Formu -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="card-title gradient-text mb-0">
+                        <i class="@(tipString == "danisan" ? "fas fa-users" : tipString == "terapist" ? "fas fa-user-md" : "fas fa-users-cog") kpi-icon me-2"></i>
+                        @(tipString == "danisan" ? "Danışan" : tipString == "terapist" ? "Terapist" : "Personel") Devamsızlığı Ekle
+                    </h1>
+                </div>
+                <div class="btn-group-modern">
+                    <a href="@Url.Action("Index", new { tip = tip })" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <!-- 👤 Dinamik Kişi Seçimi -->
+            <div class="person-selection">
+                <label class="form-label" for="kisiId">
+                    <i class="fas fa-user"></i>
+                    @(tipString == "danisan" ? "Danışan Seçin" : tipString == "terapist" ? "Terapist Seçin" : "Personel Seçin") <span class="required">*</span>
+                </label>
+                <select class="form-control" id="kisiId" name="kisiId" required 
+                        style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                    <option value="">@(tipString == "danisan" ? "Danışan seçin..." : tipString == "terapist" ? "Terapist seçin..." : "Personel seçin...")</option>
+                    
+                    @if (tipString == "danisan" && kisiListesi is List<RehabilitasyonRandevuSistemi.Models.Danisan> danisanListesi)
+                    {
+                        @foreach (var d in danisanListesi)
+                        {
+                            var isSelected = danisan?.Id == d.Id ? "selected" : "";
+                            <option value="@d.Id" selected="@isSelected">@d.AdSoyad</option>
+                        }
+                    }
+                    else if (tipString == "terapist" && kisiListesi is List<RehabilitasyonRandevuSistemi.Models.Terapist> terapistListesi)
+                    {
+                        @foreach (var t in terapistListesi)
+                        {
+                            var isSelected = terapist?.Id == t.Id ? "selected" : "";
+                            <option value="@t.Id" selected="@isSelected">@t.AdSoyad</option>
+                        }
+                    }
+                    else if (tipString == "personel" && kisiListesi is List<RehabilitasyonRandevuSistemi.Models.Personel> personelListesi)
+                    {
+                        @foreach (var p in personelListesi)
+                        {
+                            var isSelected = personel?.Id == p.Id ? "selected" : "";
+                            <option value="@p.Id" selected="@isSelected">@p.Ad @p.Soyad</option>
+                        }
+                    }
+                </select>
+                <div class="form-text">Devamsızlık kaydı eklenecek kişiyi seçin</div>
+            </div>
+
+
+            <form method="post" action="@Url.Action("Ekle")" id="devamsizlikForm">
+                <input type="hidden" name="tip" value="@tipString" />
+                <input type="hidden" name="id" id="hiddenId" value="" />
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="tarih">
+                                <i class="fas fa-calendar-alt"></i>
+                                Devamsızlık Tarihi <span class="required">*</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                                   id="tarih" 
+                                   name="tarih" 
+                                   required 
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <div class="form-text">Devamsızlık tarihini seçin</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="devamsizlikTuru">
+                                <i class="fas fa-tag"></i>
+                                Devamsızlık Türü <span class="required">*</span>
+                            </label>
+                            <select class="form-control" id="devamsizlikTuru" name="devamsizlikTuru" required 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Devamsızlık türünü seçin</option>
+                                <option value="Hastalik">Hastalık</option>
+                                <option value="GecKalma">Geç Kalma</option>
+                                <option value="ErkenCikis">Erken Çıkış</option>
+                                <option value="KisiselNeden">Kişisel Neden</option>
+                                <option value="RandevuyaGelmedi">Randevuya Gelmedi</option>
+                            </select>
+                            <div class="form-text">Devamsızlık türünü seçin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="mazeretliMi" 
+                               name="mazeretliMi" 
+                               value="true" />
+                        <label class="form-check-label" for="mazeretliMi">
+                            <i class="fas fa-check-circle"></i>
+                            Mazeretli Devamsızlık
+                        </label>
+                    </div>
+                    <div class="form-text">Bu devamsızlığın mazeretli olup olmadığını belirtin</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="aciklama">
+                        <i class="fas fa-comment"></i>
+                        Açıklama
+                    </label>
+                    <textarea class="form-control" 
+                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                              id="aciklama" 
+                              name="aciklama" 
+                              rows="3" 
+                              placeholder="Devamsızlık ile ilgili açıklama yazın..."></textarea>
+                    <div class="form-text">Devamsızlık hakkında detaylı açıklama (isteğe bağlı)</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="not">
+                        <i class="fas fa-sticky-note"></i>
+                        Not
+                    </label>
+                    <textarea class="form-control" 
+                              style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" 
+                              id="not" 
+                              name="not" 
+                              rows="2" 
+                              placeholder="Ek notlar..."></textarea>
+                    <div class="form-text">Ek notlar (isteğe bağlı)</div>
+                </div>
+
+                <div class="btn-group-modern">
+                    <button type="submit" class="btn-modern btn-primary">
+                        <i class="fas fa-save"></i>
+                        Devamsızlığı Kaydet
+                    </button>
+                    
+                    <a href="@Url.Action("Index", new { tip = tip })" class="btn-modern btn-secondary">
+                        <i class="fas fa-times"></i>
+                        İptal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/devamsizlik.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 🎯 Tip'e göre dinamik başlık güncelleme
+            const tip = '@tip';
+            updateFormForTip(tip);
+            
+            // Form gönderilmeden önce kontroller
+            document.getElementById('devamsizlikForm').addEventListener('submit', function(e) {
+                const kisiId = document.getElementById('kisiId').value;
+                const tarih = new Date(document.getElementById('tarih').value);
+                const bugun = new Date();
+                bugun.setHours(0, 0, 0, 0);
+                
+                // Kişi seçimi kontrolü
+                if (!kisiId) {
+                    e.preventDefault();
+                    const tipText = '@tipString' === 'danisan' ? 'danışan' : '@tipString' === 'terapist' ? 'terapist' : 'personel';
+                    alert(`Lütfen bir ${tipText} seçin!`);
+                    return false;
+                }
+                
+                // Tarih kontrolü
+                if (tarih > bugun) {
+                    e.preventDefault();
+                    alert('Gelecek bir tarih seçtiniz. Devamsızlık tarihi bugünden sonra olamaz!');
+                    return false;
+                }
+                
+                // Form verilerini güncelle
+                const form = this;
+                document.getElementById('hiddenId').value = kisiId; // Seçilen kişi ID'sini hidden field'a set et
+            });
+
+            // Devamsızlık türü değiştiğinde mazeretli checkbox'ını otomatik işaretle
+            document.getElementById('devamsizlikTuru').addEventListener('change', function() {
+                const mazeretliCheckbox = document.getElementById('mazeretliMi');
+                const mazeretliTurler = ['Hastalik', 'KisiselNeden'];
+                
+                if (mazeretliTurler.includes(this.value)) {
+                    mazeretliCheckbox.checked = true;
+                } else if (this.value === 'GecKalma' || this.value === 'ErkenCikis') {
+                    mazeretliCheckbox.checked = false;
+                }
+            });
+
+            // Duplicate kontrolü
+            const tarihInput = document.getElementById('tarih');
+            const kisiIdInput = document.getElementById('kisiId');
+            
+            if (tarihInput) {
+                tarihInput.addEventListener('change', function() {
+                    checkDuplicate();
+                });
+            }
+
+            if (kisiIdInput) {
+                kisiIdInput.addEventListener('change', function() {
+                    checkDuplicate();
+                });
+            }
+
+            function checkDuplicate() {
+                const tip = '@tip';
+                const entityId = kisiIdInput ? kisiIdInput.value : null;
+                const tarih = tarihInput ? tarihInput.value : null;
+
+                if (tip && entityId && tarih) {
+                    $.ajax({
+                        url: '/Devamsizlik/CheckDuplicate',
+                        type: 'GET',
+                        data: {
+                            tip: tip,
+                            entityId: entityId,
+                            tarih: tarih
+                        },
+                        success: function(response) {
+                            if (response.isDuplicate) {
+                                showDuplicateWarning();
+                            } else {
+                                hideDuplicateWarning();
+                            }
+                        },
+                        error: function() {
+                            hideDuplicateWarning();
+                        }
+                    });
+                }
+            }
+
+            function showDuplicateWarning() {
+                if ($('#duplicate-warning').length === 0) {
+                    $('#tarih').after(`
+                        <div id="duplicate-warning" class="alert alert-warning mt-2">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Bu kişi için aynı tarihte zaten devamsızlık kaydı bulunmaktadır.
+                        </div>
+                    `);
+                }
+            }
+
+            function hideDuplicateWarning() {
+                $('#duplicate-warning').remove();
+            }
+            
+            // 🎯 Tip'e göre form güncelleme fonksiyonu
+            function updateFormForTip(tip) {
+                const formContainer = document.querySelector('.form-container');
+                const formTitle = document.querySelector('.form-title');
+                const formIcon = document.querySelector('.form-title i');
+                const kisiLabel = document.querySelector('label[for="kisiId"]');
+                const kisiSelect = document.querySelector('#kisiId');
+                const kisiPlaceholder = kisiSelect.querySelector('option[value=""]');
+                
+                // Tip'e göre renk ve içerik güncelleme
+                switch(tip) {
+                    case 'danisan':
+                        formContainer.className = 'form-container danisan-form';
+                        formIcon.className = 'fas fa-users';
+                        formTitle.innerHTML = '<i class="fas fa-users"></i> Danışan Devamsızlığı Ekle';
+                        kisiLabel.innerHTML = '<i class="fas fa-user me-1"></i> Danışan Seçin <span class="required">*</span>';
+                        kisiPlaceholder.textContent = 'Danışan seçin...';
+                        break;
+                    case 'terapist':
+                        formContainer.className = 'form-container terapist-form';
+                        formIcon.className = 'fas fa-user-md';
+                        formTitle.innerHTML = '<i class="fas fa-user-md"></i> Terapist Devamsızlığı Ekle';
+                        kisiLabel.innerHTML = '<i class="fas fa-user me-1"></i> Terapist Seçin <span class="required">*</span>';
+                        kisiPlaceholder.textContent = 'Terapist seçin...';
+                        break;
+                    case 'personel':
+                        formContainer.className = 'form-container personel-form';
+                        formIcon.className = 'fas fa-users-cog';
+                        formTitle.innerHTML = '<i class="fas fa-users-cog"></i> Personel Devamsızlığı Ekle';
+                        kisiLabel.innerHTML = '<i class="fas fa-user me-1"></i> Personel Seçin <span class="required">*</span>';
+                        kisiPlaceholder.textContent = 'Personel seçin...';
+                        break;
+                }
+                
+                // Animasyon efekti
+                formContainer.style.transform = 'scale(0.98)';
+                formContainer.style.opacity = '0.8';
+                setTimeout(() => {
+                    formContainer.style.transform = 'scale(1)';
+                    formContainer.style.opacity = '1';
+                }, 200);
+            }
+        });
+    </script>
+}

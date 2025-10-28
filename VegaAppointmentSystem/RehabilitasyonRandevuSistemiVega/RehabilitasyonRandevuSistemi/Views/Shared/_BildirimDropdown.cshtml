@@ -1,0 +1,200 @@
+@using RehabilitasyonRandevuSistemi.Models
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="dropdown me-3">
+        <button class="btn btn-link position-relative text-decoration-none" 
+                type="button" 
+                id="bildirimDropdown" 
+                data-bs-toggle="dropdown" 
+                aria-expanded="false"
+                style="color: inherit; border: none; background: none;">
+            <i class="fas fa-bell fs-5"></i>
+            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" 
+                  id="bildirimSayisi" 
+                  style="font-size: 0.7rem; min-width: 18px; height: 18px; display: none;">
+                0
+            </span>
+        </button>
+        
+        <div class="dropdown-menu dropdown-menu-end shadow-lg" 
+             id="bildirimListesi" 
+             style="width: 350px; max-height: 400px; overflow-y: auto;">
+            
+            <!-- Header -->
+            <div class="dropdown-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">Bildirimler</h6>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary me-1" 
+                            id="tumunuOkunduIsaretle" 
+                            title="Tümünü okundu işaretle">
+                        <i class="fas fa-check-double"></i>
+                    </button>
+                    <a href="/Bildirim" class="btn btn-sm btn-outline-secondary" title="Tümünü gör">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Loading -->
+            <div class="text-center p-3" id="bildirimLoading">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Yükleniyor...</span>
+                </div>
+                <div class="mt-2 text-muted">Bildirimler yükleniyor...</div>
+            </div>
+            
+            <!-- Bildirimler Listesi -->
+            <div id="bildirimIcerik" style="display: none;">
+                <!-- Bildirimler buraya JavaScript ile yüklenecek -->
+            </div>
+            
+            <!-- Boş Durum -->
+            <div id="bildirimBos" class="text-center p-4" style="display: none;">
+                <i class="fas fa-bell-slash text-muted fs-1"></i>
+                <div class="text-muted mt-2">Henüz bildirim yok</div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="dropdown-footer text-center border-top">
+                <a href="/Bildirim" class="text-decoration-none">
+                    Tüm bildirimleri görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Bildirim Template (JavaScript için) -->
+<template id="bildirimTemplate">
+    <div class="dropdown-item bildirim-item d-flex align-items-start p-3 border-bottom" 
+         data-bildirim-id=""
+         style="display: block !important; width: 100% !important; clear: both !important; min-height: 80px !important;">
+        <div class="flex-shrink-0 me-3">
+            <i class="fas fa-circle text-primary bildirim-icon" style="font-size: 0.8rem;"></i>
+        </div>
+        <div class="flex-grow-1">
+            <div class="d-flex justify-content-between align-items-start">
+                <h6 class="mb-1 bildirim-baslik" style="font-size: 0.9rem;"></h6>
+                <small class="text-muted bildirim-tarih"></small>
+            </div>
+            <p class="mb-1 bildirim-mesaj" style="font-size: 0.85rem; line-height: 1.3;"></p>
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted bildirim-tip"></small>
+                <div class="bildirim-actions">
+                    <button class="btn btn-sm btn-outline-primary okundu-btn" 
+                            title="Okundu işaretle" 
+                            style="font-size: 0.7rem; padding: 0.2rem 0.4rem;">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Toast Template -->
+<template id="toastTemplate">
+    <div class="toast align-items-center text-white bg-primary border-0" 
+         role="alert" 
+         aria-live="assertive" 
+         aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-bell me-2"></i>
+                    <div>
+                        <strong class="toast-title"></strong>
+                        <div class="toast-message"></div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" 
+                    data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</template>
+
+<style>
+.bildirim-item {
+    transition: background-color 0.2s ease;
+}
+
+.bildirim-item:hover {
+    background-color: #f8f9fa;
+}
+
+.bildirim-item.okundu {
+    opacity: 0.7;
+}
+
+.bildirim-item.okundu .bildirim-icon {
+    color: #6c757d !important;
+}
+
+/* Bildirim tip renkleri */
+.bildirim-devamsizlik .bildirim-icon { color: #dc3545 !important; }
+.bildirim-randevu .bildirim-icon { color: #0d6efd !important; }
+.bildirim-odeme .bildirim-icon { color: #198754 !important; }
+.bildirim-izin .bildirim-icon { color: #fd7e14 !important; }
+.bildirim-sistem .bildirim-icon { color: #6f42c1 !important; }
+
+/* Bootstrap dropdown-item çakışmasını önle */
+.bildirim-item {
+    /* Üst üste binme sorunu için güçlü kurallar */
+    display: block !important;
+    width: 100% !important;
+    clear: both !important;
+    position: relative !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0.75rem !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    min-height: 80px !important;
+    box-sizing: border-box !important;
+}
+
+/* Bootstrap dropdown-item override */
+.dropdown-item.bildirim-item {
+    display: block !important;
+    width: 100% !important;
+    clear: both !important;
+    position: relative !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0.75rem !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    min-height: 80px !important;
+    box-sizing: border-box !important;
+}
+
+/* Bildirim container düzeltmeleri */
+#bildirimIcerik {
+    display: block !important;
+    width: 100% !important;
+}
+
+#bildirimIcerik .bildirim-item {
+    display: block !important;
+    width: 100% !important;
+    clear: both !important;
+    position: relative !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0.75rem !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    min-height: 80px !important;
+    box-sizing: border-box !important;
+}
+
+/* Badge animasyonu */
+@@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.badge.pulse {
+    animation: pulse 0.5s ease-in-out;
+}
+</style>

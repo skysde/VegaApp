@@ -1,0 +1,235 @@
+@model IEnumerable<RehabilitasyonRandevuSistemi.Models.Gider>
+
+@{
+    ViewData["Title"] = "Gider Yönetimi";
+    var kategoriler = ViewBag.Kategoriler as List<SelectListItem> ?? new List<SelectListItem>();
+    var arama = ViewBag.Arama as string;
+    var seciliKategori = ViewBag.SeciliKategori as int?;
+    var odendi = ViewBag.Odendi as bool?;
+    var sayfa = ViewBag.Sayfa as int? ?? 1;
+    var toplamSayfa = ViewBag.ToplamSayfa as int? ?? 1;
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title gradient-text mb-0">
+                            <i class="fas fa-money-bill-wave kpi-icon me-2"></i>
+                            Gider Yönetimi
+                        </h4>
+                        <div class="btn-group-modern">
+                            <a asp-action="Ekle" class="btn-modern btn-primary">
+                                <i class="fas fa-plus me-1"></i>
+                                Yeni Gider
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Filtreler -->
+                    <form method="get" class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label">Arama</label>
+                            <input type="text" name="arama" class="form-control" value="@arama" placeholder="Açıklama veya not ara..." 
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Kategori</label>
+                            <select name="kategori" class="form-select" 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Tümü</option>
+                                @foreach (var kategori in kategoriler)
+                                {
+                                    <option value="@kategori.Value" selected="@(seciliKategori?.ToString() == kategori.Value)">
+                                        @kategori.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Ödeme Durumu</label>
+                            <select name="odendi" class="form-select" 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Tümü</option>
+                                <option value="true" selected="@(odendi == true)">Ödendi</option>
+                                <option value="false" selected="@(odendi == false)">Ödenmedi</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn-modern btn-primary">
+                                    <i class="fas fa-search me-1"></i>
+                                    Filtrele
+                                </button>
+                                <a asp-action="Index" class="btn-modern btn-secondary">
+                                    <i class="fas fa-times me-1"></i>
+                                    Temizle
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Gider Listesi -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Açıklama</th>
+                                    <th>Tutar</th>
+                                    <th>Tarih</th>
+                                    <th>Kategori</th>
+                                    <th>Ödeme Durumu</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Any())
+                                {
+                                    @foreach (var gider in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="fw-bold">@gider.Aciklama</div>
+                                                @if (!string.IsNullOrEmpty(gider.Not))
+                                                {
+                                                    <small class="text-muted">@gider.Not</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold text-danger">
+                                                    @gider.Tutar.ToString("C0")
+                                                </span>
+                                            </td>
+                                            <td>@gider.Tarih.ToString("dd.MM.yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-info">
+                                                    @gider.GiderKategorisi?.Ad
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (gider.OdendiMi)
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="fas fa-check me-1"></i>
+                                                        Ödendi
+                                                    </span>
+                                                    @if (gider.OdemeTarihi.HasValue)
+                                                    {
+                                                        <br><small class="text-muted">@gider.OdemeTarihi.Value.ToString("dd.MM.yyyy")</small>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">
+                                                        <i class="fas fa-clock me-1"></i>
+                                                        Ödenmedi
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Detay" asp-route-id="@gider.Id" class="btn-modern btn-sm btn-outline-info">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Duzenle" asp-route-id="@gider.Id" class="btn-modern btn-sm btn-outline-warning">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <button type="button" class="btn-modern btn-sm btn-outline-danger" 
+                                                            onclick="silGider(@gider.Id, '@gider.Aciklama')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4">
+                                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                                            <p class="text-muted">Henüz gider kaydı bulunmuyor.</p>
+                                            <a asp-action="Ekle" class="btn-modern btn-primary">
+                                                <i class="fas fa-plus me-1"></i>
+                                                İlk Gideri Ekle
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Sayfalama -->
+                    @if (toplamSayfa > 1)
+                    {
+                        <nav aria-label="Sayfa navigasyonu">
+                            <ul class="pagination justify-content-center">
+                                @if (sayfa > 1)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="?sayfa=@(sayfa-1)&arama=@arama&kategori=@seciliKategori&odendi=@odendi">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                }
+                                
+                                @for (int i = Math.Max(1, sayfa - 2); i <= Math.Min(toplamSayfa, sayfa + 2); i++)
+                                {
+                                    <li class="page-item @(i == sayfa ? "active" : "")">
+                                        <a class="page-link" href="?sayfa=@i&arama=@arama&kategori=@seciliKategori&odendi=@odendi">@i</a>
+                                    </li>
+                                }
+                                
+                                @if (sayfa < toplamSayfa)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="?sayfa=@(sayfa+1)&arama=@arama&kategori=@seciliKategori&odendi=@odendi">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Silme Onay Modal -->
+<div class="modal fade" id="silModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gider Sil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="silMesaji"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-modern btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <form id="silForm" method="post" style="display: inline;">
+                    <input type="hidden" name="id" id="silId">
+                    <button type="submit" class="btn-modern btn-danger">Sil</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function silGider(id, aciklama) {
+    document.getElementById('silId').value = id;
+    document.getElementById('silMesaji').textContent = `"${aciklama}" gider kaydını silmek istediğinizden emin misiniz?`;
+    document.getElementById('silForm').action = '@Url.Action("Sil")';
+    new bootstrap.Modal(document.getElementById('silModal')).show();
+}
+</script>

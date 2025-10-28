@@ -1,0 +1,329 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.TerapistViewModel>
+@using RehabilitasyonRandevuSistemi.Helpers
+
+@{
+    ViewData["Title"] = "Terapistler";
+    var aktifTerapistler = Model.Where(t => t.AktifMi).Count();
+    var pasifTerapistler = Model.Where(t => !t.AktifMi).Count();
+    var yeniTerapistler = Model.Where(t => t.OlusturmaTarihi >= DateTime.Today.AddDays(-30)).Count();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid py-4">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="kpi-value">@Model.Count</div>
+                <div class="kpi-label">Toplam Terapist</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-chart-line"></i>
+                    +@yeniTerapistler yeni
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="kpi-value">@aktifTerapistler</div>
+                <div class="kpi-label">Aktif Terapist</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-check-circle"></i>
+                    @((aktifTerapistler * 100) / Model.Count)%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div class="kpi-value">@pasifTerapistler</div>
+                <div class="kpi-label">Pasif Terapist</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    @((pasifTerapistler * 100) / Model.Count)%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi info">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="kpi-value">@yeniTerapistler</div>
+                <div class="kpi-label">Son 30 Gün</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    Bu ay
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık ve Butonlar -->
+    <div class="card-modern mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="card-title mb-0" style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        <i class="fas fa-user-md me-2"></i>👨‍⚕️ Terapistler
+                    </h2>
+                    <p class="text-muted mb-0">Tüm terapistlerinizi görüntüleyin ve yönetin</p>
+                </div>
+                <div class="btn-group-modern">
+                    <a asp-controller="KurumdanAyrilanlar" asp-action="Index" class="btn-modern btn-danger">
+                        <i class="fas fa-door-open me-1"></i>Kurumdan Ayrılanlar
+                    </a>
+                    <a asp-action="Ekle" class="btn-modern btn-success">
+                        <i class="fas fa-plus me-1"></i>Yeni Terapist
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔍 Arama ve Filtreler -->
+        <div class="card-modern">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-search kpi-icon me-2"></i>🔍 Arama ve Filtreler
+                </h6>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <div class="col-lg-8 col-md-6">
+                        <label for="arama" class="form-label">🔍 Arama</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input name="arama" type="text" class="form-control" id="arama" 
+                                   placeholder="Ad Soyad, uzmanlık veya telefon ara..." 
+                                   value="@Context.Request.Query["arama"]"
+                                   style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <label for="durum" class="form-label">📊 Durum</label>
+                        <select class="form-select" id="durum" name="durum" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            <option value="aktif" selected="@(Context.Request.Query["durum"] == "aktif")">Aktif</option>
+                            <option value="pasif" selected="@(Context.Request.Query["durum"] == "pasif")">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="btn-group-modern">
+                            <button class="btn-modern btn-primary" type="submit">
+                                <i class="fas fa-search me-1"></i>Ara
+                            </button>
+                            <a href="@Url.Action("Index", "Terapist")" class="btn-modern btn-secondary">
+                                <i class="fas fa-eraser me-1"></i>Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 📊 Filtre Özeti -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="status-modern status-primary">
+                    📊 Toplam: <strong>@Model.Count</strong>
+                </span>
+                <span class="status-modern status-success">
+                    ✅ Aktif: <strong>@aktifTerapistler</strong>
+                </span>
+                <span class="status-modern status-warning">
+                    ❌ Pasif: <strong>@pasifTerapistler</strong>
+                </span>
+                @if (!string.IsNullOrEmpty(Context.Request.Query["arama"]))
+                {
+                    <span class="status-modern status-info">
+                        🔍 Arama: <strong>"@Context.Request.Query["arama"]"</strong>
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Context.Request.Query["durum"]))
+                {
+                    <span class="status-modern status-secondary">
+                        📊 Durum Filtresi Aktif
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- 📋 Terapist Tablosu -->
+        @if (Model.Any())
+        {
+            <div class="card-modern">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-table kpi-icon me-2"></i>📋 Terapist Listesi
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="terapistTable">
+                        <thead>
+                            <tr>
+                                <th>👨‍⚕️ Ad Soyad</th>
+                                <th>🎓 Uzmanlık</th>
+                                <th>📞 Telefon</th>
+                                <th>📧 E-posta</th>
+                                <th>📅 Başlangıç</th>
+                                <th>💰 Maaş</th>
+                                <th>📊 Durum</th>
+                                <th>⚙️ İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@t.AdSoyad</div>
+                                        <small class="text-muted">Terapist</small>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@(t.UzmanlikAlaniAdi ?? "-")</span>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@PhoneNumberHelper.FormatTurkishPhone(t.Telefon)</span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(t.Email))
+                                        {
+                                            <span class="text-muted">@t.Email</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@(t.OlusturmaTarihi?.ToString("dd.MM.yyyy") ?? "-")</span>
+                                    </td>
+                                    <td>
+                                        @if (t.Maas.HasValue)
+                                        {
+                                            <span class="fw-bold text-success">@t.Maas.Value.ToString("C")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (t.AktifMi)
+                                        {
+                                            <span class="status-modern status-success">
+                                                ✅ Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-modern status-warning">
+                                                ❌ Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group-modern">
+                                            <a href="@Url.Action("Detay", "Terapist", new { id = t.Id })" 
+                                               class="btn-modern btn-info" title="Detay">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="@Url.Action("Duzenle", "Terapist", new { id = t.Id })" 
+                                               class="btn-modern btn-warning" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn-modern btn-danger" 
+                                                    onclick="terapistSil(@t.Id, '@t.AdSoyad')" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="card-modern text-center">
+                <div class="card-body py-5">
+                    <i class="fas fa-user-md" style="font-size: 4rem; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+                    <h4>Henüz kayıtlı terapist bulunmamaktadır</h4>
+                    <p>Yeni terapist eklemek için yukarıdaki "Yeni Terapist" butonunu kullanın.</p>
+                    <a asp-action="Ekle" class="btn-modern btn-success">
+                        <i class="fas fa-plus me-1"></i>İlk Terapisti Ekle
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🔍 Arama kutusuna otomatik odaklanma
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('arama');
+            if (searchInput && !searchInput.value) {
+                searchInput.focus();
+            }
+
+            // Tablo satırlarına hover efekti
+            const tableRows = document.querySelectorAll('#terapistTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+
+        // 🗑️ Terapist silme fonksiyonu
+        function terapistSil(id, adSoyad) {
+            if (confirm(`"${adSoyad}" adlı terapisti silmek istediğinizden emin misiniz?`)) {
+                fetch(`/Terapist/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Terapist silinirken bir hata oluştu: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+    </script>
+}

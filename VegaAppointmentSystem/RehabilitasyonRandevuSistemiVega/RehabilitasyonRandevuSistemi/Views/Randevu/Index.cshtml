@@ -1,0 +1,909 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.RandevuViewModel>
+@{
+    ViewData["Title"] = "Randevular";
+    
+    var bugunkuRandevular = Model.Where(r => r.Baslangic.Date == DateTime.Today).ToList();
+    var yarinkiRandevular = Model.Where(r => r.Baslangic.Date == DateTime.Today.AddDays(1)).ToList();
+    var buHaftakiRandevular = Model.Where(r => r.Baslangic.Date >= DateTime.Today && r.Baslangic.Date <= DateTime.Today.AddDays(7)).ToList();
+    
+    // Grup seansı istatistikleri
+    var grupSeanslari = Model.Where(r => r.GrupSeansiMi).ToList();
+    var bireyselSeanslar = Model.Where(r => !r.GrupSeansiMi).ToList();
+    var bugunkuGrupSeanslari = bugunkuRandevular.Where(r => r.GrupSeansiMi).ToList();
+    
+    // Helper function to check if there are active filters
+    bool HasActiveFilters()
+    {
+        return !string.IsNullOrEmpty(Context.Request.Query["searchTerm"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["baslangicTarihi"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["bitisTarihi"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["randevuTuru"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["aktifMi"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["terapistId"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["seansTipiId"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["seansTuru"]) ||
+               !string.IsNullOrEmpty(Context.Request.Query["odemeDurumu"]);
+    }
+}
+
+@section Styles {
+    <link href="~/css/unified-design-system.css" rel="stylesheet" />
+    <style>
+        /* Randevu sayfası özel stilleri */
+        .randevu-page {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: var(--space-8);
+        }
+        
+        .randevu-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .randevu-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .randevu-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* Filter panel styles */
+        .filter-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-top: var(--space-3);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .filter-panel.collapsed {
+            max-height: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            border: none;
+        }
+        
+        .quick-filter-buttons {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-top: var(--space-3);
+        }
+        
+        .quick-filter-buttons .btn {
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .quick-filter-buttons .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .input-group .btn {
+            border-left: none;
+        }
+        
+        .input-group .form-control:focus + .btn {
+            border-color: var(--primary);
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Modern Özet Kartları -->
+    <div class="dashboard-grid mb-5">
+        <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-1">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="kpi-value">@bugunkuRandevular.Count</div>
+            <div class="kpi-label">Bugünkü Randevu</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-calendar"></i>
+                @DateTime.Today.ToString("dd MMM")
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi info animate-fade-in-up animate-stagger-2">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-week"></i>
+            </div>
+            <div class="kpi-value">@yarinkiRandevular.Count</div>
+            <div class="kpi-label">Yarınki Randevu</div>
+            <div class="kpi-change">
+                <i class="fas fa-calendar"></i>
+                @DateTime.Today.AddDays(1).ToString("dd MMM")
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi success animate-fade-in-up animate-stagger-3">
+            <div class="kpi-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="kpi-value">@buHaftakiRandevular.Count</div>
+            <div class="kpi-label">Bu Hafta</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +@(buHaftakiRandevular.Count - bugunkuRandevular.Count)
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-4">
+            <div class="kpi-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="kpi-value">@grupSeanslari.Count</div>
+            <div class="kpi-label">Grup Seansları</div>
+            <div class="kpi-change">
+                <i class="fas fa-users"></i>
+                @bugunkuGrupSeanslari.Count bugün
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-5">
+            <div class="kpi-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="kpi-value">@bireyselSeanslar.Count</div>
+            <div class="kpi-label">Bireysel Seanslar</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +@(bireyselSeanslar.Count - grupSeanslari.Count)
+            </div>
+        </div>
+        
+        <div class="dashboard-kpi info animate-fade-in-up animate-stagger-6">
+            <div class="kpi-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="kpi-value">@Model.Count</div>
+            <div class="kpi-label">Toplam Randevu</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-chart-line"></i>
+                Tüm zamanlar
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Modern Başlık ve Butonlar -->
+    <div class="card-modern mb-4 animate-fade-in-up">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2 class="mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-size: 2rem;">
+                    📅 Randevular
+                </h2>
+                <p class="text-muted mb-0" style="font-size: 1.1rem; font-weight: 500;">
+                    Tüm randevularınızı görüntüleyin ve yönetin
+                </p>
+            </div>
+            <div class="btn-group-modern">
+                <a href="@Url.Action("Index", "Home")" class="btn-modern btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Yeni Randevu
+                </a>
+                <!-- 📊 Modern Export Butonları -->
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn-modern btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="printTable()">
+                            <i class="fas fa-print text-primary me-2"></i>Yazdır
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel text-success me-2"></i>Excel İndir
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf text-danger me-2"></i>PDF İndir
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="exportToCSV()">
+                            <i class="fas fa-file-csv text-info me-2"></i>CSV İndir
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+        <!-- 🔍 Modern Gelişmiş Filtreleme Sistemi -->
+        <div class="card-modern mb-4 animate-fade-in-up">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                    <h5 class="mb-0" style="font-weight: 700; color: var(--gray-900);">
+                        <i class="fas fa-filter me-2" style="color: var(--primary);"></i>
+                        Gelişmiş Filtreleme ve Arama
+                        @if (HasActiveFilters())
+                        {
+                            <span class="badge bg-primary ms-2" id="activeFilterCount" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">
+                                @Context.Request.Query.Count(q => !string.IsNullOrEmpty(q.Value.ToString()))
+                            </span>
+                        }
+                    </h5>
+                </div>
+                <div class="btn-group-modern">
+                    <button type="button" class="btn-modern btn-outline-info" onclick="toggleFilterPanel()">
+                        <i class="fas fa-chevron-@(HasActiveFilters() ? "up" : "down")" id="filterToggleIcon"></i>
+                        <span id="filterToggleText">@(HasActiveFilters() ? "Filtreleri Gizle" : "Filtreleri Göster")</span>
+                    </button>
+                    <a href="@Url.Action("Index", "Randevu")" class="btn-modern btn-outline-secondary">
+                        <i class="fas fa-eraser"></i>
+                        Temizle
+                    </a>
+                </div>
+            </div>
+            
+            <div class="filter-panel" id="filterPanel" style="display: @(HasActiveFilters() ? "block" : "none");">
+                <form method="get" class="row g-4" id="filterForm">
+                <!-- 🔍 Modern Ana Arama -->
+                <div class="col-lg-4 col-md-6">
+                    <label for="searchTerm" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                        <i class="fas fa-search me-2" style="color: var(--primary);"></i>
+                        Hızlı Arama
+                    </label>
+                    <div class="input-group">
+                        <input type="text" 
+                               class="form-control" 
+                               id="searchTerm" 
+                               name="searchTerm" 
+                               value="@ViewBag.SearchTerm"
+                               placeholder="Danışan, terapist, seans tipi ara..."
+                               style="border-radius: var(--radius-md) 0 0 var(--radius-md); border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500;">
+                        <button class="btn btn-outline-secondary" type="button" onclick="clearSearch()" style="border-radius: 0 var(--radius-md) var(--radius-md) 0; border: 2px solid var(--gray-200); border-left: none; padding: 0.75rem 1rem;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 📅 Modern Başlangıç Tarihi -->
+                <div class="col-lg-2 col-md-6">
+                    <label for="baslangicTarihi" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                        <i class="fas fa-calendar me-2" style="color: var(--primary);"></i>
+                        Başlangıç
+                    </label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="baslangicTarihi" 
+                           name="baslangicTarihi" 
+                           value="@Context.Request.Query["baslangicTarihi"]"
+                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                </div>
+
+                <!-- 📅 Modern Bitiş Tarihi -->
+                <div class="col-lg-2 col-md-6">
+                    <label for="bitisTarihi" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                        <i class="fas fa-calendar me-2" style="color: var(--primary);"></i>
+                        Bitiş
+                    </label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="bitisTarihi" 
+                           name="bitisTarihi" 
+                           value="@Context.Request.Query["bitisTarihi"]"
+                           style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                </div>
+
+                <!-- 🏷️ Modern Randevu Türü -->
+                <div class="col-lg-2 col-md-6">
+                    <label for="randevuTuru" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                        <i class="fas fa-calendar-check me-2" style="color: var(--primary);"></i>
+                        Randevu Türü
+                    </label>
+                    <select class="form-select" id="randevuTuru" name="randevuTuru" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <option value="">Tümü</option>
+                        @{
+                            var randevuTuru1Selected = Context.Request.Query["randevuTuru"].ToString() == "1" ? "selected" : "";
+                            var randevuTuru2Selected = Context.Request.Query["randevuTuru"].ToString() == "2" ? "selected" : "";
+                        }
+                        <option value="1" selected="@(randevuTuru1Selected == "selected")">📋 Değerlendirme</option>
+                        <option value="2" selected="@(randevuTuru2Selected == "selected")">🔄 Devamlı Takip</option>
+                    </select>
+                </div>
+
+                <!-- 🔍 Modern Randevu Durumu -->
+                <div class="col-lg-2 col-md-6">
+                    <label for="aktifMi" class="form-label fw-bold" style="color: var(--gray-700); font-size: 0.875rem;">
+                        <i class="fas fa-check-circle me-2" style="color: var(--primary);"></i>
+                        Durum
+                    </label>
+                    <select class="form-select" id="aktifMi" name="aktifMi" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                        <option value="">Tümü</option>
+                        @{
+                            var aktifSelected = Context.Request.Query["aktifMi"].ToString() == "true" ? "selected" : "";
+                            var pasifSelected = Context.Request.Query["aktifMi"].ToString() == "false" ? "selected" : "";
+                        }
+                        <option value="true" selected="@(aktifSelected == "selected")">✅ Aktif</option>
+                        <option value="false" selected="@(pasifSelected == "selected")">❌ Pasif</option>
+                    </select>
+                </div>
+
+                        <!-- 👨‍⚕️ Terapist -->
+                        <div class="col-lg-3 col-md-6">
+                            <label for="terapistId" class="form-label fw-semibold">
+                                <i class="fas fa-user-md me-1 text-primary"></i>
+                                Terapist
+                            </label>
+                        <select class="form-select" id="terapistId" name="terapistId">
+                            <option value="">Tüm Terapistler</option>
+                            @if (ViewBag.Terapistler != null)
+                            {
+                                foreach (var item in ViewBag.Terapistler)
+                                {
+                                    var selected = Context.Request.Query["terapistId"].ToString() == item.Value ? "selected" : "";
+                                    <option value="@item.Value" selected="@selected">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                        <!-- 🧠 Seans Tipi -->
+                        <div class="col-lg-3 col-md-6">
+                            <label for="seansTipiId" class="form-label fw-semibold">
+                                <i class="fas fa-brain me-1 text-primary"></i>
+                                Seans Tipi
+                            </label>
+                        <select class="form-select" id="seansTipiId" name="seansTipiId">
+                            <option value="">Tüm Seans Tipleri</option>
+                            @if (ViewBag.SeansTipleri != null)
+                            {
+                                foreach (var item in ViewBag.SeansTipleri)
+                                {
+                                    var selected = Context.Request.Query["seansTipiId"].ToString() == item.Value ? "selected" : "";
+                                    <option value="@item.Value" selected="@selected">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                        <!-- 👥 Seans Türü -->
+                        <div class="col-lg-3 col-md-6">
+                            <label for="seansTuru" class="form-label fw-semibold">
+                                <i class="fas fa-users me-1 text-primary"></i>
+                                Seans Türü
+                            </label>
+                        <select class="form-select" id="seansTuru" name="seansTuru">
+                            <option value="">Tüm Seanslar</option>
+                            @{
+                                var bireyselSelected = Context.Request.Query["seansTuru"].ToString() == "bireysel" ? "selected" : "";
+                                var grupSelected = Context.Request.Query["seansTuru"].ToString() == "grup" ? "selected" : "";
+                            }
+                            <option value="bireysel" selected="@(bireyselSelected == "selected")">👤 Bireysel</option>
+                            <option value="grup" selected="@(grupSelected == "selected")">👥 Grup</option>
+                        </select>
+                    </div>
+
+                        <!-- 💰 Ödeme Durumu -->
+                        <div class="col-lg-3 col-md-6">
+                            <label for="odemeDurumu" class="form-label fw-semibold">
+                                <i class="fas fa-credit-card me-1 text-primary"></i>
+                                Ödeme Durumu
+                            </label>
+                            <select class="form-select" id="odemeDurumu" name="odemeDurumu">
+                                <option value="">Tümü</option>
+                                <option value="true" selected="@(Context.Request.Query["odemeDurumu"].ToString() == "true")">✅ Ödendi</option>
+                                <option value="false" selected="@(Context.Request.Query["odemeDurumu"].ToString() == "false")">⏳ Bekliyor</option>
+                            </select>
+                        </div>
+
+                <!-- 🎯 Filtre Butonları -->
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-semibold">&nbsp;</label>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-1"></i>Filtrele
+                        </button>
+                        <a href="@Url.Action("Index", "Randevu")" class="btn btn-outline-secondary">
+                            <i class="fas fa-eraser me-1"></i>Temizle
+                        </a>
+                    </div>
+                </div>
+                </form>
+                
+                <!-- 🚀 Hızlı Filtre Butonları -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="quick-filter-buttons">
+                            <button type="button" class="btn btn-outline-primary" onclick="applyQuickFilter('today')">
+                                <i class="fas fa-calendar-day me-1"></i>Bugün
+                            </button>
+                            <button type="button" class="btn btn-outline-info" onclick="applyQuickFilter('tomorrow')">
+                                <i class="fas fa-calendar-plus me-1"></i>Yarın
+                            </button>
+                            <button type="button" class="btn btn-outline-success" onclick="applyQuickFilter('thisWeek')">
+                                <i class="fas fa-calendar-week me-1"></i>Bu Hafta
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" onclick="applyQuickFilter('evaluation')">
+                                <i class="fas fa-clipboard-check me-1"></i>Değerlendirme
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="applyQuickFilter('followup')">
+                                <i class="fas fa-user-check me-1"></i>Devamlı Takip
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" onclick="applyQuickFilter('unpaid')">
+                                <i class="fas fa-credit-card me-1"></i>Ödenmemiş
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        <!-- 🔄 Toplu İşlemler Paneli -->
+        <div class="bulk-actions-panel" id="bulkActionsPanel" style="display: none;">
+            <div class="professional-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="selected-count">
+                            <i class="fas fa-check-square me-2"></i>
+                            <span id="selectedCount">0</span> randevu seçildi
+                        </span>
+                        <div class="bulk-actions">
+                            <button class="btn btn-sm btn-warning" onclick="bulkCancel()" title="Seçili randevuları iptal et">
+                                <i class="fas fa-times me-1"></i>Toplu İptal
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="bulkDelete()" title="Seçili randevuları sil">
+                                <i class="fas fa-trash me-1"></i>Toplu Sil
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="bulkMarkPaid()" title="Seçili randevuları ödendi olarak işaretle">
+                                <i class="fas fa-check me-1"></i>Ödendi İşaretle
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="clearSelection()">
+                        <i class="fas fa-times me-1"></i>Seçimi Temizle
+                    </button>
+                        </div>
+            </div>
+        </div>
+
+        <!-- 📋 Randevu Tablosu -->
+        @if (Model.Any())
+        {
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="table" id="randevuTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                        <label class="form-check-label" for="selectAll" title="Tümünü Seç/Kaldır">
+                                            <i class="fas fa-check-square"></i>
+                                        </label>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        📅 Tarih & Saat
+                                        <div class="sort-buttons">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('tarih', 'asc')" title="Artan Sırala">
+                                                <i class="fas fa-sort-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('tarih', 'desc')" title="Azalan Sırala">
+                                                <i class="fas fa-sort-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        👤 Danışan
+                                        <div class="sort-buttons">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('danisan', 'asc')" title="A-Z Sırala">
+                                                <i class="fas fa-sort-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('danisan', 'desc')" title="Z-A Sırala">
+                                                <i class="fas fa-sort-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        👨‍⚕️ Terapist
+                                        <div class="sort-buttons">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('terapist', 'asc')" title="A-Z Sırala">
+                                                <i class="fas fa-sort-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('terapist', 'desc')" title="Z-A Sırala">
+                                                <i class="fas fa-sort-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>🧠 Seans Tipi</th>
+                                <th>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        ⏱️ Süre
+                                        <div class="sort-buttons">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('sure', 'asc')" title="Kısa-Uzun">
+                                                <i class="fas fa-sort-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('sure', 'desc')" title="Uzun-Kısa">
+                                                <i class="fas fa-sort-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        💰 Ücret
+                                        <div class="sort-buttons">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('ucret', 'asc')" title="Düşük-Yüksek">
+                                                <i class="fas fa-sort-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="sortBy('ucret', 'desc')" title="Yüksek-Düşük">
+                                                <i class="fas fa-sort-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>💳 Ödeme</th>
+                                <th>📝 Not</th>
+                                <th>📊 Durum</th>
+                                <th>⚙️ İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var randevu in Model)
+                            {
+                                <tr class="@(randevu.GrupSeansiMi ? "group-session-row" : "")" data-randevu-id="@randevu.Id">
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input randevu-checkbox" type="checkbox" 
+                                                   value="@randevu.Id" onchange="updateBulkActions()">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@randevu.Baslangic.ToString("dd.MM.yyyy")</div>
+                                        <small class="text-muted">@randevu.Baslangic.ToString("HH:mm") - @randevu.Bitis.ToString("HH:mm")</small>
+                                    </td>
+                                    <td>
+                                        @if (randevu.GrupSeansiMi)
+                                        {
+                                            <div class="fw-bold">
+                                                <i class="fas fa-users text-info me-1"></i>
+                                                Grup Seansı
+                                            </div>
+                                            @if (randevu.GrupKatilimciIsimleri != null && randevu.GrupKatilimciIsimleri.Any())
+                                            {
+                                                <small class="text-muted">
+                                                    @string.Join(", ", randevu.GrupKatilimciIsimleri)
+                                                </small>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="fw-bold">
+                                                @randevu.DanisanAdi
+                                            </div>
+                                            <small class="text-muted">@randevu.DanisanAdSoyad</small>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@randevu.TerapistAdi</div>
+                                        <small class="text-muted">@randevu.TerapistAdSoyad</small>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@randevu.UzmanlikAlaniAdi</div>
+                                        @if (randevu.GrupSeansiMi)
+                                        {
+                                            <div class="d-flex align-items-center gap-2 mt-1">
+                                                <span class="status-badge badge-info">
+                                                    <i class="fas fa-users me-1"></i>Grup
+                                                </span>
+                                                @if (randevu.GrupKatilimciIsimleri != null && randevu.GrupKatilimciIsimleri.Any())
+                                                {
+                                                    <span class="status-badge badge-secondary">
+                                                        <i class="fas fa-user-friends me-1"></i>@randevu.GrupKatilimciIsimleri.Count kişi
+                                                    </span>
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge badge-primary">
+                                                <i class="fas fa-user me-1"></i>Bireysel
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@randevu.SureDakika dakika</span>
+                                    </td>
+                                    <td>
+                                        @if (randevu.GrupSeansiMi)
+                                        {
+                                            <div class="fw-bold text-success">
+                                                ₺@(randevu.Ucret?.ToString("N2") ?? "0.00")
+                                            </div>
+                                            @if (randevu.GrupKatilimciIsimleri != null && randevu.GrupKatilimciIsimleri.Count > 1)
+                                            {
+                                                <small class="text-muted">
+                                                    Kişi başı: ₺@((randevu.Ucret / randevu.GrupKatilimciIsimleri.Count)?.ToString("N2") ?? "0.00")
+                                                </small>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-bold text-success">₺@(randevu.Ucret?.ToString("N2") ?? "0.00")</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (randevu.OdemeAlindi)
+                                        {
+                                            <span class="status-badge badge-success">✅ Ödendi</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge badge-warning">⏳ Bekliyor</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(randevu.Not))
+                                        {
+                                            <span class="text-muted" title="@randevu.Not">@(randevu.Not.Length > 30 ? randevu.Not.Substring(0, 30) + "..." : randevu.Not)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                        
+                                        <!-- Sadece değerlendirme için etiket -->
+                                        @if (randevu.RandevuTuru == RehabilitasyonRandevuSistemi.Models.Enums.RandevuTuru.Degerlendirme)
+                                        {
+                                            <div class="degerlendirme-etiket mt-1">
+                                                <i class="fas fa-clipboard-check me-1"></i>
+                                                <span class="fw-semibold">Değerlendirme</span>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (randevu.AktifMi)
+                                        {
+                                            <span class="status-badge badge-success">
+                                                <i class="fas fa-check-circle me-1"></i>Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge badge-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Detay", "Randevu", new { id = randevu.Id })" 
+                                               class="btn btn-sm btn-outline-primary" title="Detay">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            @if (randevu.GrupSeansiMi)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-info" 
+                                                        onclick="grupKatilimcilariniGoster(@randevu.Id)" title="Katılımcılar">
+                                                    <i class="fas fa-users"></i>
+                                                </button>
+                                            }
+                                            @if (true)
+                                            {
+                                                <a href="@Url.Action("Duzenle", "Randevu", new { id = randevu.Id })" 
+                                                   class="btn btn-sm btn-outline-warning" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                        onclick="randevuSil(@randevu.Id)" title="Sil">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="empty-state">
+                @if (ViewData["AktifMi"] == null)
+                {
+                    <!-- Tüm Randevular -->
+                <i class="fas fa-calendar-times"></i>
+                <h4>Henüz randevu kaydı bulunmamaktadır</h4>
+                    <p>İlk randevunuzu oluşturmak için aşağıdaki butonu kullanın.</p>
+                    <a href="@Url.Action("Ekle", "Randevu")" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>İlk Randevuyu Oluştur
+                </a>
+                }
+                else if ((bool?)ViewData["AktifMi"] == true)
+                {
+                    <!-- Aktif Randevular -->
+                    <i class="fas fa-check-circle text-success"></i>
+                    <h4>Aktif Randevu Bulunamadı</h4>
+                    <p>Şu anda aktif randevu bulunmamaktadır.</p>
+                    <a href="@Url.Action("Ekle", "Randevu")" class="btn btn-success">
+                        <i class="fas fa-plus me-2"></i>Yeni Randevu Oluştur
+                    </a>
+                }
+                else
+                {
+                    <!-- Pasif Randevular -->
+                    <i class="fas fa-times-circle text-danger"></i>
+                    <h4>Pasif Randevu Bulunamadı</h4>
+                    <p>Şu anda pasif randevu bulunmamaktadır.</p>
+                    <div class="text-muted">
+                        <small>Pasif randevular, iptal edilen veya tamamlanan randevulardır.</small>
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- 📄 Pagination -->
+        @if (ViewData["TotalPages"] != null && (ViewData["TotalPages"] as int?) > 1)
+        {
+            <div class="pagination-container mt-4">
+                <nav aria-label="Randevu sayfalama">
+                    <ul class="pagination pagination-modern justify-content-center">
+                        @if (ViewData["HasPreviousPage"] != null && (ViewData["HasPreviousPage"] as bool?) == true)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { 
+                                    page = (ViewData["CurrentPage"] as int?) - 1 ?? 1, 
+                                    pageSize = ViewData["PageSize"], 
+                                    searchTerm = ViewData["SearchTerm"], 
+                                    baslangicTarihi = ViewData["BaslangicTarihi"], 
+                                    bitisTarihi = ViewData["BitisTarihi"], 
+                                    randevuTuru = ViewData["RandevuTuru"], 
+                                    aktifMi = ViewData["AktifMi"], 
+                                    terapistId = ViewData["TerapistId"], 
+                                    seansTipiId = ViewData["SeansTipiId"], 
+                                    seansTuru = Context.Request.Query["seansTuru"], 
+                                    odemeDurumu = ViewData["OdemeDurumu"] 
+                                })">
+                                    <i class="fas fa-chevron-left"></i> Önceki
+                                </a>
+                            </li>
+                        }
+
+                        @{
+                            var currentPage = ViewData["CurrentPage"] as int? ?? 1;
+                            var totalPages = ViewData["TotalPages"] as int? ?? 1;
+                            var startPage = Math.Max(1, currentPage - 2);
+                            var endPage = Math.Min(totalPages, currentPage + 2);
+                        }
+
+                        @if (startPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { 
+                                    page = 1, 
+                                    pageSize = ViewData["PageSize"], 
+                                    searchTerm = ViewData["SearchTerm"], 
+                                    baslangicTarihi = ViewData["BaslangicTarihi"], 
+                                    bitisTarihi = ViewData["BitisTarihi"], 
+                                    randevuTuru = ViewData["RandevuTuru"], 
+                                    aktifMi = ViewData["AktifMi"], 
+                                    terapistId = ViewData["TerapistId"], 
+                                    seansTipiId = ViewData["SeansTipiId"], 
+                                    seansTuru = Context.Request.Query["seansTuru"], 
+                                    odemeDurumu = ViewData["OdemeDurumu"] 
+                                })">1</a>
+                            </li>
+                            @if (startPage > 2)
+                            {
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+                            }
+                        }
+
+                        @for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { 
+                                    page = i, 
+                                    pageSize = ViewData["PageSize"], 
+                                    searchTerm = ViewData["SearchTerm"], 
+                                    baslangicTarihi = ViewData["BaslangicTarihi"], 
+                                    bitisTarihi = ViewData["BitisTarihi"], 
+                                    randevuTuru = ViewData["RandevuTuru"], 
+                                    aktifMi = ViewData["AktifMi"], 
+                                    terapistId = ViewData["TerapistId"], 
+                                    seansTipiId = ViewData["SeansTipiId"], 
+                                    seansTuru = Context.Request.Query["seansTuru"], 
+                                    odemeDurumu = ViewData["OdemeDurumu"] 
+                                })">@i</a>
+                            </li>
+                        }
+
+                        @if (endPage < totalPages)
+                        {
+                            @if (endPage < totalPages - 1)
+                            {
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+                            }
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { 
+                                    page = totalPages, 
+                                    pageSize = ViewData["PageSize"], 
+                                    searchTerm = ViewData["SearchTerm"], 
+                                    baslangicTarihi = ViewData["BaslangicTarihi"], 
+                                    bitisTarihi = ViewData["BitisTarihi"], 
+                                    randevuTuru = ViewData["RandevuTuru"], 
+                                    aktifMi = ViewData["AktifMi"], 
+                                    terapistId = ViewData["TerapistId"], 
+                                    seansTipiId = ViewData["SeansTipiId"], 
+                                    seansTuru = Context.Request.Query["seansTuru"], 
+                                    odemeDurumu = ViewData["OdemeDurumu"] 
+                                })">@totalPages</a>
+                            </li>
+                        }
+
+                        @if (ViewData["HasNextPage"] != null && (ViewData["HasNextPage"] as bool?) == true)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { 
+                                    page = (ViewData["CurrentPage"] as int?) + 1 ?? 1, 
+                                    pageSize = ViewData["PageSize"], 
+                                    searchTerm = ViewData["SearchTerm"], 
+                                    baslangicTarihi = ViewData["BaslangicTarihi"], 
+                                    bitisTarihi = ViewData["BitisTarihi"], 
+                                    randevuTuru = ViewData["RandevuTuru"], 
+                                    aktifMi = ViewData["AktifMi"], 
+                                    terapistId = ViewData["TerapistId"], 
+                                    seansTipiId = ViewData["SeansTipiId"], 
+                                    seansTuru = Context.Request.Query["seansTuru"], 
+                                    odemeDurumu = ViewData["OdemeDurumu"] 
+                                })">
+                                    Sonraki <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+
+                <!-- 📊 Pagination Bilgileri -->
+                <div class="pagination-info text-center mt-3">
+                    <small class="text-muted">
+                        @{
+                            var totalCount = ViewData["TotalCount"] as int? ?? 0;
+                            var pageSize = ViewData["PageSize"] as int? ?? 10;
+                            var startRecord = ((currentPage - 1) * pageSize) + 1;
+                            var endRecord = Math.Min(currentPage * pageSize, totalCount);
+                        }
+                        @startRecord-@endRecord arası gösteriliyor, toplam @totalCount kayıt
+                    </small>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/randevu-index.js" defer></script>
+}

@@ -1,0 +1,573 @@
+@model List<RehabilitasyonRandevuSistemi.Models.Bildirim>
+@{
+    ViewData["Title"] = "Bildirimler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="card-modern mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="card-title gradient-text mb-0">
+                                <i class="fas fa-bell kpi-icon me-2"></i>
+                                Bildirimler
+                            </h2>
+                            <p class="text-muted mb-0">Sistem bildirimlerinizi buradan takip edebilirsiniz</p>
+                        </div>
+                        <div class="btn-group-modern">
+                            <button class="btn-modern btn-outline-primary" id="tumunuOkunduIsaretle">
+                                <i class="fas fa-check-double me-1"></i>
+                                Tümünü Okundu İşaretle
+                            </button>
+                            <button class="btn-modern btn-outline-secondary" id="bildirimleriYenile">
+                                <i class="fas fa-sync-alt me-1"></i>
+                                Yenile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtreler -->
+            <div class="card-modern mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Bildirim Tipi</label>
+                            <select class="form-select" id="tipFiltresi" 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Tümü</option>
+                                <option value="Devamsizlik">Devamsızlık</option>
+                                <option value="Randevu">Randevu</option>
+                                <option value="Odeme">Ödeme</option>
+                                <option value="Izin">İzin</option>
+                                <option value="Sistem">Sistem</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Durum</label>
+                            <select class="form-select" id="durumFiltresi" 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Tümü</option>
+                                <option value="false">Okunmamış</option>
+                                <option value="true">Okunmuş</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Tarih Aralığı</label>
+                            <select class="form-select" id="tarihFiltresi" 
+                                    style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                                <option value="">Tümü</option>
+                                <option value="bugun">Bugün</option>
+                                <option value="dun">Dün</option>
+                                <option value="buHafta">Bu Hafta</option>
+                                <option value="buAy">Bu Ay</option>
+                                <option value="son30Gun">Son 30 Gün</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">&nbsp;</label>
+                            <div>
+                                <button class="btn btn-primary w-100" id="filtreleBtn">
+                                    <i class="fas fa-filter me-1"></i>
+                                    Filtrele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bildirimler -->
+            <div class="card">
+                <div class="card-body p-0">
+                    <!-- Loading -->
+                    <div class="text-center p-5" id="bildirimLoading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Yükleniyor...</span>
+                        </div>
+                        <div class="mt-3 text-muted">Bildirimler yükleniyor...</div>
+                    </div>
+
+                    <!-- Bildirimler Listesi -->
+                    <div id="bildirimListesi" style="display: none;">
+                        <!-- Bildirimler buraya yüklenecek -->
+                    </div>
+
+                    <!-- Boş Durum -->
+                    <div id="bildirimBos" class="text-center p-5" style="display: none;">
+                        <i class="fas fa-bell-slash text-muted" style="font-size: 3rem;"></i>
+                        <h5 class="text-muted mt-3">Henüz bildirim yok</h5>
+                        <p class="text-muted">Sistem bildirimleri burada görünecek</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="d-flex justify-content-between align-items-center p-3 border-top" id="paginationContainer" style="display: none;">
+                        <div class="text-muted">
+                            <span id="toplamBildirim">0</span> bildirimden 
+                            <span id="gosterilenBildirim">0</span> tanesi gösteriliyor
+                        </div>
+                        <nav>
+                            <ul class="pagination pagination-sm mb-0" id="pagination">
+                                <!-- Pagination buraya yüklenecek -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bildirim Template -->
+<template id="bildirimTemplate">
+    <div class="border-bottom bildirim-item" data-bildirim-id="">
+        <div class="p-3">
+            <div class="d-flex align-items-start">
+                <div class="flex-shrink-0 me-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bildirim-icon" 
+                         style="width: 40px; height: 40px; background-color: #f8f9fa;">
+                        <i class="fas fa-circle text-primary" style="font-size: 0.8rem;"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-1 bildirim-baslik" style="font-size: 1rem;"></h6>
+                        <div class="d-flex align-items-center">
+                            <small class="text-muted bildirim-tarih me-2"></small>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                        type="button" 
+                                        data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <button class="dropdown-item okundu-btn" href="#">
+                                            <i class="fas fa-check me-2"></i>
+                                            Okundu İşaretle
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item sil-btn" href="#">
+                                            <i class="fas fa-trash me-2"></i>
+                                            Sil
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mb-2 bildirim-mesaj" style="line-height: 1.4;"></p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-secondary bildirim-tip me-2"></span>
+                            <span class="badge bg-info bildirim-oncelik"></span>
+                        </div>
+                        <div class="bildirim-actions">
+                            <a href="#" class="btn btn-sm btn-outline-primary action-btn" style="display: none;">
+                                <i class="fas fa-external-link-alt me-1"></i>
+                                Git
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Bildirim Ayarları Modal -->
+<div class="modal fade" id="bildirimAyarlariModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-cog me-2"></i>
+                    Bildirim Ayarları
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="bildirimAyarlariForm">
+                    <div class="mb-3">
+                        <label class="form-label">Bildirim Tipleri</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="devamsizlikBildirimleri" checked>
+                            <label class="form-check-label" for="devamsizlikBildirimleri">
+                                Devamsızlık Bildirimleri
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="randevuBildirimleri" checked>
+                            <label class="form-check-label" for="randevuBildirimleri">
+                                Randevu Bildirimleri
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="odemeBildirimleri" checked>
+                            <label class="form-check-label" for="odemeBildirimleri">
+                                Ödeme Bildirimleri
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="izinBildirimleri" checked>
+                            <label class="form-check-label" for="izinBildirimleri">
+                                İzin Bildirimleri
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sistemBildirimleri" checked>
+                            <label class="form-check-label" for="sistemBildirimleri">
+                                Sistem Bildirimleri
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-primary" id="ayarlariKaydet">
+                    <i class="fas fa-save me-1"></i>
+                    Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bildirim-item {
+    transition: all 0.2s ease;
+}
+
+.bildirim-item:hover {
+    background-color: #f8f9fa;
+}
+
+.bildirim-item.okundu {
+    opacity: 0.7;
+}
+
+.bildirim-item.okundu .bildirim-icon {
+    background-color: #e9ecef !important;
+}
+
+/* Bildirim tip renkleri */
+.bildirim-devamsizlik .bildirim-icon { background-color: #f8d7da !important; }
+.bildirim-devamsizlik .bildirim-icon i { color: #dc3545 !important; }
+
+.bildirim-randevu .bildirim-icon { background-color: #cff4fc !important; }
+.bildirim-randevu .bildirim-icon i { color: #0d6efd !important; }
+
+.bildirim-odeme .bildirim-icon { background-color: #d1e7dd !important; }
+.bildirim-odeme .bildirim-icon i { color: #198754 !important; }
+
+.bildirim-izin .bildirim-icon { background-color: #fff3cd !important; }
+.bildirim-izin .bildirim-icon i { color: #fd7e14 !important; }
+
+.bildirim-sistem .bildirim-icon { background-color: #e2e3f1 !important; }
+.bildirim-sistem .bildirim-icon i { color: #6f42c1 !important; }
+
+/* Animasyonlar */
+@@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.bildirim-item {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* Responsive */
+@@media (max-width: 768px) {
+    .bildirim-item .d-flex {
+        flex-direction: column;
+    }
+    
+    .bildirim-item .d-flex .flex-shrink-0 {
+        margin-bottom: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Bildirim sayfası JavaScript'i
+    const bildirimSayfasi = {
+        currentPage: 1,
+        pageSize: 10,
+        filters: {},
+        
+        init() {
+            this.setupEventListeners();
+            this.loadBildirimler();
+        },
+        
+        setupEventListeners() {
+            // Filtrele butonu
+            document.getElementById('filtreleBtn').addEventListener('click', () => {
+                this.applyFilters();
+            });
+            
+            // Tümünü okundu işaretle
+            document.getElementById('tumunuOkunduIsaretle').addEventListener('click', () => {
+                this.tumunuOkunduIsaretle();
+            });
+            
+            // Yenile butonu
+            document.getElementById('bildirimleriYenile').addEventListener('click', () => {
+                this.loadBildirimler();
+            });
+            
+            // Bildirim item event delegation
+            document.getElementById('bildirimListesi').addEventListener('click', (e) => {
+                if (e.target.closest('.okundu-btn')) {
+                    const bildirimItem = e.target.closest('.bildirim-item');
+                    const bildirimId = bildirimItem.dataset.bildirimId;
+                    this.bildirimOkunduIsaretle(bildirimId);
+                }
+                
+                if (e.target.closest('.sil-btn')) {
+                    const bildirimItem = e.target.closest('.bildirim-item');
+                    const bildirimId = bildirimItem.dataset.bildirimId;
+                    this.bildirimSil(bildirimId);
+                }
+            });
+        },
+        
+        async loadBildirimler() {
+            try {
+                this.showLoading();
+                
+                const params = new URLSearchParams({
+                    page: this.currentPage,
+                    pageSize: this.pageSize,
+                    ...this.filters
+                });
+                
+                const response = await fetch(`/BildirimApi/GetBildirimler?${params}`);
+                if (!response.ok) throw new Error('Bildirimler yüklenemedi');
+                
+                const data = await response.json();
+                this.renderBildirimler(data.bildirimler);
+                this.renderPagination(data.totalCount, data.totalPages);
+                
+            } catch (error) {
+                console.error('❌ Bildirimler yüklenemedi:', error);
+                this.showError('Bildirimler yüklenemedi');
+            }
+        },
+        
+        applyFilters() {
+            this.filters = {
+                tip: document.getElementById('tipFiltresi').value,
+                durum: document.getElementById('durumFiltresi').value,
+                tarih: document.getElementById('tarihFiltresi').value
+            };
+            
+            this.currentPage = 1;
+            this.loadBildirimler();
+        },
+        
+        renderBildirimler(bildirimler) {
+            const container = document.getElementById('bildirimListesi');
+            const bosDurum = document.getElementById('bildirimBos');
+            const loading = document.getElementById('bildirimLoading');
+            
+            if (loading) loading.style.display = 'none';
+            if (container) container.style.display = 'block';
+            
+            if (!bildirimler || bildirimler.length === 0) {
+                if (bosDurum) bosDurum.style.display = 'block';
+                if (container) container.innerHTML = '';
+                return;
+            }
+            
+            if (bosDurum) bosDurum.style.display = 'none';
+            
+            const template = document.getElementById('bildirimTemplate');
+            if (!template) return;
+            
+            container.innerHTML = '';
+            
+            bildirimler.forEach(bildirim => {
+                const element = template.content.cloneNode(true);
+                const item = element.querySelector('.bildirim-item');
+                
+                // Verileri doldur
+                item.dataset.bildirimId = bildirim.id;
+                item.querySelector('.bildirim-baslik').textContent = bildirim.baslik || 'Bildirim';
+                item.querySelector('.bildirim-mesaj').textContent = bildirim.mesaj || '';
+                item.querySelector('.bildirim-tarih').textContent = this.formatTarih(bildirim.olusturmaTarihi);
+                item.querySelector('.bildirim-tip').textContent = this.getTipText(bildirim.tip);
+                item.querySelector('.bildirim-oncelik').textContent = this.getOncelikText(bildirim.oncelik);
+                
+                // Tip class'ını ekle
+                const tipClass = this.getTipClass(bildirim.tip);
+                item.classList.add(`bildirim-${tipClass}`);
+                
+                // Okundu durumu
+                if (bildirim.okunduMu) {
+                    item.classList.add('okundu');
+                }
+                
+                // Action URL
+                if (bildirim.actionUrl) {
+                    const actionBtn = item.querySelector('.action-btn');
+                    if (actionBtn) {
+                        actionBtn.href = bildirim.actionUrl;
+                        actionBtn.style.display = 'inline-block';
+                    }
+                }
+                
+                container.appendChild(element);
+            });
+        },
+        
+        async bildirimOkunduIsaretle(bildirimId) {
+            try {
+                const response = await fetch(`/BildirimApi/OkunduIsaretle/${bildirimId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': this.getAntiForgeryToken()
+                    }
+                });
+                
+                if (response.ok) {
+                    const bildirimItem = document.querySelector(`[data-bildirim-id="${bildirimId}"]`);
+                    if (bildirimItem) {
+                        bildirimItem.classList.add('okundu');
+                    }
+                }
+            } catch (error) {
+                console.error('❌ Bildirim okundu işaretlenemedi:', error);
+            }
+        },
+        
+        async tumunuOkunduIsaretle() {
+            try {
+                const response = await fetch('/BildirimApi/TumunuOkunduIsaretle', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': this.getAntiForgeryToken()
+                    }
+                });
+                
+                if (response.ok) {
+                    // Tüm bildirimleri okundu olarak işaretle
+                    const bildirimItems = document.querySelectorAll('.bildirim-item');
+                    bildirimItems.forEach(item => {
+                        item.classList.add('okundu');
+                    });
+                }
+            } catch (error) {
+                console.error('❌ Tüm bildirimler okundu işaretlenemedi:', error);
+            }
+        },
+        
+        async bildirimSil(bildirimId) {
+            if (!confirm('Bu bildirimi silmek istediğinizden emin misiniz?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/BildirimApi/Sil/${bildirimId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': this.getAntiForgeryToken()
+                    }
+                });
+                
+                if (response.ok) {
+                    const bildirimItem = document.querySelector(`[data-bildirim-id="${bildirimId}"]`);
+                    if (bildirimItem) {
+                        bildirimItem.remove();
+                    }
+                }
+            } catch (error) {
+                console.error('❌ Bildirim silinemedi:', error);
+            }
+        },
+        
+        showLoading() {
+            const loading = document.getElementById('bildirimLoading');
+            const container = document.getElementById('bildirimListesi');
+            const bosDurum = document.getElementById('bildirimBos');
+            
+            if (loading) loading.style.display = 'block';
+            if (container) container.style.display = 'none';
+            if (bosDurum) bosDurum.style.display = 'none';
+        },
+        
+        showError(message) {
+            console.error('❌ Bildirim hatası:', message);
+            // Hata mesajı göster
+        },
+        
+        getTipClass(tip) {
+            const tipMap = {
+                'Devamsizlik': 'devamsizlik',
+                'Randevu': 'randevu',
+                'Odeme': 'odeme',
+                'Izin': 'izin',
+                'Sistem': 'sistem'
+            };
+            return tipMap[tip] || 'sistem';
+        },
+        
+        getTipText(tip) {
+            const tipMap = {
+                'Devamsizlik': 'Devamsızlık',
+                'Randevu': 'Randevu',
+                'Odeme': 'Ödeme',
+                'Izin': 'İzin',
+                'Sistem': 'Sistem'
+            };
+            return tipMap[tip] || tip;
+        },
+        
+        getOncelikText(oncelik) {
+            const oncelikMap = {
+                'Dusuk': 'Düşük',
+                'Normal': 'Normal',
+                'Yuksek': 'Yüksek',
+                'Kritik': 'Kritik'
+            };
+            return oncelikMap[oncelik] || oncelik;
+        },
+        
+        formatTarih(tarih) {
+            const date = new Date(tarih);
+            return date.toLocaleDateString('tr-TR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        },
+        
+        getAntiForgeryToken() {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            return token ? token.value : '';
+        }
+    };
+    
+    // Sayfa yüklendiğinde başlat
+    bildirimSayfasi.init();
+});
+</script>

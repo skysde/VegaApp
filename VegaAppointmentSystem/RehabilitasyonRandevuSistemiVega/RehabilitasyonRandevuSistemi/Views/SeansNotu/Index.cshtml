@@ -1,0 +1,330 @@
+@model List<RehabilitasyonRandevuSistemi.Models.ViewModels.SeansNotuViewModel>
+
+@{
+    ViewData["Title"] = "Seans Notları";
+    var toplamNot = Model?.Count ?? 0;
+    var buAyNotlar = Model?.Where(n => n.SeansTarihi.Month == DateTime.Now.Month && n.SeansTarihi.Year == DateTime.Now.Year).Count() ?? 0;
+    var buHaftaNotlar = Model?.Where(n => n.SeansTarihi >= DateTime.Now.AddDays(-7)).Count() ?? 0;
+    var bugunNotlar = Model?.Where(n => n.SeansTarihi.Date == DateTime.Now.Date).Count() ?? 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid py-4">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi primary animate-fade-in-up animate-stagger-1">
+                <div class="kpi-icon">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <div class="kpi-value">@toplamNot</div>
+                <div class="kpi-label">Toplam Not</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-chart-line"></i>
+                    +@buAyNotlar bu ay
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi success animate-fade-in-up animate-stagger-2">
+                <div class="kpi-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="kpi-value">@bugunNotlar</div>
+                <div class="kpi-label">Bugün</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-check-circle"></i>
+                    Günlük
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi warning animate-fade-in-up animate-stagger-3">
+                <div class="kpi-icon">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+                <div class="kpi-value">@buHaftaNotlar</div>
+                <div class="kpi-label">Bu Hafta</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    Haftalık
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi info animate-fade-in-up animate-stagger-4">
+                <div class="kpi-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="kpi-value">@buAyNotlar</div>
+                <div class="kpi-label">Bu Ay</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    Aylık
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık ve Butonlar -->
+    <div class="card-modern mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-sticky-note me-2 kpi-icon"></i>
+                    Seans Notları
+                </h2>
+                <p class="text-muted mb-0 fs-6">Tüm seans notlarını görüntüleyin ve yönetin</p>
+            </div>
+            <div class="btn-group-modern">
+                <a asp-action="Ekle" class="btn-modern btn-success">
+                    <i class="fas fa-plus me-2"></i>Yeni Not
+                </a>
+            </div>
+        </div>
+
+        <!-- 🔍 Arama ve Filtreler -->
+        <div class="card-modern mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-search me-2 kpi-icon"></i>Arama ve Filtreler
+                </h6>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <div class="col-lg-3 col-md-6">
+                        <label for="danisanId" class="form-label">👤 Danışan</label>
+                        <select name="danisanId" class="form-select" id="danisanId" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            @{
+                                var danisanlar = Model?.Select(m => m.DanisanAdi).Distinct().OrderBy(d => d).ToList() ?? new List<string?>();
+                                var seciliDanisan = Context.Request.Query["danisanId"].ToString();
+                            }
+                            @foreach (var danisan in danisanlar)
+                            {
+                                if (seciliDanisan == danisan)
+                                {
+                                    <option value="@danisan" selected>@danisan</option>
+                                }
+                                else
+                                {
+                                    <option value="@danisan">@danisan</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="terapistId" class="form-label">👨‍⚕️ Terapist</label>
+                        <select name="terapistId" class="form-select" id="terapistId" style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);">
+                            <option value="">Tümü</option>
+                            @{
+                                var terapistler = Model?.Select(m => m.TerapistAdi).Distinct().OrderBy(t => t).ToList() ?? new List<string?>();
+                                var seciliTerapist = Context.Request.Query["terapistId"].ToString();
+                            }
+                            @foreach (var terapist in terapistler)
+                            {
+                                if (seciliTerapist == terapist)
+                                {
+                                    <option value="@terapist" selected>@terapist</option>
+                                }
+                                else
+                                {
+                                    <option value="@terapist">@terapist</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <label for="baslangic" class="form-label">📅 Başlangıç</label>
+                        <input type="date" name="baslangic" class="form-control" id="baslangic" 
+                               value="@Context.Request.Query["baslangic"]" 
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <label for="bitis" class="form-label">📅 Bitiş</label>
+                        <input type="date" name="bitis" class="form-control" id="bitis" 
+                               value="@Context.Request.Query["bitis"]" 
+                               style="border: 2px solid var(--gray-200); padding: 0.75rem 1rem; font-weight: 500; border-radius: var(--radius-md);" />
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="btn-group-modern">
+                            <button type="submit" class="btn-modern btn-primary">
+                                <i class="fas fa-search me-2"></i>Filtrele
+                            </button>
+                            <a asp-action="Index" class="btn-modern btn-secondary">
+                                <i class="fas fa-eraser me-2"></i>Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 📊 Filtre Özeti -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="status-modern status-primary">
+                    📊 Toplam: <strong>@toplamNot</strong>
+                </span>
+                <span class="status-modern status-success">
+                    📅 Bugün: <strong>@bugunNotlar</strong>
+                </span>
+                <span class="status-modern status-warning">
+                    📅 Bu Hafta: <strong>@buHaftaNotlar</strong>
+                </span>
+                <span class="status-modern status-info">
+                    📅 Bu Ay: <strong>@buAyNotlar</strong>
+                </span>
+                @if (!string.IsNullOrEmpty(Context.Request.Query["danisanId"]))
+                {
+                    <span class="status-modern status-secondary">
+                        👤 Danışan: <strong>@Context.Request.Query["danisanId"]</strong>
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Context.Request.Query["terapistId"]))
+                {
+                    <span class="status-modern status-secondary">
+                        👨‍⚕️ Terapist: <strong>@Context.Request.Query["terapistId"]</strong>
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- 📋 Seans Notları Tablosu -->
+        @if (Model?.Any() == true)
+        {
+            <div class="card-modern">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-table me-2 kpi-icon"></i>Seans Notları Listesi
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="data-table" id="seansNotuTable">
+                            <thead>
+                                <tr>
+                                    <th>👤 Danışan</th>
+                                    <th>👨‍⚕️ Terapist</th>
+                                    <th>📅 Tarih</th>
+                                    <th>📝 Not</th>
+                                    <th>⚙️ İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var not in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold">@not.DanisanAdi</div>
+                                            <small class="text-muted">@not.DanisanAdi</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold">@not.TerapistAdi</div>
+                                            <small class="text-muted">@not.TerapistAdi</small>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold">@not.SeansTarihi.ToString("dd.MM.yyyy")</span>
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(not.Not))
+                                            {
+                                                <span class="text-muted" title="@not.Not">@(not.Not.Length > 50 ? not.Not.Substring(0, 50) + "..." : not.Not)</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group-modern">
+                                                <a href="@Url.Action("Detay", "SeansNotu", new { id = not.Id })" 
+                                                   class="btn-modern btn-primary" title="Detay">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="@Url.Action("Duzenle", "SeansNotu", new { id = not.Id })" 
+                                                   class="btn-modern btn-warning" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button type="button" class="btn-modern btn-danger" 
+                                                        onclick="seansNotuSil(@not.Id, '@not.DanisanAdi')" title="Sil">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="card-modern text-center">
+                <div class="card-body py-5">
+                    <i class="fas fa-sticky-note" style="font-size: 4rem; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+                    <h4>Henüz kayıtlı seans notu bulunmamaktadır</h4>
+                    <p>Yeni seans notu eklemek için yukarıdaki "Yeni Not" butonunu kullanın.</p>
+                    <div class="btn-group-modern">
+                        <a asp-action="Ekle" class="btn-modern btn-success">
+                            <i class="fas fa-plus me-2"></i>İlk Notu Ekle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🔍 Arama kutusuna otomatik odaklanma
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tablo satırlarına hover efekti
+            const tableRows = document.querySelectorAll('#seansNotuTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+
+        // 🗑️ Seans Notu silme fonksiyonu
+        function seansNotuSil(id, danisanAdi) {
+            if (confirm(`"${danisanAdi}" adlı danışanın seans notunu silmek istediğinizden emin misiniz?`)) {
+                fetch(`/SeansNotu/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Seans notu silinirken bir hata oluştu: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+    </script>
+} 

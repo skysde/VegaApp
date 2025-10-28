@@ -1,0 +1,363 @@
+@model IEnumerable<RehabilitasyonRandevuSistemi.Models.Kullanici>
+
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    var toplamKullanici = Model.Count();
+    var aktifKullanici = Model.Count(k => k.AktifMi);
+    var pasifKullanici = Model.Count(k => !k.AktifMi);
+    var yeniKullanici = Model.Count(k => k.OlusturmaTarihi >= DateTime.Today.AddDays(-7));
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+    <style>
+        /* All styles are now in unified-design-system.css */
+    </style>
+}
+
+<div class="container-fluid">
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-value">@toplamKullanici</div>
+                <div class="kpi-label">Toplam Kullanıcı</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-chart-line"></i>
+                    +@yeniKullanici yeni
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="kpi-value">@aktifKullanici</div>
+                <div class="kpi-label">Aktif Kullanıcı</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-check-circle"></i>
+                    @((aktifKullanici * 100) / toplamKullanici)%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div class="kpi-value">@pasifKullanici</div>
+                <div class="kpi-label">Pasif Kullanıcı</div>
+                <div class="kpi-change">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    @((pasifKullanici * 100) / toplamKullanici)%
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="dashboard-kpi info">
+                <div class="kpi-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="kpi-value">@yeniKullanici</div>
+                <div class="kpi-label">Yeni Kullanıcı</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    Son 7 gün
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 Başlık ve Butonlar -->
+    <div class="content-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">👥 Kullanıcılar</h2>
+                <p class="section-subtitle">Sistem kullanıcılarını yönetin ve yetkilerini düzenleyin</p>
+            </div>
+            @if (User.IsInRole("Admin") || User.IsInRole("Yetkili"))
+            {
+                <a asp-action="Ekle" class="btn-modern btn-primary">
+                    <i class="fas fa-plus me-2"></i>Yeni Kullanıcı
+                </a>
+            }
+        </div>
+
+        <!-- 🔍 Arama ve Filtreler -->
+        <div class="card-modern">
+            <div class="card-modern-header">
+                <h6 class="card-modern-title">
+                    <i class="fas fa-search text-primary me-2"></i>Arama ve Filtreler
+                </h6>
+            </div>
+            <div class="card-modern-content">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <div class="col-lg-6 col-md-6">
+                        <label for="arama" class="form-label">🔍 Arama</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input name="arama" type="text" class="form-control" id="arama" 
+                                   placeholder="Kullanıcı adı veya ad soyad ara..." 
+                                   value="@Context.Request.Query["arama"]" />
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3">
+                        <label for="rol" class="form-label">👑 Rol</label>
+                        <select class="form-select" id="rol" name="rol">
+                            <option value="">Tüm Roller</option>
+                            @if (ViewBag.Roller != null)
+                            {
+                                @foreach (var rol in (ViewBag.Roller as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>) ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>())
+                                {
+                                    <option value="@rol.Text" selected="@(Context.Request.Query["rol"] == rol.Text)">@rol.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-3">
+                        <label for="durum" class="form-label">📊 Durum</label>
+                        <select class="form-select" id="durum" name="durum">
+                            <option value="">Tümü</option>
+                            <option value="aktif" selected="@(Context.Request.Query["durum"] == "aktif")">Aktif</option>
+                            <option value="pasif" selected="@(Context.Request.Query["durum"] == "pasif")">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn-modern btn-primary" type="submit">
+                                <i class="fas fa-search me-2"></i>Ara
+                            </button>
+                            <a href="@Url.Action("Index", "Kullanici")" class="btn-modern btn-secondary">
+                                <i class="fas fa-eraser me-2"></i>Temizle
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 📊 Filtre Özeti -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="status-indicator status-primary">
+                    <span class="status-dot"></span>📊 Toplam: <strong>@toplamKullanici</strong>
+                </span>
+                <span class="status-indicator status-success">
+                    <span class="status-dot"></span>✅ Aktif: <strong>@aktifKullanici</strong>
+                </span>
+                <span class="status-indicator status-warning">
+                    <span class="status-dot"></span>❌ Pasif: <strong>@pasifKullanici</strong>
+                </span>
+                @if (!string.IsNullOrEmpty(Context.Request.Query["arama"]))
+                {
+                    <span class="status-indicator status-info">
+                        <span class="status-dot"></span>🔍 Arama: <strong>"@Context.Request.Query["arama"]"</strong>
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Context.Request.Query["rol"]))
+                {
+                    <span class="status-indicator status-secondary">
+                        <span class="status-dot"></span>👑 Rol: <strong>@Context.Request.Query["rol"]</strong>
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Context.Request.Query["durum"]))
+                {
+                    <span class="status-indicator status-secondary">
+                        <span class="status-dot"></span>📊 Durum: <strong>@Context.Request.Query["durum"]</strong>
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- 📋 Kullanıcı Tablosu -->
+        @if (Model.Any())
+        {
+            <div class="card-modern">
+                <div class="table-responsive">
+                    <table class="professional-table" id="kullaniciTable">
+                        <thead>
+                            <tr>
+                                <th>👤 Kullanıcı Adı</th>
+                                <th>👑 Rol</th>
+                                <th>📅 Kayıt Tarihi</th>
+                                <th>📊 Durum</th>
+                                <th>⚙️ İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var k in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@k.KullaniciAdi</div>
+                                        <small class="text-muted">@k.AdSoyad</small>
+                                    </td>
+                                    <td>
+                                        @if (k.Rol?.Ad == "Admin")
+                                        {
+                                            <span class="status-indicator status-danger">
+                                                <span class="status-dot"></span>👑 Admin
+                                            </span>
+                                        }
+                                        else if (k.Rol?.Ad == "Terapist")
+                                        {
+                                            <span class="status-indicator status-info">
+                                                <span class="status-dot"></span>👨‍⚕️ Terapist
+                                            </span>
+                                        }
+                                        else if (k.Rol?.Ad == "Yetkili")
+                                        {
+                                            <span class="status-indicator status-warning">
+                                                <span class="status-dot"></span>👑 Yetkili
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-indicator status-secondary">
+                                                <span class="status-dot"></span>📝 @k.Rol?.Ad
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">@k.OlusturmaTarihi.ToString("dd.MM.yyyy")</span>
+                                    </td>
+                                    <td>
+                                        @if (k.AktifMi)
+                                        {
+                                            <span class="status-indicator status-success">
+                                                <span class="status-dot"></span>✅ Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-indicator status-warning">
+                                                <span class="status-dot"></span>❌ Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            @if (User.IsInRole("Admin") || (User.IsInRole("Yetkili") && k.Rol?.Ad != "Admin") || (User.IsInRole("Terapist") && k.Id == ViewBag.CurrentUserId))
+                                            {
+                                                <a href="@Url.Action("Duzenle", "Kullanici", new { id = k.Id })" 
+                                                   class="btn-modern btn-warning" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            }
+                                            @if (User.IsInRole("Admin") || (User.IsInRole("Yetkili") && k.Rol?.Ad != "Admin"))
+                                            {
+                                                <button type="button" class="btn-modern btn-danger" 
+                                                        onclick="kullaniciSil(@k.Id, '@k.KullaniciAdi')" title="Sil">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- 📭 Boş Durum -->
+            <div class="card-modern text-center">
+                <i class="fas fa-users" style="font-size: 4rem; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+                <h4>Henüz kayıtlı kullanıcı bulunmamaktadır</h4>
+                <p>Yeni kullanıcı eklemek için yukarıdaki "Yeni Kullanıcı" butonunu kullanın.</p>
+                <a asp-action="Ekle" class="btn-modern btn-primary">
+                    <i class="fas fa-plus me-2"></i>İlk Kullanıcıyı Ekle
+                </a>
+            </div>
+        }
+
+        <!-- 📄 Sayfalama -->
+        @if (ViewData["TotalPages"] != null && (int)ViewData["TotalPages"]! > 1)
+        {
+            <nav aria-label="Sayfa navigasyonu" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @if ((bool)ViewData["HasPreviousPage"]!)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="?page=@((int)ViewData["CurrentPage"]! - 1)&searchTerm=@ViewData["SearchTerm"]&rol=@ViewData["Rol"]&durum=@ViewData["Durum"]">
+                                <i class="fas fa-chevron-left"></i> Önceki
+                            </a>
+                        </li>
+                    }
+                    
+                    @for (int i = 1; i <= (int)ViewData["TotalPages"]!; i++)
+                    {
+                        <li class="page-item @(i == (int)ViewData["CurrentPage"]! ? "active" : "")">
+                            <a class="page-link" href="?page=@i&searchTerm=@ViewData["SearchTerm"]&rol=@ViewData["Rol"]&durum=@ViewData["Durum"]">@i</a>
+                        </li>
+                    }
+                    
+                    @if ((bool)ViewData["HasNextPage"]!)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="?page=@((int)ViewData["CurrentPage"]! + 1)&searchTerm=@ViewData["SearchTerm"]&rol=@ViewData["Rol"]&durum=@ViewData["Durum"]">
+                                Sonraki <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 🔍 Arama kutusuna otomatik odaklanma
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('arama');
+            if (searchInput && !searchInput.value) {
+                searchInput.focus();
+            }
+
+            // Tablo satırlarına hover efekti
+            const tableRows = document.querySelectorAll('#kullaniciTable tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+
+        // 🗑️ Kullanıcı silme fonksiyonu
+        function kullaniciSil(id, kullaniciAdi) {
+            if (confirm(`"${kullaniciAdi}" adlı kullanıcıyı silmek istediğinizden emin misiniz?`)) {
+                fetch(`/Kullanici/Sil/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Kullanıcı silinirken bir hata oluştu: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Bir hata oluştu!');
+                });
+            }
+        }
+    </script>
+}

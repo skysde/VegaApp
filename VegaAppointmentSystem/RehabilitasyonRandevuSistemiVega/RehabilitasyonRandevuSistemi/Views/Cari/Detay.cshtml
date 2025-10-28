@@ -1,0 +1,141 @@
+@model RehabilitasyonRandevuSistemi.Models.ViewModels.CariDetayViewModel
+@{
+    ViewData["Title"] = "Cari Detay - " + Model.AdSoyad;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/unified-design-system.css" />
+}
+
+<div class="container-fluid py-4">
+    <!-- 📋 Sayfa Başlığı -->
+    <div class="card-modern">
+        <div class="card-header">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-user kpi-icon me-3"></i>
+                <div>
+                    <h2 class="card-title gradient-text">👤 @Model.AdSoyad - Cari Detay</h2>
+                    <p class="text-muted mb-0"><strong>Terapist:</strong> @Model.TerapistAdi</p>
+                </div>
+            </div>
+            <div class="btn-group-modern">
+                <a class="btn-modern btn-secondary" asp-action="Index">
+                    <i class="fas fa-arrow-left me-2"></i>Listeye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-kpi danger">
+                <div class="kpi-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="kpi-value">@Model.ToplamBorc.ToString("C0")</div>
+                <div class="kpi-label">Toplam Borç</div>
+                <div class="kpi-change negative">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Borçlu
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-kpi success">
+                <div class="kpi-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="kpi-value">@Model.ToplamOdeme.ToString("C0")</div>
+                <div class="kpi-label">Toplam Ödeme</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-check-circle"></i>
+                    Alacaklı
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-kpi @(Model.Bakiye < 0 ? "danger" : Model.Bakiye > 0 ? "success" : "info")">
+                <div class="kpi-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="kpi-value">@Model.Bakiye.ToString("C0")</div>
+                <div class="kpi-label">Bakiye</div>
+                <div class="kpi-change @(Model.Bakiye < 0 ? "negative" : Model.Bakiye > 0 ? "positive" : "neutral")">
+                    <i class="fas fa-@(Model.Bakiye < 0 ? "exclamation-triangle" : Model.Bakiye > 0 ? "check-circle" : "minus-circle")"></i>
+                    @(Model.Bakiye < 0 ? "Borçlu" : Model.Bakiye > 0 ? "Alacaklı" : "Sıfır")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📅 Randevu Geçmişi -->
+    <div class="card-modern">
+        <div class="card-header">
+            <h6 class="card-title">
+                <i class="fas fa-calendar-alt kpi-icon me-2"></i>📅 Randevu Geçmişi
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Seans Tipi</th>
+                            <th>Ücret</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Randevular)
+                        {
+                            <tr>
+                                <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>@r.UzmanlikAlaniKategorisi?.Ad</td>
+                                <td>@r.Ucret?.ToString("C", new System.Globalization.CultureInfo("tr-TR"))</td>
+                                <td>
+                                    <span class="status-modern status-@(r.Durum == "Tamamlandı" ? "success" : r.Durum == "İptal" ? "danger" : "warning")">
+                                        @r.Durum
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 💰 Ödeme Geçmişi -->
+    <div class="card-modern">
+        <div class="card-header">
+            <h6 class="card-title">
+                <i class="fas fa-money-bill-wave kpi-icon me-2"></i>💰 Ödeme Geçmişi
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Tutar</th>
+                            <th>Açıklama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.Odemeler)
+                        {
+                            <tr>
+                                <td>@o.Tarih.ToString("dd.MM.yyyy")</td>
+                                <td class="fw-bold text-success">@o.Tutar.ToString("C")</td>
+                                <td>@o.Aciklama</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1407 @@
+/* 📅 Calendar Views - Modern & Clean */
+
+/* 🎨 Modern Calendar CSS Variables - 2023 Standards */
+:root {
+  /* Modern Color System */
+  --light-bg: #ffffff;
+  --border-color: #e9ecef;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --primary-text: #667eea;
+  --success-text: #28a745;
+  --warning-text: #ffc107;
+  --danger-text: #dc3545;
+  
+  /* Modern Shadow System */
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 8px 16px rgba(0, 0, 0, 0.2);
+  
+  /* Modern Design Tokens */
+  --transition: 0.2s ease-in-out;
+  --border-radius: 8px;
+}
+
+/* 🎨 Weekly Calendar */
+.weekly-calendar-grid {
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.weekly-calendar-table {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.weekly-calendar-table th {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--primary-text);
+    text-align: center;
+    position: relative;
+}
+
+.weekly-calendar-table th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.day-header {
+    min-width: 120px;
+    background: var(--light-bg);
+    text-align: center;
+}
+
+.day-header.today {
+    background: var(--light-bg);
+    color: var(--primary-text);
+    border: 2px solid var(--primary-text);
+}
+
+.day-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    align-items: center;
+}
+
+.day-name {
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: inherit;
+}
+
+.day-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: inherit;
+}
+
+.day-stats {
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.appointment-count {
+    background: var(--light-bg);
+    color: var(--text-secondary);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+}
+
+.weekly-calendar-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.3rem;
+    vertical-align: top;
+    position: relative;
+    transition: var(--transition);
+    height: 80px;
+}
+
+.weekly-cell {
+    background: var(--light-bg);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.weekly-cell:hover {
+    background: var(--light-bg);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-light);
+    z-index: 10;
+    border: 1px solid var(--primary-text);
+}
+
+.weekly-cell.today {
+    background: var(--light-bg);
+    border-color: var(--primary-text);
+}
+
+/* 📅 Weekly Appointment Cards */
+.weekly-appointment {
+    background: var(--light-bg) !important;
+    color: var(--text-primary);
+    border-radius: 4px;
+    padding: 0.3rem;
+    margin-bottom: 0.15rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    border: 2px solid var(--border-color);
+}
+
+.weekly-appointment::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 4px;
+}
+
+.weekly-appointment:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.appointment-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.appointment-patient {
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+.appointment-time {
+    font-size: 0.6rem;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.appointment-type {
+    font-size: 0.6rem;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.appointment-price {
+    font-size: 0.6rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.15rem;
+}
+
+.more-appointments {
+    background: var(--light-bg);
+    color: var(--warning-text);
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 0.15rem;
+    border: 1px solid var(--warning-text);
+}
+
+
+.monthly-cell {
+    background: var(--light-bg);
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.monthly-cell:hover {
+    background: var(--light-bg);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-light);
+    z-index: 10;
+    border: 1px solid var(--primary-text);
+}
+
+.monthly-cell.current-month {
+    background: var(--light-bg);
+}
+
+.monthly-cell.other-month {
+    background: var(--light-bg);
+    opacity: 0.6;
+}
+
+.monthly-cell.today {
+    background: var(--light-bg);
+    border-color: var(--primary-text);
+}
+
+.day-header-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.3rem;
+}
+
+.day-number {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.day-number.text-muted {
+    color: var(--text-secondary);
+}
+
+.appointment-indicator {
+    background: var(--light-bg);
+    color: var(--success-text);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    border: 1px solid var(--success-text);
+}
+
+.day-details {
+    display: block;
+    margin-top: 0.3rem;
+}
+
+.day-revenue {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--success-text);
+    margin-bottom: 0.2rem;
+}
+
+.day-stats {
+    margin-top: 0.2rem;
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+}
+
+.day-stats span {
+    padding: 0.1rem 0.2rem;
+    border-radius: 2px;
+    font-size: 0.55rem;
+    font-weight: 600;
+}
+
+.day-stats .completed {
+    background: var(--light-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-text);
+}
+
+.day-stats .pending {
+    background: var(--light-bg);
+    color: var(--warning-text);
+    border: 1px solid var(--warning-text);
+}
+
+.day-stats .cancelled {
+    background: var(--light-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-text);
+}
+
+.empty-day {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    transition: var(--transition);
+    border: 1px dashed var(--border-color);
+    border-radius: 4px;
+    background: var(--light-bg);
+    cursor: pointer;
+}
+
+.empty-day:hover {
+    border-color: var(--primary-text);
+    background: var(--light-bg);
+    color: var(--primary-text);
+    transform: scale(1.02);
+}
+
+.empty-day i {
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.empty-day:hover i {
+    transform: scale(1.1);
+    color: var(--primary-text);
+}
+
+/* 📊 Weekly Summary */
+.weekly-summary {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+}
+
+.weekly-summary h5 {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.day-summary {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: var(--shadow-light);
+}
+
+.day-summary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.day-summary.today {
+    background: var(--light-bg);
+    border-color: var(--primary-text);
+}
+
+.day-summary .day-name {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.day-summary .day-date {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.day-summary .day-appointments {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    margin-bottom: 0.2rem;
+}
+
+.day-summary .day-revenue {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--success-text);
+}
+
+/* 📅 Daily Calendar Styles */
+.calendar-table {
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.calendar-table th {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--primary-text);
+    text-align: center;
+    position: relative;
+}
+
+.time-header {
+    background: var(--light-bg);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 80px;
+}
+
+.therapist-header {
+    background: var(--light-bg);
+    min-width: 200px;
+    text-align: center;
+}
+
+.therapist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.therapist-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.therapist-stats {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.stat-badge {
+    background: var(--light-bg);
+    color: var(--text-secondary);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+}
+
+.takvim-hucre {
+    background: var(--light-bg);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+    min-height: 100px;
+    position: relative;
+}
+
+.takvim-hucre:hover {
+    background: var(--light-bg);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-light);
+    z-index: 10;
+    border: 1px solid var(--primary-text);
+}
+
+/* 📅 Daily Appointment Cards - İyileştirilmiş Tasarım */
+.appointment-card {
+    background: var(--light-bg) !important;
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.5rem;
+    margin-bottom: 0.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--border-color);
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.appointment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 6px;
+}
+
+.appointment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-text);
+}
+
+.appointment-card .appointment-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.appointment-card .appointment-patient {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+
+.appointment-card .appointment-time {
+    font-size: 0.7rem;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+}
+
+.appointment-card .appointment-type {
+    font-size: 0.7rem;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.appointment-card .appointment-price {
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    color: var(--success-text);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.payment-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 0.3rem;
+}
+
+.payment-paid {
+    background-color: var(--success-text);
+}
+
+/* 🎨 Randevu Durumu Renkleri - İyileştirilmiş */
+/* 📅 Planlandı - Mavi */
+.appointment-card[data-randevu-durum="1"],
+.appointment-card[data-randevu-durum="Planlandi"],
+.appointment-card[data-randevu-durum="Planlandi"] {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+    border-color: #2196f3 !important;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2) !important;
+}
+
+.appointment-card[data-randevu-durum="1"]::before,
+.appointment-card[data-randevu-durum="Planlandi"]::before {
+    background: linear-gradient(90deg, #2196f3 0%, #1976d2 100%) !important;
+    height: 4px !important;
+}
+
+/* ✅ Geldi - Yeşil */
+.appointment-card[data-randevu-durum="2"],
+.appointment-card[data-randevu-durum="Geldi"],
+.appointment-card[data-randevu-durum="Geldi"] {
+    background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%) !important;
+    border-color: #4caf50 !important;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2) !important;
+}
+
+.appointment-card[data-randevu-durum="2"]::before,
+.appointment-card[data-randevu-durum="Geldi"]::before {
+    background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%) !important;
+    height: 4px !important;
+}
+
+/* ❌ Gelmedi - Kırmızı */
+.appointment-card[data-randevu-durum="3"],
+.appointment-card[data-randevu-durum="Gelmedi"],
+.appointment-card[data-randevu-durum="Gelmedi"] {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%) !important;
+    border-color: #f44336 !important;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.2) !important;
+}
+
+.appointment-card[data-randevu-durum="3"]::before,
+.appointment-card[data-randevu-durum="Gelmedi"]::before {
+    background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%) !important;
+    height: 4px !important;
+}
+
+/* ⚠️ İptal - Turuncu */
+.appointment-card[data-randevu-durum="4"],
+.appointment-card[data-randevu-durum="Iptal"],
+.appointment-card[data-randevu-durum="Iptal"] {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%) !important;
+    border-color: #ff9800 !important;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2) !important;
+}
+
+.appointment-card[data-randevu-durum="4"]::before,
+.appointment-card[data-randevu-durum="Iptal"]::before {
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%) !important;
+    height: 4px !important;
+}
+
+/* 🎯 Durum İkonları */
+.appointment-card[data-randevu-durum="1"] .appointment-patient::before,
+.appointment-card[data-randevu-durum="Planlandi"] .appointment-patient::before {
+    content: '📅 ';
+    font-size: 0.8rem;
+}
+
+.appointment-card[data-randevu-durum="2"] .appointment-patient::before,
+.appointment-card[data-randevu-durum="Geldi"] .appointment-patient::before {
+    content: '✅ ';
+    font-size: 0.8rem;
+}
+
+.appointment-card[data-randevu-durum="3"] .appointment-patient::before,
+.appointment-card[data-randevu-durum="Gelmedi"] .appointment-patient::before {
+    content: '❌ ';
+    font-size: 0.8rem;
+}
+
+.appointment-card[data-randevu-durum="4"] .appointment-patient::before,
+.appointment-card[data-randevu-durum="Iptal"] .appointment-patient::before {
+    content: '⚠️ ';
+    font-size: 0.8rem;
+}
+
+/* 👥 Grup Seansları - Durum Renkleri */
+.appointment-card.group-session[data-randevu-durum="1"],
+.appointment-card.group-session[data-randevu-durum="Planlandi"] {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+    border-color: #2196f3 !important;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2) !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="2"],
+.appointment-card.group-session[data-randevu-durum="Geldi"] {
+    background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%) !important;
+    border-color: #4caf50 !important;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2) !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="3"],
+.appointment-card.group-session[data-randevu-durum="Gelmedi"] {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%) !important;
+    border-color: #f44336 !important;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.2) !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="4"],
+.appointment-card.group-session[data-randevu-durum="Iptal"] {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%) !important;
+    border-color: #ff9800 !important;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2) !important;
+}
+
+/* Grup seansları için üst çizgi */
+.appointment-card.group-session[data-randevu-durum="1"]::before,
+.appointment-card.group-session[data-randevu-durum="Planlandi"]::before {
+    background: linear-gradient(90deg, #2196f3 0%, #1976d2 100%) !important;
+    height: 4px !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="2"]::before,
+.appointment-card.group-session[data-randevu-durum="Geldi"]::before {
+    background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%) !important;
+    height: 4px !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="3"]::before,
+.appointment-card.group-session[data-randevu-durum="Gelmedi"]::before {
+    background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%) !important;
+    height: 4px !important;
+}
+
+.appointment-card.group-session[data-randevu-durum="4"]::before,
+.appointment-card.group-session[data-randevu-durum="Iptal"]::before {
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%) !important;
+    height: 4px !important;
+}
+
+.payment-pending {
+    background-color: var(--warning-text);
+}
+
+.more-appointments {
+    background: var(--light-bg);
+    color: var(--warning-text);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 0.2rem;
+    border: 1px solid var(--warning-text);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.more-appointments:hover {
+    background: var(--warning-text);
+    color: var(--light-bg);
+}
+
+.empty-slot {
+    background: var(--light-bg);
+    border: 2px dashed var(--border-color);
+    border-radius: 6px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.empty-slot:hover {
+    border-color: var(--primary-text);
+    background: var(--light-bg);
+    color: var(--primary-text);
+    transform: scale(1.02);
+}
+
+.empty-slot i {
+    transition: var(--transition);
+}
+
+.empty-slot:hover i {
+    transform: scale(1.2);
+    color: var(--primary-text);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 1200px) {
+    
+    .day-number {
+        font-size: 0.8rem;
+    }
+    
+    .day-revenue {
+        font-size: 0.65rem;
+    }
+    
+    .day-stats span {
+        font-size: 0.5rem;
+    }
+    
+    /* Daily Calendar Responsive */
+    .calendar-table th {
+        padding: 0.5rem;
+        font-size: 0.7rem;
+    }
+    
+    .therapist-header {
+        min-width: 150px;
+    }
+    
+    .therapist-name {
+        font-size: 0.75rem;
+    }
+    
+    .stat-badge {
+        font-size: 0.6rem;
+        padding: 0.1rem 0.3rem;
+    }
+    
+    .appointment-card {
+        padding: 0.3rem;
+        margin-bottom: 0.15rem;
+    }
+    
+    .appointment-card .appointment-patient {
+        font-size: 0.7rem;
+    }
+    
+    .appointment-card .appointment-time,
+    .appointment-card .appointment-type,
+    .appointment-card .appointment-price {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .weekly-calendar-table th {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekly-calendar-table td {
+        height: 60px;
+        padding: 0.2rem;
+    }
+    
+    .day-header {
+        min-width: 80px;
+    }
+    
+    .day-name {
+        font-size: 0.65rem;
+    }
+    
+    .day-date {
+        font-size: 0.7rem;
+    }
+    
+    .appointment-count {
+        font-size: 0.55rem;
+        padding: 0.05rem 0.2rem;
+    }
+    
+    .weekly-appointment {
+        padding: 0.2rem;
+        margin-bottom: 0.1rem;
+    }
+    
+    .appointment-patient {
+        font-size: 0.65rem;
+    }
+    
+    .appointment-time,
+    .appointment-type,
+    .appointment-price {
+        font-size: 0.55rem;
+    }
+    
+    .more-appointments {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.3rem;
+    }
+    
+    
+    .day-number {
+        font-size: 0.75rem;
+    }
+    
+    .appointment-indicator {
+        font-size: 0.55rem;
+        padding: 0.05rem 0.2rem;
+    }
+    
+    .day-revenue {
+        font-size: 0.6rem;
+    }
+    
+    .day-stats span {
+        font-size: 0.45rem;
+        padding: 0.05rem 0.15rem;
+    }
+    
+    .empty-day {
+        font-size: 0.65rem;
+    }
+    
+    .empty-day i {
+        font-size: 0.7rem;
+    }
+    
+    .weekly-summary {
+        padding: 0.75rem;
+    }
+    
+    .weekly-summary h5 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .day-summary {
+        padding: 0.5rem;
+    }
+    
+    .day-summary .day-name {
+        font-size: 0.75rem;
+    }
+    
+    .day-summary .day-date {
+        font-size: 0.65rem;
+    }
+    
+    .day-summary .day-appointments {
+        font-size: 0.75rem;
+    }
+    
+    .day-summary .day-revenue {
+        font-size: 0.65rem;
+    }
+    
+    /* Daily Calendar Responsive */
+    .calendar-table th {
+        padding: 0.3rem;
+        font-size: 0.65rem;
+    }
+    
+    .therapist-header {
+        min-width: 120px;
+    }
+    
+    .therapist-name {
+        font-size: 0.7rem;
+    }
+    
+    .therapist-stats {
+        gap: 0.2rem;
+    }
+    
+    .stat-badge {
+        font-size: 0.55rem;
+        padding: 0.05rem 0.2rem;
+    }
+    
+    .takvim-hucre {
+        min-height: 80px;
+    }
+    
+    .appointment-card {
+        padding: 0.25rem;
+        margin-bottom: 0.1rem;
+    }
+    
+    .appointment-card .appointment-patient {
+        font-size: 0.65rem;
+    }
+    
+    .appointment-card .appointment-time,
+    .appointment-card .appointment-type,
+    .appointment-card .appointment-price {
+        font-size: 0.55rem;
+    }
+    
+    .more-appointments {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .weekly-calendar-table th {
+        padding: 0.2rem;
+        font-size: 0.65rem;
+    }
+    
+    .weekly-calendar-table td {
+        height: 50px;
+        padding: 0.15rem;
+    }
+    
+    .day-header {
+        min-width: 60px;
+    }
+    
+    .day-name {
+        font-size: 0.6rem;
+    }
+    
+    .day-date {
+        font-size: 0.65rem;
+    }
+    
+    .appointment-count {
+        font-size: 0.5rem;
+        padding: 0.05rem 0.15rem;
+    }
+    
+    .weekly-appointment {
+        padding: 0.15rem;
+        margin-bottom: 0.05rem;
+    }
+    
+    .appointment-patient {
+        font-size: 0.6rem;
+    }
+    
+    .appointment-time,
+    .appointment-type,
+    .appointment-price {
+        font-size: 0.5rem;
+    }
+    
+    .more-appointments {
+        font-size: 0.5rem;
+        padding: 0.1rem 0.25rem;
+    }
+    
+    
+    .day-number {
+        font-size: 0.7rem;
+    }
+    
+    .appointment-indicator {
+        font-size: 0.5rem;
+        padding: 0.05rem 0.15rem;
+    }
+    
+    .day-revenue {
+        font-size: 0.55rem;
+    }
+    
+    .day-stats span {
+        font-size: 0.4rem;
+        padding: 0.05rem 0.1rem;
+    }
+    
+    .empty-day {
+        font-size: 0.6rem;
+    }
+    
+    .empty-day i {
+        font-size: 0.65rem;
+    }
+    
+    .weekly-summary {
+        padding: 0.5rem;
+    }
+    
+    .weekly-summary h5 {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+    
+    .day-summary {
+        padding: 0.4rem;
+    }
+    
+    .day-summary .day-name {
+        font-size: 0.7rem;
+    }
+    
+    .day-summary .day-date {
+        font-size: 0.6rem;
+    }
+    
+    .day-summary .day-appointments {
+        font-size: 0.7rem;
+    }
+    
+    .day-summary .day-revenue {
+        font-size: 0.6rem;
+    }
+    
+    /* Daily Calendar Responsive */
+    .calendar-table th {
+        padding: 0.2rem;
+        font-size: 0.6rem;
+    }
+    
+    .therapist-header {
+        min-width: 100px;
+    }
+    
+    .therapist-name {
+        font-size: 0.65rem;
+    }
+    
+    .therapist-stats {
+        gap: 0.15rem;
+    }
+    
+    .stat-badge {
+        font-size: 0.5rem;
+        padding: 0.05rem 0.15rem;
+    }
+    
+    .takvim-hucre {
+        min-height: 60px;
+    }
+    
+    .appointment-card {
+        padding: 0.2rem;
+        margin-bottom: 0.05rem;
+    }
+    
+    .appointment-card .appointment-patient {
+        font-size: 0.6rem;
+    }
+    
+    .appointment-card .appointment-time,
+    .appointment-card .appointment-type,
+    .appointment-card .appointment-price {
+        font-size: 0.5rem;
+    }
+    
+    .more-appointments {
+        font-size: 0.5rem;
+        padding: 0.1rem 0.25rem;
+    }
+} 
+
+/* 🎯 Enhanced Table Styles */
+.table tbody tr.group-session-row td {
+    border-left: 4px solid #64B5F6;
+}
+
+.table tbody tr.group-session-row:hover {
+    background: rgba(100, 181, 246, 0.05);
+}
+
+/* 👥 Group Session Indicators */
+.group-indicator {
+    display: inline-block;
+    background: rgba(100, 181, 246, 0.2);
+    color: #64B5F6;
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.7rem;
+    margin-left: 4px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* 📅 Calendar Group Session Styles */
+.appointment-card.group-session {
+    border-left: 3px solid #64B5F6;
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.05) 0%, rgba(100, 181, 246, 0.02) 100%);
+}
+
+.appointment-card.group-session:hover {
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.1) 0%, rgba(100, 181, 246, 0.05) 100%);
+    transform: translateY(-2px);
+}
+
+.appointment-card.group-session .appointment-type {
+    color: #64B5F6;
+    font-weight: 600;
+}
+
+/* 👤 Appointment Patient Styles */
+.appointment-patient {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2C3E50;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+    overflow: hidden;
+}
+
+.appointment-patient i {
+    color: #64B5F6;
+    font-size: 0.8rem;
+}
+
+.appointment-patient small {
+    font-size: 0.7rem;
+    font-weight: normal;
+    margin-left: 0.25rem;
+}
+
+/* 👥 Group Session Participant Names */
+.appointment-patient span {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-card.group-session .appointment-patient span {
+    font-size: 0.8rem;
+    line-height: 1.1;
+}
+
+/* 🎨 Enhanced Card Colors */
+.card-purple { --card-gradient: #6F42C1; --card-gradient-end: #E83E8C; }
+
+/* 📋 Değerlendirme Danışanları Stilleri */
+
+/* Liste görünümü - Değerlendirme satırı */
+.evaluation-client-row {
+    background: linear-gradient(90deg, rgba(255, 167, 38, 0.03) 0%, transparent 100%) !important;
+}
+
+.evaluation-client-row:hover {
+    background: linear-gradient(90deg, rgba(255, 167, 38, 0.08) 0%, transparent 100%) !important;
+}
+
+/* Randevu listesi - Değerlendirme randevusu satırı */
+.evaluation-appointment-row {
+    border-left: 3px solid #FFA726 !important;
+}
+
+.evaluation-appointment-row:hover {
+    background: rgba(255, 167, 38, 0.05) !important;
+}
+
+/* Takvim - Değerlendirme randevu kartı */
+.appointment-card.evaluation-appointment {
+    border-left: 4px solid #FFA726 !important;
+    background: linear-gradient(135deg, 
+                rgba(255, 167, 38, 0.08) 0%, 
+                rgba(255, 167, 38, 0.02) 100%) !important;
+    position: relative;
+}
+
+.appointment-card.evaluation-appointment::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #FFA726;
+    border-radius: 4px 0 0 4px;
+}
+
+.appointment-card.evaluation-appointment:hover {
+    background: linear-gradient(135deg, 
+                rgba(255, 167, 38, 0.12) 0%, 
+                rgba(255, 167, 38, 0.04) 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 167, 38, 0.2);
+}
+
+/* 🚫 İptal edilmiş randevu stilleri */
+.appointment-card.iptal-edildi {
+    opacity: 0.5;
+    background: #f5f5f5 !important;
+    border-color: #999 !important;
+    text-decoration: line-through;
+    position: relative;
+}
+
+.appointment-card.iptal-edildi::before {
+    content: "İPTAL EDİLDİ";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc3545;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.appointment-card.iptal-edildi .appointment-content {
+    color: #6c757d;
+}
+
+/* 🎯 İptal edilmiş randevu hover efekti */
+.appointment-card.iptal-edildi:hover {
+    opacity: 0.7;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔄 Esnek randevu saatleri için spanning stilleri - Sadece özel renkler kaldırıldı */
+.appointment-card.spanning {
+    position: absolute !important;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: calc(100% - 8px);
+    left: 4px;
+    right: 4px;
+    /* Renk sistemi JavaScript ile yönetiliyor - özel renkler kaldırıldı */
+}
+
+.appointment-card.spanning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Spanning randevu kartları için özel içerik düzeni */
+.appointment-card.spanning .appointment-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+/* Spanning randevu saatleri için özel gösterim - Sadece özel renkler kaldırıldı */
+.appointment-card.spanning .appointment-time {
+    font-weight: 700;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+}
+
+/* Değerlendirme göstergesi */
+.evaluation-indicator {
+    display: inline-block;
+    background: rgba(255, 167, 38, 0.2);
+    color: #F57C00;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 6px;
+    animation: subtle-pulse 3s infinite;
+}
+
+@keyframes subtle-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(0.98); }
+}
+
+/* Badge stilleri */
+.badge.bg-warning.text-dark {
+    background-color: #FFA726 !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* Filtre dropdown */
+#danisanTipiFilter {
+    transition: all 0.3s ease;
+}
+
+#danisanTipiFilter:focus {
+    border-color: #FFA726;
+    box-shadow: 0 0 0 0.2rem rgba(255, 167, 38, 0.25);
+}
+
+/* Dönüştür butonu */
+.btn-success[onclick*="devamliDanisanYap"] {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-success[onclick*="devamliDanisanYap"]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-success[onclick*="devamliDanisanYap"]:hover::after {
+    width: 300px;
+    height: 300px;
+} 

@@ -1,0 +1,143 @@
+/* 🎨 CSS Variables - Design System - UPDATED */
+:root {
+  /* 🌈 Color Palette - Unified */
+  --primary-color: #3B82F6;
+  --primary-dark: #1E40AF;
+  --primary-light: #60A5FA;
+  
+  --secondary-color: #8B5CF6;
+  --secondary-dark: #7C3AED;
+  --secondary-light: #A78BFA;
+  
+  --success-color: #28a745;
+  --success-dark: #218838;
+  --success-light: #34ce57;
+  
+  --warning-color: #ffc107;
+  --warning-dark: #e0a800;
+  --warning-light: #ffca2c;
+  
+  --danger-color: #dc3545;
+  --danger-dark: #c82333;
+  --danger-light: #e4606d;
+  
+  --info-color: #17a2b8;
+  --info-dark: #138496;
+  --info-light: #39b3d1;
+  
+  /* 📅 Calendar Specific Colors */
+  --light-bg: #ffffff;
+  --border-color: #e9ecef;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --primary-text: #667eea;
+  --success-text: #28a745;
+  --warning-text: #ffc107;
+  --danger-text: #dc3545;
+  
+  /* 📅 Calendar Shadows */
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 8px 16px rgba(0, 0, 0, 0.2);
+  
+  /* 📅 Calendar Transitions */
+  --transition: 0.2s ease-in-out;
+  
+  /* 🎭 Neutral Colors */
+  --white: #ffffff;
+  --gray-50: #f8f9fa;
+  --gray-100: #e9ecef;
+  --gray-200: #dee2e6;
+  --gray-300: #ced4da;
+  --gray-400: #adb5bd;
+  --gray-500: #6c757d;
+  --gray-600: #495057;
+  --gray-700: #343a40;
+  --gray-800: #212529;
+  --gray-900: #1a1a1a;
+  --black: #000000;
+  
+  /* 📏 Spacing System */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  
+  /* 🔲 Border Radius */
+  --border-radius-sm: 0.25rem;   /* 4px */
+  --border-radius-md: 0.5rem;    /* 8px */
+  --border-radius-lg: 0.75rem;   /* 12px */
+  --border-radius-xl: 1rem;      /* 16px */
+  --border-radius-full: 9999px;
+  
+  /* 📐 Border Width */
+  --border-width-thin: 1px;
+  --border-width-normal: 2px;
+  --border-width-thick: 3px;
+  
+  /* 🌫️ Shadows */
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --shadow-xl: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
+  
+  /* ⚡ Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.2s ease-in-out;
+  --transition-slow: 0.3s ease-in-out;
+  
+  /* 📱 Breakpoints */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1400px;
+  
+  /* 📏 Typography */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* 🎯 Z-Index Scale - Updated for Dropdown Fix */
+  --z-header: 10000000006;
+  --z-dropdown: 10000000004;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 9999999998;
+  --z-modal: 9999999999;
+  --z-modal-content: 9999999999;
+  --z-popover: 10000000000;
+  --z-tooltip: 10000000001;
+  --z-toast: 10000000002;
+  --z-loading: 10000000003;
+}
+
+/* 🌙 Dark Mode Variables */
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--gray-900);
+  --bs-body-color: var(--gray-100);
+  --bs-border-color: var(--gray-600);
+  --bs-card-bg: var(--gray-800);
+  --bs-navbar-bg: var(--gray-800);
+  --bs-navbar-color: var(--gray-100);
+  --bs-table-bg: var(--gray-800);
+  --bs-table-color: var(--gray-100);
+  --bs-table-border-color: var(--gray-600);
+} 
