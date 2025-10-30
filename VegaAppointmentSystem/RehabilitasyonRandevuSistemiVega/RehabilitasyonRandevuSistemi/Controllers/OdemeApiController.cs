@@ -97,6 +97,63 @@ public class OdemeApiController : BaseController
             return Json(new { success = false, message = "Hata oluştu: " + ex.Message });
         }
     }
+
+    /// <summary>
+    /// 💰 Danışanın toplam borç bilgisini getirir (İptal modal için)
+    /// </summary>
+    [HttpGet("GetDanisanBorc/{danisanId}")]
+    [Authorize(Roles = "Admin,Yetkili,Terapist")]
+    public async Task<IActionResult> GetDanisanBorcAsync(int danisanId)
+    {
+        try
+        {
+            Logger.LogInformation("💰 Danışan borç bilgisi istendi: DanisanId={DanisanId}", danisanId);
+
+            // Danışanı kontrol et
+            var danisan = await _context.Danisanlar.FindAsync(danisanId);
+            if (danisan == null)
+            {
+                return Json(new { success = false, message = "Danışan bulunamadı" });
+            }
+
+            // Bakiye kontrolü
+            var bakiye = await _context.DanisanBakiyeleri
+                .FirstOrDefaultAsync(b => b.DanisanId == danisanId);
+
+            decimal toplamBorc = 0;
+            int odenmemisSeansSayisi = 0;
+
+            if (bakiye != null)
+            {
+                toplamBorc = bakiye.ToplamBorc;
+
+                // Ödenmemiş seans sayısını hesapla
+                odenmemisSeansSayisi = await _context.Randevular
+                    .Where(r =>
+                        r.DanisanId == danisanId &&
+                        !r.OdemeAlindi &&
+                        r.Durum != Models.Enums.RandevuDurumu.Iptal &&
+                        r.Ucret > 0)
+                    .CountAsync();
+            }
+
+            Logger.LogInformation("✅ Danışan borç bilgisi: DanisanId={DanisanId}, ToplamBorc={ToplamBorc}, OdenmemisSeansSayisi={OdenmemisSeansSayisi}",
+                danisanId, toplamBorc, odenmemisSeansSayisi);
+
+            return Json(new
+            {
+                success = true,
+                toplamBorc = toplamBorc,
+                odenmemisSeansSayisi = odenmemisSeansSayisi,
+                danisanAdi = danisan.AdSoyad
+            });
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Danışan borç bilgisi getirilirken hata oluştu: DanisanId={DanisanId}", danisanId);
+            return Json(new { success = false, message = "Hata oluştu: " + ex.Message });
+        }
+    }
 }
 
 /// <summary>

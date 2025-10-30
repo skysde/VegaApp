@@ -818,6 +818,170 @@
                 width: 100%;
             }
         }
+
+        /* 🎨 Modern Calendar Custom Styles */
+        #modernCalendarContainer {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        }
+
+        /* İptal edilmiş randevular için özel stil */
+        .fc-event.fc-event-cancelled {
+            opacity: 0.6 !important;
+            filter: grayscale(50%);
+            text-decoration: line-through;
+            border-left: 4px solid #dc3545 !important;
+        }
+
+        /* Ödeme alınmış randevular */
+        .fc-event.fc-event-paid {
+            border-left: 4px solid #28a745 !important;
+        }
+
+        /* Grup seansı randevular */
+        .fc-event.fc-event-group {
+            border-left: 4px solid #6f42c1 !important;
+        }
+
+        /* Event hover efekti */
+        .fc-event:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+            transition: all 0.2s ease;
+            z-index: 100 !important;
+        }
+
+        /* Resource header styling */
+        .fc-resource-timeline .fc-resource-cell {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            font-weight: 600;
+            padding: 12px !important;
+            border: none !important;
+        }
+
+        /* Timeline slot styling */
+        .fc-timeline-slot {
+            border-color: #e9ecef !important;
+        }
+
+        /* Timeline slot hover */
+        .fc-timeline-slot:hover {
+            background-color: rgba(102, 126, 234, 0.05) !important;
+        }
+
+        /* Event içeriği için custom stil */
+        .fc-event-main-frame {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .fc-event-title {
+            font-weight: 600 !important;
+            font-size: 12px !important;
+        }
+
+        .fc-event-time {
+            font-size: 11px !important;
+            opacity: 0.9;
+        }
+
+        /* FullCalendar toolbar styling */
+        .fc-toolbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px !important;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0 !important;
+        }
+
+        .fc-toolbar-title {
+            color: white !important;
+            font-size: 1.5rem !important;
+            font-weight: 700 !important;
+        }
+
+        .fc-button {
+            background: rgba(255,255,255,0.2) !important;
+            border: 1px solid rgba(255,255,255,0.3) !important;
+            color: white !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .fc-button:hover {
+            background: rgba(255,255,255,0.3) !important;
+            transform: translateY(-1px);
+        }
+
+        .fc-button-active {
+            background: rgba(255,255,255,0.4) !important;
+        }
+
+        /* Now indicator (şu anki zaman çizgisi) */
+        .fc-timeline-now-indicator-line {
+            border-color: #dc3545 !important;
+            border-width: 2px !important;
+        }
+
+        .fc-timeline-now-indicator-arrow {
+            border-color: #dc3545 !important;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            #modernCalendarContainer {
+                padding: 10px !important;
+            }
+
+            .fc-toolbar-title {
+                font-size: 1.2rem !important;
+            }
+
+            .fc-event-title {
+                font-size: 10px !important;
+            }
+        }
+
+        /* Loading spinner */
+        .fc-loading {
+            position: relative;
+        }
+
+        .fc-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Event note styling */
+        .fc-event-note {
+            background: rgba(255,255,255,0.2);
+            border-left: 2px solid rgba(255,255,255,0.5);
+            padding: 3px 5px;
+            border-radius: 3px;
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        /* İptal badge styling */
+        .fc-event-iptal-badge {
+            background: rgba(220, 53, 69, 0.2);
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-weight: 600;
+            text-decoration: line-through;
+        }
     </style>
 }
 
@@ -894,8 +1058,11 @@
                 </div>
             </div>
 
-            <!-- 📅 Calendar Content -->
-            <div class="calendar-content">
+            <!-- 📅 Modern Calendar Container -->
+            <div id="modernCalendarContainer" style="min-height: 600px; background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"></div>
+
+            <!-- 📅 Legacy Calendar Content (Fallback) -->
+            <div class="calendar-content" style="display: none;">
                 @if (aktifGorunum == "gunluk" && gunlukModel != null)
                 {
                     <div class="card">
@@ -1199,7 +1366,37 @@
                 
                 <form id="randevuIptalForm">
                     <input type="hidden" id="iptalRandevuId" />
-                    
+                    <input type="hidden" id="iptalDanisanId" />
+
+                    <!-- 💰 Danışan Borç Bilgisi -->
+                    <div id="danisanBorcBilgisi" class="alert alert-info mb-3" style="display: none;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="mb-1">
+                                    <i class="fas fa-user me-2"></i>
+                                    <strong id="iptalDanisanAdi">-</strong>
+                                </h6>
+                                <p class="mb-0 small text-muted">Danışan Borç Durumu</p>
+                            </div>
+                            <div class="text-end">
+                                <h4 class="mb-0" id="danisanBorcTutari">
+                                    <i class="fas fa-money-bill-wave me-1"></i>
+                                    <span class="text-danger">0,00 ₺</span>
+                                </h4>
+                                <small class="text-muted">Toplam Borç</small>
+                            </div>
+                        </div>
+                        <div class="mt-2" id="borcDetay" style="display: none;">
+                            <hr class="my-2">
+                            <div class="small">
+                                <div class="d-flex justify-content-between">
+                                    <span><i class="fas fa-calendar-times me-1"></i> Ödenmemiş Seanslar:</span>
+                                    <strong id="odenmemisSeansSayisi">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- İptal Nedeni -->
                     <div class="mb-3">
                         <label class="form-label">
@@ -1791,12 +1988,76 @@
 </div>
 
 @section Scripts {
+    <!-- 📅 FullCalendar Scheduler CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.10/index.global.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/locales/tr.global.min.js"></script>
+
     <script src="~/js/dashboard.js?v=@DateTime.Now.Ticks"></script>
     <script src="~/js/context-menu.js?v=@DateTime.Now.Ticks"></script>
-    
+    <script src="~/js/modern-calendar.js?v=@DateTime.Now.Ticks"></script>
+
     <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/tr.js"></script>
+    <script>
+        // 🚀 Modern Calendar Başlatma
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Modern Calendar başlatılıyor...');
+
+            // Modern Calendar instance oluştur
+            const aktifGorunum = '@aktifGorunum';
+            const secilenTarih = new Date('@secilenTarih.ToString("yyyy-MM-dd")');
+
+            // Görünüm ayarı
+            let initialView = 'resourceTimelineDay'; // Varsayılan: Günlük
+            if (aktifGorunum === 'haftalik') {
+                initialView = 'resourceTimelineWeek';
+            }
+
+            // Modern Calendar'ı başlat
+            window.modernCalendar = new ModernCalendar('#modernCalendarContainer', {
+                initialView: initialView,
+                initialDate: secilenTarih
+            });
+
+            console.log('✅ Modern Calendar başlatıldı');
+
+            // Navigasyon butonlarını güncelle
+            updateNavigationButtons();
+        });
+
+        // 📅 Navigasyon butonlarını modern calendar ile entegre et
+        function updateNavigationButtons() {
+            // Önceki/Sonraki gün butonları
+            document.querySelectorAll('a[href*="gorunum=gunluk"]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const url = new URL(this.href);
+                    const tarih = url.searchParams.get('tarih');
+                    if (tarih && window.modernCalendar) {
+                        window.modernCalendar.goToDate(tarih);
+                        window.modernCalendar.changeView('resourceTimelineDay');
+                    }
+                });
+            });
+
+            // Haftalık görünüm butonları
+            document.querySelectorAll('a[href*="gorunum=haftalik"]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const url = new URL(this.href);
+                    const tarih = url.searchParams.get('tarih');
+                    if (tarih && window.modernCalendar) {
+                        window.modernCalendar.goToDate(tarih);
+                        window.modernCalendar.changeView('resourceTimelineWeek');
+                    }
+                });
+            });
+        }
+    </script>
     <script>
         // 🔥 CACHE BUSTER: @DateTime.Now.Ticks
         // 📅 Görünüm değiştirme fonksiyonları
@@ -5254,19 +5515,101 @@
         // 🚀 DOMContentLoaded zaten yukarıda var, burayı sil
         
         // 🎯 Context Menu fonksiyonları
-        function showCancelModal(randevuId) {
-            // İptal modal'ını aç
-            document.getElementById('iptalRandevuId').value = randevuId;
-            
-            // Form alanlarını temizle
-            document.getElementById('iptalNedeniModal').value = '';
-            document.getElementById('mazeretTuruModal').value = '';
-            document.getElementById('mazeretAciklamaModal').value = '';
-            document.getElementById('mazeretliMiModal').checked = true;
-            
-            // Modal'ı göster
-            const modal = new bootstrap.Modal(document.getElementById('randevuIptalModal'));
-            modal.show();
+        async function showCancelModal(randevuId) {
+            try {
+                // İptal modal'ını aç
+                document.getElementById('iptalRandevuId').value = randevuId;
+
+                // Form alanlarını temizle
+                document.getElementById('iptalNedeniModal').value = '';
+                document.getElementById('mazeretTuruModal').value = '';
+                document.getElementById('mazeretAciklamaModal').value = '';
+                document.getElementById('mazeretliMiModal').checked = true;
+
+                // 💰 Danışan borç bilgisini çek
+                console.log('💰 Danışan borç bilgisi çekiliyor... Randevu ID:', randevuId);
+
+                const response = await fetch(`/api/randevu/GetRandevuDetay/${randevuId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('📊 Randevu detayı:', result);
+
+                    if (result.success && result.data) {
+                        const randevu = result.data;
+                        const danisanId = randevu.danisanId;
+
+                        // Danışan ID'yi sakla
+                        document.getElementById('iptalDanisanId').value = danisanId;
+
+                        // Danışan borç bilgisini çek
+                        const borcResponse = await fetch(`/api/odeme/GetDanisanBorc/${danisanId}`, {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        });
+
+                        if (borcResponse.ok) {
+                            const borcResult = await borcResponse.json();
+                            console.log('💰 Borç bilgisi:', borcResult);
+
+                            if (borcResult.success) {
+                                // Borç bilgisini göster
+                                document.getElementById('iptalDanisanAdi').textContent = randevu.danisanAdi || 'Bilinmeyen Danışan';
+
+                                const borcTutari = borcResult.toplamBorc || 0;
+                                const borcText = borcTutari.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+
+                                const borcSpan = document.querySelector('#danisanBorcTutari span');
+                                if (borcSpan) {
+                                    borcSpan.textContent = borcText;
+                                    borcSpan.className = borcTutari > 0 ? 'text-danger' : 'text-success';
+                                }
+
+                                // Ödenmemiş seans sayısı
+                                if (borcResult.odenmemisSeansSayisi) {
+                                    document.getElementById('odenmemisSeansSayisi').textContent = borcResult.odenmemisSeansSayisi;
+                                    document.getElementById('borcDetay').style.display = 'block';
+                                } else {
+                                    document.getElementById('borcDetay').style.display = 'none';
+                                }
+
+                                // Borç bilgisi container'ını göster
+                                document.getElementById('danisanBorcBilgisi').style.display = 'block';
+
+                                console.log('✅ Danışan borç bilgisi başarıyla gösterildi');
+                            } else {
+                                console.warn('⚠️ Borç bilgisi alınamadı:', borcResult.message);
+                                // Borç bilgisi gösterme, sessizce devam et
+                                document.getElementById('danisanBorcBilgisi').style.display = 'none';
+                            }
+                        } else {
+                            console.warn('⚠️ Borç API yanıtı başarısız:', borcResponse.status);
+                            document.getElementById('danisanBorcBilgisi').style.display = 'none';
+                        }
+                    }
+                } else {
+                    console.warn('⚠️ Randevu detayı alınamadı:', response.status);
+                    document.getElementById('danisanBorcBilgisi').style.display = 'none';
+                }
+
+                // Modal'ı göster
+                const modal = new bootstrap.Modal(document.getElementById('randevuIptalModal'));
+                modal.show();
+
+            } catch (error) {
+                console.error('❌ İptal modal açma hatası:', error);
+                // Hata olsa bile modal'ı aç (borç bilgisi olmadan)
+                document.getElementById('danisanBorcBilgisi').style.display = 'none';
+                const modal = new bootstrap.Modal(document.getElementById('randevuIptalModal'));
+                modal.show();
+            }
         }
         
         

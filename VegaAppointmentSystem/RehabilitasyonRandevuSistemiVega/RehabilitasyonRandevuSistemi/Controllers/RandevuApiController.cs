@@ -818,4 +818,195 @@ public class RandevuApiController : BaseController
             return Json(new { success = false, message = "Bir hata oluştu" });
         }
     }
+
+    /// <summary>
+    /// 🔄 Drag & Drop ile randevu zamanını ve/veya terapistini günceller
+    /// Modern FullCalendar için endpoint
+    /// </summary>
+    [HttpPost("UpdateRandevuZaman")]
+    [Authorize(Roles = "Admin,Yetkili,Terapist")]
+    public async Task<IActionResult> UpdateRandevuZamanAsync([FromBody] UpdateRandevuZamanRequest request)
+    {
+        try
+        {
+            Logger.LogInformation("🔄 Randevu güncelleme isteği alındı: RandevuId={RandevuId}, YeniBaslangic={YeniBaslangic}, YeniBitis={YeniBitis}, YeniTerapistId={YeniTerapistId}",
+                request.RandevuId, request.YeniBaslangic, request.YeniBitis, request.YeniTerapistId);
+
+            // Randevuyu bul
+            var randevu = await _context.Randevular
+                .Include(r => r.Danisan)
+                .Include(r => r.Terapist)
+                .Include(r => r.UzmanlikAlaniKategorisi)
+                .FirstOrDefaultAsync(r => r.Id == request.RandevuId);
+
+            if (randevu == null)
+            {
+                return Json(new { success = false, message = "Randevu bulunamadı" });
+            }
+
+            // İptal edilmiş randevuları taşınamaz
+            if (randevu.Durum == RandevuDurumu.Iptal)
+            {
+                return Json(new { success = false, message = "İptal edilmiş randevular taşınamaz" });
+            }
+
+            // Eski değerleri kaydet (log için)
+            var eskiBaslangic = randevu.Baslangic;
+            var eskiBitis = randevu.Bitis;
+            var eskiTerapistId = randevu.TerapistId;
+            var eskiTerapistAdi = randevu.Terapist?.AdSoyad;
+
+            // Yeni terapist kontrolü
+            if (request.YeniTerapistId.HasValue && request.YeniTerapistId.Value != eskiTerapistId)
+            {
+                var yeniTerapist = await _context.Terapistler
+                    .FirstOrDefaultAsync(t => t.Id == request.YeniTerapistId.Value && t.AktifMi);
+
+                if (yeniTerapist == null)
+                {
+                    return Json(new { success = false, message = "Yeni terapist bulunamadı" });
+                }
+
+                // Terapist müsaitlik kontrolü
+                var terapistMusaitMi = await _randevuService.CheckTerapistAvailabilityAsync(
+                    request.YeniTerapistId.Value,
+                    request.YeniBaslangic,
+                    request.YeniBitis,
+                    randevu.Id);
+
+                if (!terapistMusaitMi)
+                {
+                    return Json(new { success = false, message = "Yeni terapist bu saatte müsait değil" });
+                }
+
+                randevu.TerapistId = request.YeniTerapistId.Value;
+                Logger.LogInformation("✅ Terapist değiştirildi: {EskiTerapist} → {YeniTerapist}",
+                    eskiTerapistAdi, yeniTerapist.AdSoyad);
+            }
+
+            // Çakışma kontrolü (aynı terapist için)
+            var cakismaVar = await _context.Randevular
+                .Where(r =>
+                    r.Id != randevu.Id &&
+                    r.TerapistId == (request.YeniTerapistId ?? randevu.TerapistId) &&
+                    r.Durum != RandevuDurumu.Iptal &&
+                    r.Baslangic < request.YeniBitis &&
+                    r.Bitis > request.YeniBaslangic)
+                .AnyAsync();
+
+            if (cakismaVar)
+            {
+                return Json(new { success = false, message = "Bu zaman diliminde başka bir randevu var" });
+            }
+
+            // Zamanı güncelle
+            randevu.Baslangic = request.YeniBaslangic;
+            randevu.Bitis = request.YeniBitis;
+            randevu.SureDakika = (int)(request.YeniBitis - request.YeniBaslangic).TotalMinutes;
+
+            // Güncelleme zamanını kaydet
+            randevu.GuncellenmeTarihi = DateTime.UtcNow;
+
+            await _context.SaveChangesAsync();
+
+            Logger.LogInformation("✅ Randevu başarıyla güncellendi: Id={RandevuId}, {EskiBaslangic} → {YeniBaslangic}",
+                randevu.Id, eskiBaslangic, request.YeniBaslangic);
+
+            // SignalR ile bildirim gönder
+            try
+            {
+                await _hubContext.Clients.All.SendAsync("RandevuGuncellendi", new
+                {
+                    randevuId = randevu.Id,
+                    danisanAdi = randevu.Danisan?.AdSoyad,
+                    terapistAdi = randevu.Terapist?.AdSoyad,
+                    yeniBaslangic = request.YeniBaslangic,
+                    yeniBitis = request.YeniBitis
+                });
+            }
+            catch (Exception signalREx)
+            {
+                Logger.LogWarning(signalREx, "SignalR bildirimi gönderilemedi (Randevu güncelleme)");
+                // SignalR hatası fatal değil, devam et
+            }
+
+            return Json(new
+            {
+                success = true,
+                message = "Randevu başarıyla güncellendi",
+                randevu = new
+                {
+                    id = randevu.Id,
+                    baslangic = randevu.Baslangic,
+                    bitis = randevu.Bitis,
+                    terapistId = randevu.TerapistId,
+                    terapistAdi = randevu.Terapist?.AdSoyad,
+                    danisanAdi = randevu.Danisan?.AdSoyad,
+                    sureDakika = randevu.SureDakika
+                }
+            });
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Randevu zamanı güncellenirken hata oluştu: RandevuId={RandevuId}", request.RandevuId);
+            return Json(new { success = false, message = "Randevu güncellenirken hata oluştu: " + ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// 📋 Randevu detayını getirir (İptal modal için)
+    /// </summary>
+    [HttpGet("GetRandevuDetay/{randevuId}")]
+    [Authorize(Roles = "Admin,Yetkili,Terapist")]
+    public async Task<IActionResult> GetRandevuDetayAsync(int randevuId)
+    {
+        try
+        {
+            var randevu = await _context.Randevular
+                .Include(r => r.Danisan)
+                .Include(r => r.Terapist)
+                .Include(r => r.UzmanlikAlaniKategorisi)
+                .FirstOrDefaultAsync(r => r.Id == randevuId);
+
+            if (randevu == null)
+            {
+                return Json(new { success = false, message = "Randevu bulunamadı" });
+            }
+
+            return Json(new
+            {
+                success = true,
+                data = new
+                {
+                    id = randevu.Id,
+                    danisanId = randevu.DanisanId,
+                    danisanAdi = randevu.Danisan?.AdSoyad,
+                    terapistId = randevu.TerapistId,
+                    terapistAdi = randevu.Terapist?.AdSoyad,
+                    baslangic = randevu.Baslangic,
+                    bitis = randevu.Bitis,
+                    ucret = randevu.Ucret,
+                    odemeAlindi = randevu.OdemeAlindi,
+                    not = randevu.Not,
+                    durum = randevu.Durum.ToString()
+                }
+            });
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Randevu detayı getirilirken hata oluştu: RandevuId={RandevuId}", randevuId);
+            return Json(new { success = false, message = "Hata oluştu" });
+        }
+    }
+}
+
+/// <summary>
+/// Drag & Drop randevu güncelleme request modeli
+/// </summary>
+public class UpdateRandevuZamanRequest
+{
+    public int RandevuId { get; set; }
+    public DateTime YeniBaslangic { get; set; }
+    public DateTime YeniBitis { get; set; }
+    public int? YeniTerapistId { get; set; }
 } 
